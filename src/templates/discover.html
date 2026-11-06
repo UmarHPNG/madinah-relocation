@@ -3,7 +3,7 @@
 {% block content %}
 {{ page_hero(t('Discover the Madinah Beyond the Postcards.', 'اكتشف المدينة بعيدًا عن الصور التقليدية.'),
   t('Explore the city\'s spiritual significance alongside its everyday neighbourhoods, universities, parks, workplaces, shops, community life and evolving opportunities.', 'استكشف المكانة الروحية للمدينة إلى جانب أحيائها اليومية وجامعاتها وحدائقها وأماكن العمل والمتاجر والحياة المجتمعية والفرص المتنامية.'),
-  [(None, t('Discover Madinah', 'اكتشف المدينة'))]) }}
+  [(None, t('Discover Madinah', 'اكتشف المدينة'))], True, None, 'city-dusk') }}
 
 {% set guides = [
   ('overview', 'compass', t('Overview', 'نظرة عامة'), t('The city at a glance: how it is laid out around the Prophet\'s Mosque and its three ring roads.', 'المدينة في لمحة: كيف تتوزّع حول المسجد النبوي وطرقها الدائرية الثلاثة.')),
@@ -31,7 +31,6 @@
         <span class="icon-badge">{{ icon(ic) }}</span>
         <h3 style="margin-block-start:16px">{{ name }}</h3>
         <p>{{ desc }}</p>
-        <p style="margin-block-start:14px"><span class="pill pill--stone">{{ tr(UI.updated) }}: {{ tr(UI.awaiting) }}</span></p>
       </article>
       {% endfor %}
     </div>
@@ -44,7 +43,7 @@
     <div class="stack-l">
       <h2 id="tpl-t" style="font-size:var(--step-4);color:var(--green)">{{ t('What each guide covers', 'ما الذي يغطيه كل دليل') }}</h2>
       <p class="lead">{{ t('Every guide follows the same structure, so you can compare quickly. Costs appear only where we can name the source, and every guide shows when it was last reviewed.', 'يتبع كل دليل البنية نفسها لتتمكن من المقارنة بسرعة. ولا تظهر التكاليف إلا حين نستطيع ذكر مصدرها، ويعرض كل دليل تاريخ آخر مراجعة له.') }}</p>
-      {{ frame(t('a residential street in the evening', 'شارع سكني في المساء'), 'frame--dusk', 'city', '16 / 10', 'discover/neighbourhoods/street') }}
+      {{ frame('', '', 'city', '16 / 10', '', False, 'uhud') }}
     </div>
     <div class="grid grid-2">
       <div class="card"><h3>{{ t('City guide', 'دليل المدينة') }}</h3>

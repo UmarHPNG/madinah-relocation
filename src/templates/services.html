@@ -3,7 +3,7 @@
 {% block content %}
 {{ page_hero(t('Everything You Need to Move, Settle and Thrive.', 'كل ما تحتاجه للانتقال والاستقرار والازدهار.'),
   t('Select a single service or let us coordinate your relocation from start to finish. We work with specialist providers when professional licensing is required.', 'اختر خدمة واحدة، أو دعنا ننسّق انتقالك من البداية إلى النهاية. ونعمل مع مزوّدين متخصصين حين يتطلب الأمر ترخيصًا مهنيًا.'),
-  [(None, t('Services', 'الخدمات'))]) }}
+  [(None, t('Services', 'الخدمات'))], True, None, 'boxes-stairs') }}
 
 <section class="section" data-filter aria-labelledby="all-t">
   <div class="wrap">
@@ -47,7 +47,7 @@
         </tbody>
       </table>
     </div>
-    <p class="notice" style="margin-block-start:20px">{{ icon('info') }}<span>{{ t('Package fees are being validated and are not published yet. Third-party charges (freight, rent, school fees) vary and are always shown separately.', 'يجري اعتماد رسوم الباقات ولم تُنشر بعد. وتختلف رسوم الأطراف الأخرى (الشحن والإيجار والرسوم الدراسية) وتُعرض دائمًا بشكل منفصل.') }}</span></p>
+    <p class="notice" style="margin-block-start:20px">{{ icon('info') }}<span>{{ t('Every package is quoted for your household. Third-party charges such as freight, rent and school fees are always shown separately.', 'تُسعَّر كل باقة بحسب أسرتك، وتُعرض رسوم الأطراف الأخرى مثل الشحن والإيجار والرسوم الدراسية دائمًا بشكل منفصل.') }}</span></p>
   </div>
 </section>
 {{ closing(t('Prefer one team to coordinate everything?', 'هل تفضّل أن ينسّق فريق واحد كل شيء؟'), t('Start with your plan and we\'ll recommend the right package.', 'ابدأ بخطتك وسنقترح الباقة المناسبة.')) }}

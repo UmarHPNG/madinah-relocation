@@ -1,6 +1,6 @@
-{% macro page_hero(h1, lead, crumbs=[], actions=True, aside=None) -%}
-<section class="page-hero on-green">
-  {{ PATH_ART }}
+{% macro page_hero(h1, lead, crumbs=[], actions=True, aside=None, img=None) -%}
+<section class="page-hero on-green{% if img %} page-hero--photo{% endif %}">
+  {% if img %}<div class="hero-photo">{{ photo(img, '(max-width: 720px) 100vw, 55vw', True) }}</div>{% else %}{{ PATH_ART }}{% endif %}
   <div class="wrap">
     <div>
       <ol class="crumbs">
@@ -21,25 +21,29 @@
 </section>
 {%- endmacro %}
 
-{% macro frame(tag, variant='', art='city', ar='4 / 3', slot='', video=False) -%}
+{% macro frame(tag, variant='', art='city', ar='4 / 3', slot='', video=False, img=None) -%}
+{% if img %}
+<div class="frame frame--photo" style="--ar: {{ ar }}">{{ photo(img) }}</div>
+{% else %}
 <div class="frame {{ variant }}" style="--ar: {{ ar }}" data-asset-slot="{{ slot }}">
   {{ FRAME_ART[art] }}
-  <span class="tag">{{ icon('video' if video else 'camera') }}{{ tr(UI.video_to_come) if video else tr(UI.photo_to_come) }}: {{ tag }}</span>
 </div>
+{% endif %}
 {%- endmacro %}
 
-{% macro closing(h2, p, label=None, href='plan-your-move') -%}
-<section class="closing on-green">
-  {{ PATH_ART }}
+{% macro monogram(initials, name) -%}
+<div class="monogram" role="img" aria-label="{{ name }}"><span>{{ initials }}</span></div>
+{%- endmacro %}
+
+{% macro closing(h2, p, label=None, href='plan-your-move', img='city-dusk') -%}
+<section class="photo-band closing-band">
+  {{ photo(img, '100vw') }}
   <div class="wrap">
     <h2>{{ h2 }}</h2>
     <p>{{ p }}</p>
-    <div class="hero-actions" style="justify-content:center;margin-block-start:0">
+    <div class="hero-actions">
       <a class="btn" href="{{ url(href) }}">{{ label or tr(CTA_START) }}{{ icon('arrow', 'dir-icon') }}</a>
-      {% if href.startswith('contact') %}
-      {% else %}
-      <a class="btn btn--line" href="{{ url('contact') }}#book">{{ tr(CTA_ADVISER) }}</a>
-      {% endif %}
+      {% if not href.startswith('contact') %}<a class="btn btn--line on-dark" href="{{ url('contact') }}#book">{{ tr(CTA_ADVISER) }}</a>{% endif %}
     </div>
   </div>
 </section>

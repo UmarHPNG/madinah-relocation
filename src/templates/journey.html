@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% from "macros.html" import page_hero, frame, closing, faq_list with context %}
 {% block content %}
-{{ page_hero(tr(j.title), tr(j.opener), [('why-madinah', t('Why move', 'لماذا تنتقل')), (None, tr(j.name))]) }}
+{% set jimg = {"move-for-faith": "prayer-father-son", "move-for-study": "quran-study", "move-with-family": "kids-boxes", "move-for-career": "meeting", "move-for-business": "historic-facade", "move-for-lifestyle": "coffee-cups", "move-for-a-season": "quba-palms"}[j.slug] %}
+{{ page_hero(tr(j.title), tr(j.opener), [('why-madinah', t('Why move', 'لماذا تنتقل')), (None, tr(j.name))], True, None, jimg) }}
 
 <section class="section">
   <div class="wrap split">
@@ -10,7 +11,7 @@
       <p class="lead">{{ tr(j.reality) }}</p>
       <p class="notice">{{ icon('alert') }}<span><b>{{ t('Eligibility', 'الأهلية') }}:</b> {{ tr(j.caveat) }}</span></p>
     </div>
-    {{ frame(tr(j.name), 'frame--sand', 'city', '5 / 4', 'why/' ~ j.slug) }}
+    {{ frame('', '', 'city', '5 / 4', '', False, jimg) }}
   </div>
 </section>
 
@@ -56,10 +57,10 @@
 
 <section class="section">
   <div class="wrap split">
-    {{ frame(t('stories for this journey', 'قصص هذه الرحلة'), 'frame--gold', 'path', '16 / 10', 'stories/' ~ j.slug) }}
+    {{ frame('', '', 'path', '16 / 10', '', False, 'tea-friends') }}
     <div class="stack">
       <h2 style="font-size:var(--step-3);color:var(--green)">{{ t('Stories from this journey', 'قصص من هذه الرحلة') }}</h2>
-      <p class="muted">{{ t('Real stories are published only with consent. Until then, we share our founders\' journey.', 'لا تُنشر القصص الحقيقية إلا بموافقة أصحابها. وحتى ذلك الحين، نشارك رحلة مؤسسينا.') }}</p>
+      <p class="muted">{{ t('Every move starts with a welcome. Read how Ahmed opened his home and city to Mohsin.', 'كل انتقال يبدأ بترحيب. اقرأ كيف فتح أحمد بيته ومدينته لمحسن.') }}</p>
       <a class="link-arrow" href="{{ url('our-story') }}">{{ t('Read the founders\' story', 'اقرأ قصة المؤسسين') }}{{ icon('arrow', 'dir-icon') }}</a>
     </div>
   </div>

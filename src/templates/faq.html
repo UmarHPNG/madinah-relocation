@@ -3,7 +3,7 @@
 {% block content %}
 {{ page_hero(t('Honest Answers About Moving to Madinah.', 'إجابات صريحة عن الانتقال إلى المدينة.'),
   t('Short answers first. Where the honest answer is "it depends", we tell you what it depends on.', 'الإجابات المختصرة أولًا. وحين تكون الإجابة الصادقة «يعتمد»، نخبرك على ماذا يعتمد.'),
-  [(None, t('Questions', 'الأسئلة الشائعة'))], False) }}
+  [(None, t('Questions', 'الأسئلة الشائعة'))], False, None, 'library') }}
 {% set faqs = [
  ('residency', t('Can I move to Madinah permanently?', 'هل يمكنني الانتقال إلى المدينة بشكل دائم؟'), t('It depends on an eligible, lawful residency pathway. Request an assessment and we will tell you honestly what may fit.', 'يعتمد ذلك على وجود مسار نظامي مؤهَّل للإقامة. اطلب تقييمًا وسنخبرك بصراحة بما قد يناسبك.')),
  ('residency', t('Can I live in Madinah on an Umrah or tourist visa?', 'هل يمكنني العيش في المدينة بتأشيرة عمرة أو سياحة؟'), t('No. Visiting permissions are not a substitute for long-term residence.', 'لا. تصاريح الزيارة ليست بديلًا عن الإقامة طويلة الأمد.')),
@@ -33,7 +33,7 @@
         {% for k, v in [('residency', t('Residency', 'الإقامة')), ('life', t('Study, work, life', 'الدراسة والعمل والحياة')), ('homes', t('Homes', 'المنازل')), ('moving', t('Moving', 'النقل')), ('service', t('Our service', 'خدمتنا'))] %}<button type="button" class="chip" data-cat-chip="{{ k }}" aria-pressed="false">{{ v }}</button>{% endfor %}
       </div>
       <p class="small muted" aria-live="polite"><span data-count>18</span> {{ t('questions', 'سؤالًا') }}</p>
-      <p class="notice">{{ icon('info') }}<span>{{ t('Answers are under legal review before launch and are not legal advice.', 'تخضع الإجابات لمراجعة قانونية قبل الإطلاق، وليست استشارة قانونية.') }}</span></p>
+      <p class="notice">{{ icon('info') }}<span>{{ t('These answers are general guidance, not legal advice.', 'هذه الإجابات إرشادات عامة، وليست استشارة قانونية.') }}</span></p>
     </div>
     <div class="acc">
       {% for cat, q, a in faqs %}

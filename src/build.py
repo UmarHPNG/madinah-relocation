@@ -15,6 +15,7 @@ from icons import icon as _icon, logo_mark as _logo, PATH_ART, FRAME_ART
 from content.common import *  # noqa
 from content.services import SERVICES, SERVICE_BY_SLUG, CATS, PACKAGES
 from content.journeys import JOURNEYS, JOURNEY_BY_SLUG, REASONS
+from content.photos import PHOTOS, img_tag
 
 # ---------- shared data ----------
 STEPS = [
@@ -162,6 +163,9 @@ def build():
                 JOURNEYS=JOURNEYS, JOURNEY_BY_SLUG=JOURNEY_BY_SLUG, REASONS=REASONS,
                 STEPS=STEPS, HOME_SERVICES=HOME_SERVICES, RESOURCES=RESOURCES, MAP=MAP, L=L,
             )
+            rel_assets = url('assets/site.css')[:-len('site.css')]
+            ctx['photo'] = lambda key, sizes="(max-width: 720px) 100vw, 50vw", eager=False, cls="", lang=lang, ra=rel_assets: Markup(img_tag(key, lang, ra, sizes, eager, cls))
+            ctx['PHOTOS'] = PHOTOS
             ctx.update(p["ctx"])
             html = env.get_template(p["tpl"]).render(**ctx)
             dest = os.path.join(DIST, path)

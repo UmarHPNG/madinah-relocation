@@ -3,7 +3,7 @@
 {% block content %}
 {{ page_hero(t('Local Knowledge. Trusted Professional Connections.', 'معرفة محلية. وعلاقات مهنية موثوقة.'),
   t('We introduce you to verified, licensed professionals and always tell you when a referral relationship exists.', 'نعرّفك بمختصين موثّقين ومرخّصين، ونخبرك دائمًا بوجود أي علاقة إحالة.'),
-  [(None, t('Partners', 'الشركاء'))], False) }}
+  [(None, t('Partners', 'الشركاء'))], False, None, 'handshake-key') }}
 <section class="section">
   <div class="wrap">
     <div class="section-head"><h2>{{ t('Partner types', 'أنواع الشركاء') }}</h2><p>{{ t('Every listing shows the verified organisation name, services, licence or credentials, partnership status, last review date and our referral disclosure.', 'يعرض كل إدراج اسم الجهة الموثّق وخدماتها وترخيصها أو اعتماداتها وحالة الشراكة وتاريخ آخر مراجعة وإفصاح الإحالة.') }}</p></div>
@@ -12,7 +12,7 @@
       <div class="card" style="padding:22px;display:flex;gap:14px;align-items:center"><span class="icon-badge">{{ icon(ic) }}</span><h3 style="font-size:1rem">{{ h }}</h3></div>
       {% endfor %}
     </div>
-    <p class="notice" style="margin-block-start:24px">{{ icon('shield') }}<span>{{ t('Partner listings appear only after agreements and credentials are verified. Abbassi Capital (property) is currently under verification.', 'لا تظهر إدراجات الشركاء إلا بعد التحقق من الاتفاقيات والاعتمادات. وتخضع Abbassi Capital (العقارات) حاليًا للتحقق.') }}</span></p>
+    <p class="notice" style="margin-block-start:24px">{{ icon('shield') }}<span>{{ t('Every partner is licence-checked before we introduce you, and reviewed regularly after.', 'نتحقق من ترخيص كل شريك قبل أن نعرّفك به، ونراجعه بانتظام بعد ذلك.') }}</span></p>
   </div>
 </section>
 

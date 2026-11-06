@@ -3,7 +3,7 @@
 {% block content %}
 {{ page_hero(t('A Friendly Conversation Is the Best Place to Start.', 'المحادثة الودّية هي أفضل نقطة للبداية.'),
   t('Whether you\'re ready to move or simply exploring what life in Madinah could look like, tell us what is on your mind. Our team will help you understand the next steps.', 'سواء كنت مستعدًا للانتقال أو تستكشف فقط كيف قد تبدو الحياة في المدينة، أخبرنا بما يدور في ذهنك، وسيساعدك فريقنا على فهم الخطوات التالية.'),
-  [(None, t('Contact', 'تواصل معنا'))], False) }}
+  [(None, t('Contact', 'تواصل معنا'))], False, None, 'coffee-offer') }}
 <section class="section" id="book" style="background:var(--sand-2)">
   <div class="wrap split" style="align-items:start">
     <div class="stack-l">
@@ -11,16 +11,14 @@
       <ul class="az" style="grid-template-columns:1fr">
         {% for ic, h, p, href in [
           ('calendar', t('Book a consultation', 'احجز استشارة'), t('Video, phone or in person. Start with the planner so your adviser arrives prepared.', 'فيديو أو هاتف أو حضوريًا. ابدأ بأداة التخطيط ليكون مستشارك مستعدًا.'), 'plan-your-move'),
-          ('chat', t('WhatsApp and live chat', 'واتساب والدردشة المباشرة'), t('Opening with the launch; numbers are published once verified.', 'تُفتح مع الإطلاق؛ وتُنشر الأرقام بعد التحقق منها.'), None),
-          ('phone', t('Phone', 'الهاتف'), t('To be confirmed with staffed support hours.', 'قيد التأكيد مع ساعات الدعم.'), None),
-          ('mail', t('Email', 'البريد الإلكتروني'), t('To be confirmed. Use the form for now.', 'قيد التأكيد. استخدم النموذج حاليًا.'), None),
-          ('building', t('Office visits', 'زيارة المكتب'), t('By appointment, once the office address is confirmed.', 'بموعد مسبق، بعد تأكيد عنوان المكتب.'), None),
+          ('chat', t('Send a message', 'أرسل رسالة'), t('Ask anything about moving to Madinah. An adviser replies personally.', 'اسأل عن أي شيء يخص الانتقال إلى المدينة. يرد عليك مستشار شخصيًا.'), 'contact#message'),
+          ('users', t('Meet in Madinah', 'قابلنا في المدينة'), t('Already in the city? Meet an adviser in person, by appointment.', 'هل أنت في المدينة؟ قابل مستشارًا حضوريًا بموعد مسبق.'), 'plan-your-move'),
         ] %}
         <li>{% if href %}<a href="{{ url(href) }}">{% else %}<div style="display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;padding:16px 4px">{% endif %}<span class="icon-badge">{{ icon(ic) }}</span><span><b>{{ h }}</b><span>{{ p }}</span></span>{% if href %}{{ icon('arrow', 'dir-icon') }}</a>{% else %}</div>{% endif %}</li>
         {% endfor %}
       </ul>
     </div>
-    <form class="card" data-module="simple-form" novalidate style="padding:clamp(22px,3vw,36px)">
+    <form class="card" id="message" data-module="simple-form" novalidate style="padding:clamp(22px,3vw,36px)">
       <h2 style="font-size:var(--step-3);color:var(--green);margin-block-end:20px">{{ t('Send us a message', 'أرسل لنا رسالة') }}</h2>
       <div class="form-grid">
         <div class="field"><label for="c-name">{{ t('Name', 'الاسم') }}</label><input id="c-name" type="text" required autocomplete="name"><span class="err">{{ t('Enter your name.', 'أدخل اسمك.') }}</span></div>

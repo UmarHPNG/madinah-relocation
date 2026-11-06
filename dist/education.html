@@ -137,9 +137,8 @@
 </dialog>
 
 <main id="main">
-<section class="page-hero on-green">
-  <svg class="path-art" viewBox="0 0 600 200" aria-hidden="true" focusable="false"><path d="M20 170 C 90 140, 110 30, 200 28 C 290 26, 280 140, 350 142 C 420 144, 440 40, 500 38 C 560 36, 560 140, 580 168" fill="none" stroke="#F8F5ED" stroke-width="22" stroke-linecap="round"/><circle cx="14" cy="182" r="14" fill="none" stroke="#C9A253" stroke-width="7"/><circle cx="588" cy="182" r="14" fill="none" stroke="#C9A253" stroke-width="7"/></svg>
-  <div class="wrap">
+<section class="page-hero on-green page-hero--photo">
+<div class="hero-photo"><img src="https://images.pexels.com/photos/32711384/pexels-photo-32711384.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/32711384/pexels-photo-32711384.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/32711384/pexels-photo-32711384.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/32711384/pexels-photo-32711384.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/32711384/pexels-photo-32711384.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 55vw" alt="Students attending a lecture" fetchpriority="high" loading="eager" style="object-position:50% 50%"></div>  <div class="wrap">
     <div>
       <ol class="crumbs">
         <li><a href="index.html">Home</a></li>
@@ -154,60 +153,57 @@
   <div class="wrap">
     <div class="section-head"><h2 id="sch-t">School and nursery directory</h2>
       <div class="hero-actions" style="margin:0"><a class="btn btn--green" href="services/schools-and-universities.html">Help Me Find a School<svg class="dir-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
-    <div class="dir">
-  <form class="filters" role="search" aria-label="Filters" onsubmit="event.preventDefault()">
-    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></svg> Filter</h2>
-    <div class="field">
-      <label for="f-1">Level</label>
-      <select id="f-1"><option>Any</option><option>Nursery</option><option>Primary</option><option>Intermediate</option><option>Secondary</option></select>
+    <div class="split" style="align-items:start">
+  <form class="card" data-module="simple-form" novalidate style="padding:clamp(22px,3vw,34px)">
+    <h3 style="font:600 var(--step-2)/1.2 var(--f-display);color:var(--green)">Find the right school</h3>
+    <p class="muted" style="margin-block:8px 22px">Tell us your children&#39;s ages and what matters to you. We compare schools, check fees and arrange tours and introductions.</p>
+    <div class="form-grid">
+      <div class="field">
+        <label for="f-1">Level</label>
+        <select id="f-1"><option>Any</option><option>Nursery</option><option>Primary</option><option>Intermediate</option><option>Secondary</option></select>
+      </div>
+      <div class="field">
+        <label for="f-2">Child&#39;s age</label>
+        <input id="f-2" type="text">
+      </div>
+      <div class="field">
+        <label for="f-3">Curriculum</label>
+        <select id="f-3"><option>Any</option><option>Saudi national</option><option>British</option><option>American</option><option>International</option></select>
+      </div>
+      <div class="field">
+        <label for="f-4">Language</label>
+        <select id="f-4"><option>Any</option><option>Arabic</option><option>English</option><option>Bilingual</option></select>
+      </div>
+      <div class="field">
+        <label for="f-5">Neighbourhood</label>
+        <input id="f-5" type="text">
+      </div>
+      <div class="field">
+        <label for="f-6">Annual fees</label>
+        <input id="f-6" type="text">
+      </div>
+      <div class="field">
+        <label for="f-7">Admissions</label>
+        <select id="f-7"><option>Any</option><option>Open</option><option>Waiting list</option></select>
+      </div>
+      <div class="field">
+        <label for="f-8">Transport</label>
+        <select id="f-8"><option>Any</option><option>School bus</option></select>
+      </div>
+      <div class="field">
+        <label for="f-9">Gender</label>
+        <select id="f-9"><option>Any</option><option>Boys</option><option>Girls</option><option>Mixed (early years)</option></select>
+      </div>
+      <div class="field full"><label for="f-mail">Your email</label><input id="f-mail" type="email" required autocomplete="email"><span class="err">Enter an email so we can send your shortlist.</span></div>
     </div>
-    <div class="field">
-      <label for="f-2">Child&#39;s age</label>
-      <input id="f-2" type="text">
-    </div>
-    <div class="field">
-      <label for="f-3">Curriculum</label>
-      <select id="f-3"><option>Any</option><option>Saudi national</option><option>British</option><option>American</option><option>International</option></select>
-    </div>
-    <div class="field">
-      <label for="f-4">Language</label>
-      <select id="f-4"><option>Any</option><option>Arabic</option><option>English</option><option>Bilingual</option></select>
-    </div>
-    <div class="field">
-      <label for="f-5">Neighbourhood</label>
-      <input id="f-5" type="text">
-    </div>
-    <div class="field">
-      <label for="f-6">Annual fees</label>
-      <input id="f-6" type="text">
-    </div>
-    <div class="field">
-      <label for="f-7">Admissions</label>
-      <select id="f-7"><option>Any</option><option>Open</option><option>Waiting list</option></select>
-    </div>
-    <div class="field">
-      <label for="f-8">Transport</label>
-      <select id="f-8"><option>Any</option><option>School bus</option></select>
-    </div>
-    <div class="field">
-      <label for="f-9">Gender</label>
-      <select id="f-9"><option>Any</option><option>Boys</option><option>Girls</option><option>Mixed (early years)</option></select>
-    </div>
-    <button class="btn btn--green btn--sm" type="submit" disabled aria-disabled="true">Show results</button>
-    <p class="small muted">Filters switch on when verified listings go live.</p>
+    <button class="btn btn--block" type="submit" style="margin-block-start:22px">Request a school shortlist<svg class="dir-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+    <p class="notice notice--green" data-msg hidden tabindex="-1" style="margin-block-start:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Thank you. Your request is ready; online sending is being connected, so nothing has been sent yet.</span></p>
   </form>
-  <div class="stack">
-    <p class="small muted" aria-live="polite">0 schools</p>
-    <div class="empty">
-  <span class="pill pill--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Verified listings are being added</span>
-  <h3>School profiles open soon</h3>
-  <p>Each school appears only with its official details, fees and admissions criteria confirmed, and a last-verified date.</p>
-  <div class="template-preview" aria-label="What every listing will show">
-    <p class="small muted">Every listing will show</p>
-    <dl><div><dt>1</dt><dd>Official name</dd></div><div><dt>2</dt><dd>Verified location</dd></div><div><dt>3</dt><dd>Curriculum</dd></div><div><dt>4</dt><dd>Fees</dd></div><div><dt>5</dt><dd>Admissions criteria</dd></div><div><dt>6</dt><dd>School year</dd></div><div><dt>7</dt><dd>Photos with rights</dd></div><div><dt>8</dt><dd>Request an introduction</dd></div></dl>
-  </div>
-  <a class="btn btn--green" href="services/schools-and-universities.html">Ask us to shortlist schools<svg class="dir-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-</div>
+  <div class="stack-l">
+    <div class="frame frame--photo" style="--ar: 4 / 3"><img src="https://images.pexels.com/photos/17022446/pexels-photo-17022446.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/17022446/pexels-photo-17022446.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/17022446/pexels-photo-17022446.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/17022446/pexels-photo-17022446.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/17022446/pexels-photo-17022446.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 50vw" alt="Students studying in a classroom" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+
+    <ol class="timeline">
+<li><span class="when">1</span><span class="what">Share ages, curriculum and area</span></li><li><span class="when">2</span><span class="what">We compare schools and check fees</span></li><li><span class="when">3</span><span class="what">Tours and introductions are arranged</span></li><li><span class="when">4</span><span class="what">Admission is decided by the school</span></li>    </ol>
   </div>
 </div>
   </div>
@@ -231,15 +227,14 @@
     </div>
   </div>
 </section>
-<section class="closing on-green">
-  <svg class="path-art" viewBox="0 0 600 200" aria-hidden="true" focusable="false"><path d="M20 170 C 90 140, 110 30, 200 28 C 290 26, 280 140, 350 142 C 420 144, 440 40, 500 38 C 560 36, 560 140, 580 168" fill="none" stroke="#F8F5ED" stroke-width="22" stroke-linecap="round"/><circle cx="14" cy="182" r="14" fill="none" stroke="#C9A253" stroke-width="7"/><circle cx="588" cy="182" r="14" fill="none" stroke="#C9A253" stroke-width="7"/></svg>
+<section class="photo-band closing-band">
+  <img src="https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="100vw" alt="Aerial view of the Prophet's Mosque and city at dusk" loading="lazy" decoding="async" style="object-position:50% 50%">
   <div class="wrap">
     <h2>Choosing a school from abroad?</h2>
     <p>We&#39;ll shortlist, arrange tours and coordinate applications. Admission is always the school&#39;s decision.</p>
-    <div class="hero-actions" style="justify-content:center;margin-block-start:0">
+    <div class="hero-actions">
       <a class="btn" href="services/schools-and-universities.html">Help Me Find a School<svg class="dir-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-      <a class="btn btn--line" href="contact.html#book">Speak to an adviser</a>
-    </div>
+<a class="btn btn--line on-dark" href="contact.html#book">Speak to an adviser</a>    </div>
   </div>
 </section>
 </main>
@@ -278,7 +273,6 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 Madinah Relocation. All rights reserved. Not affiliated with any government authority.</span>
-      <span>Contact details, office and support hours are being confirmed.</span>
     </div>
   </div>
 </footer>

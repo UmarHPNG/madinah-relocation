@@ -4,7 +4,7 @@
 {% block content %}
 {{ page_hero(t('Find a Place That Feels Like Home.', 'اعثر على مكانٍ تشعر فيه أنك في بيتك.'),
   t('From first-night accommodation to your long-term family home, we help you search, compare, arrange viewings and settle in.', 'من سكن الليلة الأولى إلى منزل عائلتك الدائم، نساعدك على البحث والمقارنة وترتيب المعاينات والاستقرار.'),
-  [(None, t('Homes', 'المنازل'))]) }}
+  [(None, t('Homes', 'المنازل'))], True, None, 'living-warm') }}
 {{ subnav([('rent', t('Rent', 'الإيجار')), ('temporary-stays', t('Temporary stays', 'الإقامة المؤقتة')), ('neighbourhood-guide', t('Neighbourhood guide', 'دليل الأحياء')), ('furnish-my-home', t('Furnish my home', 'تأثيث منزلي')), ('home-viewing', t('Home viewing', 'معاينة المنازل')), ('property-investment', t('Property investment', 'الاستثمار العقاري')), ('abbassi-capital', 'Abbassi Capital')]) }}
 
 <section class="section" id="rent" aria-labelledby="rent-t">
@@ -16,10 +16,10 @@
        (t('Monthly budget', 'الميزانية الشهرية'), None), (t('Furnished', 'التأثيث'), [t('Furnished', 'مؤثث'), t('Unfurnished', 'غير مؤثث')]),
        (t('Lease term', 'مدة العقد'), [t('Under 6 months', 'أقل من ٦ أشهر'), t('6–12 months', '٦–١٢ شهرًا'), t('Over 12 months', 'أكثر من ١٢ شهرًا')]),
        (t('Close to', 'بالقرب من'), [t('A school', 'مدرسة'), t('My workplace', 'مكان عملي')]), (t('Available from', 'متاح من'), None)],
-      t('Rental listings open soon', 'قوائم الإيجار تُفتح قريبًا'),
-      t('We publish homes only after checking the listing, the images and the actual availability date. Meanwhile, our home-finding team can search for you now.', 'لا ننشر المنازل إلا بعد التحقق من الإدراج والصور وتاريخ التوفّر الفعلي. وفي الأثناء، يمكن لفريق البحث عن المنازل أن يبحث لك الآن.'),
-      [t('Verified photos', 'صور موثّقة'), t('Map and size', 'الخريطة والمساحة'), t('Amenities', 'المرافق'), t('Lease terms and fees', 'شروط العقد والرسوم'), t('Real availability date', 'تاريخ التوفّر الفعلي'), t('Listing source', 'مصدر الإدراج'), t('Inspection status', 'حالة الفحص'), t('Book a viewing', 'احجز معاينة')],
-      t('Ask us to find a home', 'اطلب منا إيجاد منزل'), 'services/home-finding', t('homes', 'منزل')) }}
+      t('Tell us what you\'re looking for', 'أخبرنا بما تبحث عنه'),
+      t('Our housing team checks listings, photos and real availability, then sends you a shortlist with lease terms and fees.', 'يتحقق فريق السكن من العروض والصور والتوفّر الفعلي، ثم يرسل لك قائمة مختصرة بشروط العقد والرسوم.'),
+      [t('Share your needs, area and budget', 'شارك احتياجاتك والحي والميزانية'), t('We check each listing, its photos and availability', 'نتحقق من كل عرض وصوره وتوفّره'), t('You receive a shortlist and book viewings', 'تصلك قائمة مختصرة وتحجز المعاينات'), t('Lease review, Ejar and move-in inspection', 'مراجعة العقد وإيجار وفحص الاستلام')],
+      t('Request a home shortlist', 'اطلب قائمة منازل'), 'services/home-finding', '', 'living-room') }}
   </div>
 </section>
 
@@ -40,13 +40,12 @@
 <section class="section" id="abbassi-capital" aria-labelledby="ab-t">
   <div class="wrap split">
     <div class="stack-l">
-      <span class="pill pill--gold">{{ t('Partnership being verified', 'الشراكة قيد التحقق') }}</span>
       <h2 id="ab-t" style="font-size:var(--step-4);color:var(--green)">Abbassi Capital</h2>
       <p class="lead">{{ t('Property introductions and housing support, subject to verified commercial arrangements and licensing.', 'تعريف بالعقارات ودعم في السكن، وفق ترتيبات تجارية وتراخيص موثّقة.') }}</p>
-      <p class="muted">{{ t('Details and referral disclosures will be published here once the agreement and credentials are confirmed.', 'ستُنشر التفاصيل وإفصاحات الإحالة هنا بعد تأكيد الاتفاقية والتراخيص.') }}</p>
+      <p class="muted">{{ t('Introductions are made with your consent, and any referral relationship is always disclosed.', 'يتم التعريف بموافقتك، ونفصح دائمًا عن أي علاقة إحالة.') }}</p>
       <a class="link-arrow" href="{{ url('partners') }}">{{ t('How we verify partners', 'كيف نتحقق من الشركاء') }}{{ icon('arrow', 'dir-icon') }}</a>
     </div>
-    {{ frame('Abbassi Capital', 'frame--sand', 'home', '5 / 4', 'partners/logos/abbassi-capital') }}
+    {{ frame('', '', 'home', '5 / 4', '', False, 'agent-keys') }}
   </div>
 </section>
 {{ closing(t('Want us to start the search?', 'هل تريد أن نبدأ البحث؟'), t('Tell us where you\'ll work or study, your budget and your move date.', 'أخبرنا أين ستعمل أو تدرس، وميزانيتك، وموعد انتقالك.')) }}

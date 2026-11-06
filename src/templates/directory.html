@@ -1,24 +1,30 @@
-{% macro directory(filters, title, text, fields, cta_label, cta_href, results_label) -%}
-{% from "macros.html" import empty_dir with context %}
-<div class="dir">
-  <form class="filters" role="search" aria-label="{{ t('Filters', 'عوامل التصفية') }}" onsubmit="event.preventDefault()">
-    <h2>{{ icon('filter') }} {{ t('Filter', 'تصفية') }}</h2>
-    {% for f in filters %}
-    <div class="field">
-      <label for="f-{{ loop.index }}">{{ f[0] }}</label>
-      {% if f[1] %}
-      <select id="f-{{ loop.index }}"><option>{{ t('Any', 'الكل') }}</option>{% for o in f[1] %}<option>{{ o }}</option>{% endfor %}</select>
-      {% else %}
-      <input id="f-{{ loop.index }}" type="text">
-      {% endif %}
+{% from "macros.html" import frame with context %}
+{% macro directory(filters, title, text, fields, cta_label, cta_href, results_label, img='keys-apartment') -%}
+<div class="split" style="align-items:start">
+  <form class="card" data-module="simple-form" novalidate style="padding:clamp(22px,3vw,34px)">
+    <h3 style="font:600 var(--step-2)/1.2 var(--f-display);color:var(--green)">{{ title }}</h3>
+    <p class="muted" style="margin-block:8px 22px">{{ text }}</p>
+    <div class="form-grid">
+      {% for f in filters %}
+      <div class="field">
+        <label for="f-{{ loop.index }}">{{ f[0] }}</label>
+        {% if f[1] %}
+        <select id="f-{{ loop.index }}"><option>{{ t('Any', 'الكل') }}</option>{% for o in f[1] %}<option>{{ o }}</option>{% endfor %}</select>
+        {% else %}
+        <input id="f-{{ loop.index }}" type="text">
+        {% endif %}
+      </div>
+      {% endfor %}
+      <div class="field full"><label for="f-mail">{{ t('Your email', 'بريدك الإلكتروني') }}</label><input id="f-mail" type="email" required autocomplete="email"><span class="err">{{ t('Enter an email so we can send your shortlist.', 'أدخل بريدًا لنرسل لك القائمة المختصرة.') }}</span></div>
     </div>
-    {% endfor %}
-    <button class="btn btn--green btn--sm" type="submit" disabled aria-disabled="true">{{ t('Show results', 'عرض النتائج') }}</button>
-    <p class="small muted">{{ t('Filters switch on when verified listings go live.', 'تُفعَّل عوامل التصفية عند نشر القوائم الموثّقة.') }}</p>
+    <button class="btn btn--block" type="submit" style="margin-block-start:22px">{{ cta_label }}{{ icon('arrow', 'dir-icon') }}</button>
+    <p class="notice notice--green" data-msg hidden tabindex="-1" style="margin-block-start:14px">{{ icon('check') }}<span>{{ t('Thank you. Your request is ready; online sending is being connected, so nothing has been sent yet.', 'شكرًا. طلبك جاهز؛ يجري ربط الإرسال الإلكتروني، لذا لم يُرسل شيء بعد.') }}</span></p>
   </form>
-  <div class="stack">
-    <p class="small muted" aria-live="polite">0 {{ results_label }}</p>
-    {{ empty_dir(title, text, fields, cta_label, cta_href) }}
+  <div class="stack-l">
+    {{ frame('', '', 'home', '4 / 3', '', False, img) }}
+    <ol class="timeline">
+      {% for h in fields %}<li><span class="when">{{ loop.index }}</span><span class="what">{{ h }}</span></li>{% endfor %}
+    </ol>
   </div>
 </div>
 {%- endmacro %}

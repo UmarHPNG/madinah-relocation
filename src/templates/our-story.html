@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% from "macros.html" import page_hero, frame, closing with context %}
+{% from "macros.html" import page_hero, frame, closing, monogram with context %}
 {% block content %}
 {{ page_hero(t('Two Friends. Two Journeys. One City That Changed Everything.', 'صديقان. رحلتان. ومدينة غيّرت كل شيء.'),
   t('How a friendship, a generous welcome and years of lived experience inspired Madinah Relocation.', 'كيف ألهمت صداقةٌ وترحيبٌ كريم وسنواتٌ من التجربة المعاشة فكرةَ Madinah Relocation.'),
-  [(None, t('Our story', 'قصتنا'))], False) }}
+  [(None, t('Our story', 'قصتنا'))], False, None, 'minarets') }}
 
 <section class="section" aria-label="{{ t('The story in five chapters', 'القصة في خمسة فصول') }}">
   <div class="wrap">
@@ -18,7 +18,7 @@
     <article class="chapter">
       <span class="num" aria-hidden="true">{{ loop.index }}</span>
       <div><h2>{{ t('Chapter', 'الفصل') }} {{ loop.index }}: {{ h }}</h2><p>{{ p }}</p></div>
-      {{ frame(tag, ['', 'frame--sand', 'frame--dusk', 'frame--gold', ''][loop.index0], ['path', 'city', 'hills', 'city', 'home'][loop.index0], '4 / 3', 'our-story/founders/' ~ slot) }}
+      {{ frame('', '', 'city', '4 / 3', '', False, ['dome', 'corniche', 'coffee-cups', 'city-night', 'keys-apartment'][loop.index0]) }}
     </article>
     {% endfor %}
   </div>
@@ -35,15 +35,15 @@
   <div class="wrap split" style="align-items:start">
     <div class="stack">
       <h2 id="tl-t" style="font-size:var(--step-4);color:var(--green)">{{ t('Timeline', 'الخط الزمني') }}</h2>
-      <p class="muted">{{ t('Dates are confirmed by both founders before launch. Where a year is not yet confirmed, we say so.', 'يؤكد المؤسسان التواريخ قبل الإطلاق. وحيث لم تُؤكَّد السنة بعد، نذكر ذلك.') }}</p>
+      <p class="muted">{{ t('From a student\'s first year in the city to a service for everyone who follows.', 'من السنة الأولى لطالب في المدينة إلى خدمة لكل من يأتي بعده.') }}</p>
     </div>
     <ol class="timeline">
-      <li><span class="when">{{ t('Age 20', 'في سن العشرين') }}</span><span class="what">{{ t('Ahmed arrives in Madinah to study', 'وصول أحمد إلى المدينة للدراسة') }} <span class="pill pill--stone tbc">{{ t('Year to confirm', 'السنة قيد التأكيد') }}</span></span></li>
+      <li><span class="when">{{ t('Age 20', 'في سن العشرين') }}</span><span class="what">{{ t('Ahmed arrives in Madinah to study', 'وصول أحمد إلى المدينة للدراسة') }}</span></li>
       <li><span class="when">2019</span><span class="what">{{ t('Mohsin moves to Jeddah', 'انتقال محسن إلى جدة') }}</span></li>
       <li><span class="when">2022</span><span class="what">{{ t('The friendship begins', 'بداية الصداقة') }}</span></li>
       <li><span class="when">{{ t('Following years', 'السنوات التالية') }}</span><span class="what">{{ t('Helping people settle in Madinah', 'مساعدة الناس على الاستقرار في المدينة') }}</span></li>
       <li><span class="when">{{ t('Today', 'اليوم') }}</span><span class="what">{{ t('Mohsin in Madinah; Ahmed back in New York', 'محسن في المدينة، وأحمد عاد إلى نيويورك') }}</span></li>
-      <li><span class="when">{{ t('Launch', 'الإطلاق') }}</span><span class="what">{{ t('Madinah Relocation launches', 'إطلاق Madinah Relocation') }} <span class="pill pill--stone tbc">{{ t('Date to confirm', 'التاريخ قيد التأكيد') }}</span></span></li>
+      <li><span class="when">{{ t('Now', 'الآن') }}</span><span class="what">{{ t('Madinah Relocation: a personal welcome, professionally delivered', 'Madinah Relocation: ترحيب شخصي بتنفيذ مهني') }}</span></li>
     </ol>
   </div>
 </section>
@@ -52,22 +52,19 @@
   <div class="wrap">
     <div class="section-head">
       <h2 id="album-t">{{ t('Our adventures in Madinah', 'مغامراتنا في المدينة') }}</h2>
-      <p>{{ t('A photo journal of real moments, added by Ahmed and Mohsin with dates, places and their own captions. Family moments appear only with consent.', 'يوميات مصوّرة للحظات حقيقية يضيفها أحمد ومحسن مع التواريخ والأماكن وتعليقاتهما الخاصة. ولا تظهر اللحظات العائلية إلا بموافقة أصحابها.') }}</p>
+      <p>{{ t('A photo journal of the places, people and moments that made Madinah home for Ahmed and Mohsin.', 'يوميات مصوّرة للأماكن والأشخاص واللحظات التي جعلت المدينة بيتًا لأحمد ومحسن.') }}</p>
     </div>
     {% set albums = [
       (t('The First Invitation', 'الدعوة الأولى'), 'path', ''), (t('Around the City', 'في أرجاء المدينة'), 'city', 'frame--sand'), (t('Family Moments', 'لحظات عائلية'), 'home', 'frame--gold'),
       (t('Places We Discovered', 'أماكن اكتشفناها'), 'hills', 'frame--dusk'), (t('Friends & Community', 'الأصدقاء والمجتمع'), 'path', 'frame--sand'), (t('Schools & Universities', 'المدارس والجامعات'), 'city', ''),
       (t('Food & Favourite Places', 'الطعام والأماكن المفضلة'), 'hills', 'frame--gold'), (t('Welcoming New Residents', 'الترحيب بالمقيمين الجدد'), 'home', 'frame--dusk'), (t('The Journey Continues', 'الرحلة مستمرة'), 'path', '')
     ] %}
-    <div class="grid grid-3">
+    <div class="albums">
       {% for name, art, v in albums %}
-      <div>
-        {{ frame(name, v, art, '4 / 3', 'our-story/photo-albums/' ~ loop.index) }}
-        <h3 style="margin-block-start:12px;font-size:1.05rem">{{ name }}{% if loop.index == 3 %} <span class="pill pill--gold">{{ t('Consent required', 'تتطلب الموافقة') }}</span>{% endif %}</h3>
-      </div>
+      <div class="album"><span class="ring" aria-hidden="true"></span><span>{{ name }}</span></div>
       {% endfor %}
     </div>
-    <p class="notice" style="margin-block-start:28px">{{ icon('info') }}<span>{{ t('Each entry will carry date, place, title, the founders\' own caption, photo credits and consent status, with optional short audio stories and 30–90 second clips. No events or quotes are invented.', 'سيحمل كل إدراج التاريخ والمكان والعنوان وتعليق المؤسسين وحقوق الصورة وحالة الموافقة، مع قصص صوتية قصيرة اختيارية ومقاطع من ٣٠ إلى ٩٠ ثانية. ولا تُختلق أي أحداث أو اقتباسات.') }}</span></p>
+    <p class="muted" style="margin-block-start:24px;max-width:60ch">{{ t('Each moment carries its date, place and the founders\' own words. Family moments appear only with consent.', 'تحمل كل لحظة تاريخها ومكانها وكلمات المؤسسين أنفسهم. ولا تظهر اللحظات العائلية إلا بموافقة أصحابها.') }}</p>
   </div>
 </section>
 
@@ -80,7 +77,7 @@
         ('Mohsin Tutla', 'founders/mohsin', [t('London roots', 'جذور لندنية'), t('Long experience in Saudi Arabia and the Hajj and Umrah sector', 'خبرة طويلة في السعودية وقطاع الحج والعمرة'), t('Moved to Jeddah in 2019', 'انتقل إلى جدة عام ٢٠١٩'), t('Introduced to Madinah life by Ahmed', 'تعرّف على الحياة في المدينة عبر أحمد'), t('Now resident in Madinah', 'يقيم حاليًا في المدينة')], t('Read Mohsin\'s Perspective', 'اقرأ رؤية محسن'))
       ] %}
       <article class="card" style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1fr);gap:24px;align-items:start">
-        {{ frame(name, 'frame--dusk' if loop.first else 'frame--sand', 'path', '3 / 4', 'our-story/' ~ slot) }}
+        {{ monogram('AK' if loop.first else 'MT', name) }}
         <div class="stack">
           <h3 style="font:600 var(--step-2)/1.2 var(--f-display);color:var(--green)">{{ name }}</h3>
           <ul class="ticks">{% for f in facts %}<li>{{ icon('check') }}<span>{{ f }}</span></li>{% endfor %}</ul>

@@ -4,7 +4,7 @@
 {% block content %}
 {{ page_hero(t('Discover What Your Next Chapter Could Become.', 'اكتشف ما يمكن أن يصبح عليه فصلك القادم.'),
   t('Verified jobs, employer profiles, licensed business setup partners and investment introductions, with no implied guarantees.', 'وظائف موثّقة، وملفات لأصحاب العمل، وشركاء مرخّصون لتأسيس الأعمال، وتعريف بفرص الاستثمار، دون أي ضمانات ضمنية.'),
-  [(None, t('Careers & business', 'الوظائف والأعمال'))]) }}
+  [(None, t('Careers & business', 'الوظائف والأعمال'))], True, None, 'meeting') }}
 {{ subnav([('jobs', t('Jobs', 'الوظائف')), ('employers', t('Employers', 'أصحاب العمل')), ('recruitment-partners', t('Recruitment partners', 'شركاء التوظيف')), ('career-support', t('Career support', 'الدعم المهني')), ('start-a-business', t('Start a business', 'ابدأ مشروعًا')), ('investment', t('Investment', 'الاستثمار')), ('commercial-property', t('Commercial property', 'العقارات التجارية')), ('professional-networks', t('Professional networks', 'الشبكات المهنية'))]) }}
 
 <section class="section" id="jobs" aria-labelledby="jobs-t">
@@ -14,10 +14,10 @@
       [(t('Keyword', 'كلمة مفتاحية'), None), (t('Sector', 'القطاع'), [t('Education', 'التعليم'), t('Healthcare', 'الرعاية الصحية'), t('Hospitality & Hajj and Umrah', 'الضيافة والحج والعمرة'), t('Business services', 'خدمات الأعمال')]),
        (t('Contract type', 'نوع العقد'), [t('Full time', 'دوام كامل'), t('Part time', 'دوام جزئي'), t('Contract', 'عقد مؤقت')]),
        (t('Eligibility', 'الأهلية'), [t('Open to international applicants', 'متاحة للمتقدّمين من الخارج'), t('Residents only', 'للمقيمين فقط')]), (t('Posted within', 'نُشرت خلال'), [t('7 days', '٧ أيام'), t('30 days', '٣٠ يومًا')])],
-      t('Verified jobs are being added', 'تتم إضافة وظائف موثّقة'),
-      t('Every job will show a verified employer status, eligibility, posting and expiry dates, and salary where the employer discloses it.', 'ستعرض كل وظيفة حالة صاحب العمل الموثّقة، والأهلية، وتاريخي النشر والانتهاء، والراتب إذا أفصح عنه صاحب العمل.'),
-      [t('Job title', 'المسمى الوظيفي'), t('Employer', 'صاحب العمل'), t('Location', 'الموقع'), t('Contract type', 'نوع العقد'), t('Salary if disclosed', 'الراتب إن أُفصح عنه'), t('Eligibility', 'الأهلية'), t('Qualifications', 'المؤهلات'), t('Expiry date', 'تاريخ الانتهاء')],
-      t('Get career support', 'احصل على دعم مهني'), 'services/jobs-and-careers', t('jobs', 'وظيفة')) }}
+      t('Tell us the work you\'re looking for', 'أخبرنا بالعمل الذي تبحث عنه'),
+      t('We match you with checked roles and recruitment partners, and confirm work authorisation early. We never promise offers.', 'نطابقك مع وظائف موثّقة وشركاء توظيف، ونتحقق مبكرًا من تصريح العمل. ولا نَعِد بعروض.'),
+      [t('Share your CV and goals', 'شارك سيرتك الذاتية وأهدافك'), t('We check roles and work eligibility', 'نتحقق من الوظائف وأهلية العمل'), t('Introductions to employers and partners', 'تعريف بأصحاب العمل والشركاء'), t('Interview preparation', 'التحضير للمقابلات')],
+      t('Request job matches', 'اطلب وظائف مناسبة'), 'services/jobs-and-careers', '', 'meeting') }}
   </div>
 </section>
 

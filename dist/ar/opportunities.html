@@ -137,9 +137,8 @@
 </dialog>
 
 <main id="main">
-<section class="page-hero on-green">
-  <svg class="path-art" viewBox="0 0 600 200" aria-hidden="true" focusable="false"><path d="M20 170 C 90 140, 110 30, 200 28 C 290 26, 280 140, 350 142 C 420 144, 440 40, 500 38 C 560 36, 560 140, 580 168" fill="none" stroke="#F8F5ED" stroke-width="22" stroke-linecap="round"/><circle cx="14" cy="182" r="14" fill="none" stroke="#C9A253" stroke-width="7"/><circle cx="588" cy="182" r="14" fill="none" stroke="#C9A253" stroke-width="7"/></svg>
-  <div class="wrap">
+<section class="page-hero on-green page-hero--photo">
+<div class="hero-photo"><img src="../assets/img/business-meeting-1600.webp" srcset="../assets/img/business-meeting-480.webp 480w, ../assets/img/business-meeting-960.webp 960w, ../assets/img/business-meeting-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 55vw" alt="اجتماع عمل حول طاولة اجتماعات" fetchpriority="high" loading="eager" style="object-position:50% 50%"></div>  <div class="wrap">
     <div>
       <ol class="crumbs">
         <li><a href="index.html">الرئيسية</a></li>
@@ -157,44 +156,41 @@
 <section class="section" id="jobs" aria-labelledby="jobs-t">
   <div class="wrap">
     <div class="section-head"><h2 id="jobs-t">لوحة الوظائف</h2><p>قدّم مباشرة أو عبر شريك بموافقتك. ولا يعني إدراج الوظيفة وعدًا بالتوظيف.</p></div>
-    <div class="dir">
-  <form class="filters" role="search" aria-label="عوامل التصفية" onsubmit="event.preventDefault()">
-    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></svg> تصفية</h2>
-    <div class="field">
-      <label for="f-1">كلمة مفتاحية</label>
-      <input id="f-1" type="text">
+    <div class="split" style="align-items:start">
+  <form class="card" data-module="simple-form" novalidate style="padding:clamp(22px,3vw,34px)">
+    <h3 style="font:600 var(--step-2)/1.2 var(--f-display);color:var(--green)">أخبرنا بالعمل الذي تبحث عنه</h3>
+    <p class="muted" style="margin-block:8px 22px">نطابقك مع وظائف موثّقة وشركاء توظيف، ونتحقق مبكرًا من تصريح العمل. ولا نَعِد بعروض.</p>
+    <div class="form-grid">
+      <div class="field">
+        <label for="f-1">كلمة مفتاحية</label>
+        <input id="f-1" type="text">
+      </div>
+      <div class="field">
+        <label for="f-2">القطاع</label>
+        <select id="f-2"><option>الكل</option><option>التعليم</option><option>الرعاية الصحية</option><option>الضيافة والحج والعمرة</option><option>خدمات الأعمال</option></select>
+      </div>
+      <div class="field">
+        <label for="f-3">نوع العقد</label>
+        <select id="f-3"><option>الكل</option><option>دوام كامل</option><option>دوام جزئي</option><option>عقد مؤقت</option></select>
+      </div>
+      <div class="field">
+        <label for="f-4">الأهلية</label>
+        <select id="f-4"><option>الكل</option><option>متاحة للمتقدّمين من الخارج</option><option>للمقيمين فقط</option></select>
+      </div>
+      <div class="field">
+        <label for="f-5">نُشرت خلال</label>
+        <select id="f-5"><option>الكل</option><option>٧ أيام</option><option>٣٠ يومًا</option></select>
+      </div>
+      <div class="field full"><label for="f-mail">بريدك الإلكتروني</label><input id="f-mail" type="email" required autocomplete="email"><span class="err">أدخل بريدًا لنرسل لك القائمة المختصرة.</span></div>
     </div>
-    <div class="field">
-      <label for="f-2">القطاع</label>
-      <select id="f-2"><option>الكل</option><option>التعليم</option><option>الرعاية الصحية</option><option>الضيافة والحج والعمرة</option><option>خدمات الأعمال</option></select>
-    </div>
-    <div class="field">
-      <label for="f-3">نوع العقد</label>
-      <select id="f-3"><option>الكل</option><option>دوام كامل</option><option>دوام جزئي</option><option>عقد مؤقت</option></select>
-    </div>
-    <div class="field">
-      <label for="f-4">الأهلية</label>
-      <select id="f-4"><option>الكل</option><option>متاحة للمتقدّمين من الخارج</option><option>للمقيمين فقط</option></select>
-    </div>
-    <div class="field">
-      <label for="f-5">نُشرت خلال</label>
-      <select id="f-5"><option>الكل</option><option>٧ أيام</option><option>٣٠ يومًا</option></select>
-    </div>
-    <button class="btn btn--green btn--sm" type="submit" disabled aria-disabled="true">عرض النتائج</button>
-    <p class="small muted">تُفعَّل عوامل التصفية عند نشر القوائم الموثّقة.</p>
+    <button class="btn btn--block" type="submit" style="margin-block-start:22px">اطلب وظائف مناسبة<svg class="dir-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+    <p class="notice notice--green" data-msg hidden tabindex="-1" style="margin-block-start:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>شكرًا. طلبك جاهز؛ يجري ربط الإرسال الإلكتروني، لذا لم يُرسل شيء بعد.</span></p>
   </form>
-  <div class="stack">
-    <p class="small muted" aria-live="polite">0 وظيفة</p>
-    <div class="empty">
-  <span class="pill pill--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> تتم إضافة القوائم الموثّقة</span>
-  <h3>تتم إضافة وظائف موثّقة</h3>
-  <p>ستعرض كل وظيفة حالة صاحب العمل الموثّقة، والأهلية، وتاريخي النشر والانتهاء، والراتب إذا أفصح عنه صاحب العمل.</p>
-  <div class="template-preview" aria-label="ما الذي سيعرضه كل إدراج">
-    <p class="small muted">سيعرض كل إدراج</p>
-    <dl><div><dt>1</dt><dd>المسمى الوظيفي</dd></div><div><dt>2</dt><dd>صاحب العمل</dd></div><div><dt>3</dt><dd>الموقع</dd></div><div><dt>4</dt><dd>نوع العقد</dd></div><div><dt>5</dt><dd>الراتب إن أُفصح عنه</dd></div><div><dt>6</dt><dd>الأهلية</dd></div><div><dt>7</dt><dd>المؤهلات</dd></div><div><dt>8</dt><dd>تاريخ الانتهاء</dd></div></dl>
-  </div>
-  <a class="btn btn--green" href="services/jobs-and-careers.html">احصل على دعم مهني<svg class="dir-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-</div>
+  <div class="stack-l">
+    <div class="frame frame--photo" style="--ar: 4 / 3"><img src="../assets/img/business-meeting-1600.webp" srcset="../assets/img/business-meeting-480.webp 480w, ../assets/img/business-meeting-960.webp 960w, ../assets/img/business-meeting-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="اجتماع عمل حول طاولة اجتماعات" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+
+    <ol class="timeline">
+<li><span class="when">1</span><span class="what">شارك سيرتك الذاتية وأهدافك</span></li><li><span class="when">2</span><span class="what">نتحقق من الوظائف وأهلية العمل</span></li><li><span class="when">3</span><span class="what">تعريف بأصحاب العمل والشركاء</span></li><li><span class="when">4</span><span class="what">التحضير للمقابلات</span></li>    </ol>
   </div>
 </div>
   </div>
@@ -215,15 +211,14 @@
     </div>
   </div>
 </section>
-<section class="closing on-green">
-  <svg class="path-art" viewBox="0 0 600 200" aria-hidden="true" focusable="false"><path d="M20 170 C 90 140, 110 30, 200 28 C 290 26, 280 140, 350 142 C 420 144, 440 40, 500 38 C 560 36, 560 140, 580 168" fill="none" stroke="#F8F5ED" stroke-width="22" stroke-linecap="round"/><circle cx="14" cy="182" r="14" fill="none" stroke="#C9A253" stroke-width="7"/><circle cx="588" cy="182" r="14" fill="none" stroke="#C9A253" stroke-width="7"/></svg>
+<section class="photo-band closing-band">
+  <img src="https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="100vw" alt="منظر جوي للمسجد النبوي والمدينة عند الغروب" loading="lazy" decoding="async" style="object-position:50% 50%">
   <div class="wrap">
     <h2>هل تنتقل من أجل العمل أو مشروع؟</h2>
     <p>غالبًا ما يحدد عرض العمل أو خطة المشروع مسار الإقامة. ابدأ من هناك.</p>
-    <div class="hero-actions" style="justify-content:center;margin-block-start:0">
+    <div class="hero-actions">
       <a class="btn" href="plan-your-move.html">ابدأ رحلة انتقالي<svg class="dir-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-      <a class="btn btn--line" href="contact.html#book">تحدّث إلى مستشار</a>
-    </div>
+<a class="btn btn--line on-dark" href="contact.html#book">تحدّث إلى مستشار</a>    </div>
   </div>
 </section>
 </main>
@@ -262,7 +257,6 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 Madinah Relocation. جميع الحقوق محفوظة. لا ترتبط بأي جهة حكومية.</span>
-      <span>تفاصيل التواصل والمكتب وساعات الدعم قيد التأكيد.</span>
     </div>
   </div>
 </footer>

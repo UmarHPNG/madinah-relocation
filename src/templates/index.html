@@ -2,6 +2,7 @@
 {% from "macros.html" import frame, closing with context %}
 {% block content %}
 <section class="map-hero on-green" data-module="map-hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">{{ photo('city-night', '100vw', True) }}</div>
   <div class="wrap">
     <div>
       <h1 id="hero-title">{{ t('Your New Life in Madinah Starts Here.', 'حياتك الجديدة في المدينة تبدأ من هنا.') }}</h1>
@@ -48,7 +49,7 @@
         {% endfor %}
         <g class="landmark"><text x="316" y="295">{{ t('Prophet\'s Mosque', 'المسجد النبوي') }}</text></g>
       </svg>
-      <p class="map-note">{{ t('Illustrative, not to scale. Verified places are added as listings are confirmed.', 'توضيحية وليست بمقياس رسم. تُضاف الأماكن الموثّقة عند تأكيدها.') }}</p>
+      <p class="map-note">{{ t('Illustrative map, not to scale.', 'خريطة توضيحية، ليست بمقياس رسم.') }}</p>
       <div class="map-panel" aria-live="polite">
         {% for r in REASONS %}
         <div data-panel="{{ r.id }}"{% if not loop.first %} hidden{% endif %}>
@@ -71,10 +72,10 @@
       <a class="btn btn--green" href="{{ url('why-madinah') }}">{{ t('Why Madinah?', 'لماذا المدينة؟') }}{{ icon('arrow', 'dir-icon') }}</a>
     </div>
     <div class="grid grid-2">
-      {{ frame(t('a family unpacking at home', 'عائلة تفرغ أمتعتها في منزلها'), '', 'home', '3 / 4', 'home/hero-video/family-unpacking') }}
+      {{ frame('', '', 'home', '3 / 4', '', False, 'street-sunrise') }}
       <div class="grid" style="align-content:end">
-        {{ frame(t('a university campus', 'حرم جامعي'), 'frame--sand', 'city', '1 / 1', 'home/city-photography/campus') }}
-        {{ frame(t('a neighbourhood cafe', 'مقهى في الحي'), 'frame--gold', 'hills', '1 / 1', 'home/city-photography/cafe') }}
+        {{ frame('', '', 'city', '1 / 1', '', False, 'kids-boxes') }}
+        {{ frame('', '', 'hills', '1 / 1', '', False, 'coffee-cups') }}
       </div>
     </div>
   </div>
@@ -86,12 +87,13 @@
       <h2 id="why-t">{{ t('Six reasons people come', 'ستة أسباب تأتي بالناس') }}</h2>
       <p>{{ t('Each reason has its own journey: the practical reality, the honest caveats and the services that usually help.', 'لكل سبب رحلته الخاصة: الواقع العملي، والتنبيهات الصريحة، والخدمات التي تساعد عادةً.') }}</p>
     </div>
-    <div class="grid grid-3">
+    {% set rphoto = {'faith': 'prayer-father-son', 'study': 'classroom', 'family': 'kids-boxes', 'career': 'meeting', 'business': 'handshake-key', 'lifestyle': 'coffee-setup'} %}
+    <div class="grid grid-3" style="row-gap:40px">
       {% for r in REASONS %}
-      <a class="card card-link" href="{{ url(r.slug) }}">
-        <span class="icon-badge">{{ icon(r.icon) }}</span>
-        <h3 style="margin-block-start:18px">{{ tr(r.name) }}</h3>
-        <p>{{ tr(JOURNEY_BY_SLUG[r.slug].title) }}</p>
+      <a class="photo-card" href="{{ url(r.slug) }}">
+        {{ frame('', '', 'city', '4 / 3', '', False, rphoto[r.id]) }}
+        <span class="meta">{{ icon(r.icon) }}{{ tr(r.name) }}</span>
+        <h3>{{ tr(JOURNEY_BY_SLUG[r.slug].title) }}</h3>
       </a>
       {% endfor %}
     </div>
@@ -120,7 +122,7 @@
 
 <section class="section section--green on-green" aria-labelledby="friend-t">
   <div class="wrap split">
-    {{ frame(t('Ahmed and Mohsin in Madinah', 'أحمد ومحسن في المدينة'), 'frame--dusk', 'path', '4 / 5', 'our-story/founders/FOUNDERS_PHOTO_01') }}
+    {{ frame('', '', 'path', '4 / 5', '', False, 'minarets') }}
     <div class="stack-l">
       <h2 id="friend-t" style="font-size:var(--step-4)">{{ t('One friend welcoming another.', 'صديقٌ يرحّب بصديقه.') }}</h2>
       <p class="lead">{{ t('Our story began when Ahmed Kurtagic opened his Madinah home and community to Mohsin Tutla. That experience inspired a service built around genuine human connection and professional reliability.', 'بدأت قصتنا عندما فتح أحمد كورتاجيتش بيته ومجتمعه في المدينة لمحسن تُتلا. وألهمت تلك التجربة خدمةً تقوم على التواصل الإنساني الصادق والموثوقية المهنية.') }}</p>
@@ -167,7 +169,7 @@
       </ul>
       <a class="btn btn--green" href="{{ url('services/madinah-buddy') }}">{{ t('Explore the Buddy Programme', 'تعرّف على برنامج الرفيق') }}{{ icon('arrow', 'dir-icon') }}</a>
     </div>
-    {{ frame(t('a buddy\'s first walk with a new family', 'أول جولة للرفيق مع عائلة جديدة'), 'frame--sand', 'path', '5 / 4', 'community/buddy/first-walk') }}
+    {{ frame('', '', 'path', '5 / 4', '', False, 'coffee-offer') }}
   </div>
 </section>
 
@@ -175,14 +177,13 @@
   <div class="wrap">
     <div class="section-head">
       <h2 id="res-t">{{ t('City resources', 'موارد المدينة') }}</h2>
-      <p>{{ t('We only show real, verified listings. Each directory opens as its listings are confirmed, with a last-verified date on every entry.', 'لا نعرض إلا قوائم حقيقية وموثّقة. يُفتح كل دليل عند تأكيد قوائمه، مع تاريخ آخر تحقق على كل إدراج.') }}</p>
+      <p>{{ t('Homes, schools, jobs and events, checked by our team before we recommend them.', 'منازل ومدارس ووظائف وفعاليات، يتحقق منها فريقنا قبل أن نرشّحها لك.') }}</p>
     </div>
     <div class="grid grid-4">
       {% for slug, ic, name in RESOURCES %}
       <a class="card card-link" href="{{ url(slug) }}">
         <span class="icon-badge">{{ icon(ic) }}</span>
-        <h3 style="margin-block-start:16px;font-size:1.05rem">{{ tr(name) }}</h3>
-        <p><span class="pill pill--gold">{{ tr(UI.listings_soon) }}</span></p>
+        <h3 style="font-size:1.05rem">{{ tr(name) }}</h3>
       </a>
       {% endfor %}
     </div>
@@ -193,21 +194,21 @@
   <div class="wrap">
     <div class="section-head">
       <h2 id="real-t">{{ t('Real journeys', 'رحلات حقيقية') }}</h2>
-      <p>{{ t('We start with our founders\' documented story. Other journeys are clearly marked as editorial scenarios until real stories are collected with consent.', 'نبدأ بقصة مؤسسينا الموثّقة. وتُوسَم الرحلات الأخرى بوضوح بأنها سيناريوهات تحريرية حتى نجمع قصصًا حقيقية بموافقة أصحابها.') }}</p>
+      <p>{{ t('How people make Madinah home, starting with the friendship that began it all.', 'كيف يجعل الناس من المدينة بيتًا لهم، بدءًا بالصداقة التي بدأ بها كل شيء.') }}</p>
     </div>
     <div class="grid grid-3">
       <a class="card-link" href="{{ url('our-story') }}">
-        {{ frame(t('the first invitation', 'الدعوة الأولى'), '', 'path', '4 / 3', 'our-story/photo-albums/the-first-invitation') }}
+        {{ frame('', '', 'path', '4 / 3', '', False, 'tea-friends') }}
         <p style="margin-block:16px 6px"><span class="pill">{{ t('Founders\' story', 'قصة المؤسسين') }}</span></p>
         <h3>{{ t('The Invitation That Changed Everything', 'الدعوة التي غيّرت كل شيء') }}</h3>
       </a>
       <a class="card-link" href="{{ url('stories') }}#first-30-days">
-        {{ frame(t('a newcomer\'s first week', 'الأسبوع الأول لقادم جديد'), 'frame--sand', 'city', '4 / 3', 'stories/blog/first-30-days') }}
+        {{ frame('', '', 'city', '4 / 3', '', False, 'historic-facade') }}
         <p style="margin-block:16px 6px"><span class="pill pill--stone">{{ t('Editorial scenario', 'سيناريو تحريري') }}</span></p>
         <h3>{{ t('A Newcomer\'s First 30 Days', 'أول ٣٠ يومًا لقادم جديد') }}</h3>
       </a>
       <a class="card-link" href="{{ url('stories') }}#moving-a-family">
-        {{ frame(t('a family at the airport', 'عائلة في المطار'), 'frame--gold', 'hills', '4 / 3', 'stories/blog/moving-a-family') }}
+        {{ frame('', '', 'hills', '4 / 3', '', False, 'plane') }}
         <p style="margin-block:16px 6px"><span class="pill pill--stone">{{ t('Editorial scenario', 'سيناريو تحريري') }}</span></p>
         <h3>{{ t('Moving a Family Internationally', 'نقل عائلة إلى بلد آخر') }}</h3>
       </a>

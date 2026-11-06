@@ -137,9 +137,8 @@
 </dialog>
 
 <main id="main">
-<section class="page-hero on-green">
-  <svg class="path-art" viewBox="0 0 600 200" aria-hidden="true" focusable="false"><path d="M20 170 C 90 140, 110 30, 200 28 C 290 26, 280 140, 350 142 C 420 144, 440 40, 500 38 C 560 36, 560 140, 580 168" fill="none" stroke="#F8F5ED" stroke-width="22" stroke-linecap="round"/><circle cx="14" cy="182" r="14" fill="none" stroke="#C9A253" stroke-width="7"/><circle cx="588" cy="182" r="14" fill="none" stroke="#C9A253" stroke-width="7"/></svg>
-  <div class="wrap">
+<section class="page-hero on-green page-hero--photo">
+<div class="hero-photo"><img src="https://images.pexels.com/photos/36353282/pexels-photo-36353282.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/36353282/pexels-photo-36353282.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/36353282/pexels-photo-36353282.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/36353282/pexels-photo-36353282.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/36353282/pexels-photo-36353282.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 55vw" alt="غرفة معيشة بأريكة بنية وإضاءة معلّقة" fetchpriority="high" loading="eager" style="object-position:50% 50%"></div>  <div class="wrap">
     <div>
       <ol class="crumbs">
         <li><a href="index.html">الرئيسية</a></li>
@@ -157,56 +156,53 @@
 <section class="section" id="rent" aria-labelledby="rent-t">
   <div class="wrap">
     <div class="section-head"><h2 id="rent-t">منازل للإيجار</h2><p>يعرض كل إدراج مصدره، وما إذا كان عرضًا من طرف آخر أم منزلًا نديره نحن.</p></div>
-    <div class="dir">
-  <form class="filters" role="search" aria-label="عوامل التصفية" onsubmit="event.preventDefault()">
-    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></svg> تصفية</h2>
-    <div class="field">
-      <label for="f-1">الموقع</label>
-      <select id="f-1"><option>الكل</option><option>قرب المسجد النبوي</option><option>منطقة قباء</option><option>الشمال باتجاه أُحد</option><option>قرب الجامعة الإسلامية</option></select>
+    <div class="split" style="align-items:start">
+  <form class="card" data-module="simple-form" novalidate style="padding:clamp(22px,3vw,34px)">
+    <h3 style="font:600 var(--step-2)/1.2 var(--f-display);color:var(--green)">أخبرنا بما تبحث عنه</h3>
+    <p class="muted" style="margin-block:8px 22px">يتحقق فريق السكن من العروض والصور والتوفّر الفعلي، ثم يرسل لك قائمة مختصرة بشروط العقد والرسوم.</p>
+    <div class="form-grid">
+      <div class="field">
+        <label for="f-1">الموقع</label>
+        <select id="f-1"><option>الكل</option><option>قرب المسجد النبوي</option><option>منطقة قباء</option><option>الشمال باتجاه أُحد</option><option>قرب الجامعة الإسلامية</option></select>
+      </div>
+      <div class="field">
+        <label for="f-2">غرف النوم</label>
+        <select id="f-2"><option>الكل</option><option>1</option><option>2</option><option>3</option><option>4+</option></select>
+      </div>
+      <div class="field">
+        <label for="f-3">دورات المياه</label>
+        <select id="f-3"><option>الكل</option><option>1</option><option>2</option><option>3+</option></select>
+      </div>
+      <div class="field">
+        <label for="f-4">الميزانية الشهرية</label>
+        <input id="f-4" type="text">
+      </div>
+      <div class="field">
+        <label for="f-5">التأثيث</label>
+        <select id="f-5"><option>الكل</option><option>مؤثث</option><option>غير مؤثث</option></select>
+      </div>
+      <div class="field">
+        <label for="f-6">مدة العقد</label>
+        <select id="f-6"><option>الكل</option><option>أقل من ٦ أشهر</option><option>٦–١٢ شهرًا</option><option>أكثر من ١٢ شهرًا</option></select>
+      </div>
+      <div class="field">
+        <label for="f-7">بالقرب من</label>
+        <select id="f-7"><option>الكل</option><option>مدرسة</option><option>مكان عملي</option></select>
+      </div>
+      <div class="field">
+        <label for="f-8">متاح من</label>
+        <input id="f-8" type="text">
+      </div>
+      <div class="field full"><label for="f-mail">بريدك الإلكتروني</label><input id="f-mail" type="email" required autocomplete="email"><span class="err">أدخل بريدًا لنرسل لك القائمة المختصرة.</span></div>
     </div>
-    <div class="field">
-      <label for="f-2">غرف النوم</label>
-      <select id="f-2"><option>الكل</option><option>1</option><option>2</option><option>3</option><option>4+</option></select>
-    </div>
-    <div class="field">
-      <label for="f-3">دورات المياه</label>
-      <select id="f-3"><option>الكل</option><option>1</option><option>2</option><option>3+</option></select>
-    </div>
-    <div class="field">
-      <label for="f-4">الميزانية الشهرية</label>
-      <input id="f-4" type="text">
-    </div>
-    <div class="field">
-      <label for="f-5">التأثيث</label>
-      <select id="f-5"><option>الكل</option><option>مؤثث</option><option>غير مؤثث</option></select>
-    </div>
-    <div class="field">
-      <label for="f-6">مدة العقد</label>
-      <select id="f-6"><option>الكل</option><option>أقل من ٦ أشهر</option><option>٦–١٢ شهرًا</option><option>أكثر من ١٢ شهرًا</option></select>
-    </div>
-    <div class="field">
-      <label for="f-7">بالقرب من</label>
-      <select id="f-7"><option>الكل</option><option>مدرسة</option><option>مكان عملي</option></select>
-    </div>
-    <div class="field">
-      <label for="f-8">متاح من</label>
-      <input id="f-8" type="text">
-    </div>
-    <button class="btn btn--green btn--sm" type="submit" disabled aria-disabled="true">عرض النتائج</button>
-    <p class="small muted">تُفعَّل عوامل التصفية عند نشر القوائم الموثّقة.</p>
+    <button class="btn btn--block" type="submit" style="margin-block-start:22px">اطلب قائمة منازل<svg class="dir-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+    <p class="notice notice--green" data-msg hidden tabindex="-1" style="margin-block-start:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>شكرًا. طلبك جاهز؛ يجري ربط الإرسال الإلكتروني، لذا لم يُرسل شيء بعد.</span></p>
   </form>
-  <div class="stack">
-    <p class="small muted" aria-live="polite">0 منزل</p>
-    <div class="empty">
-  <span class="pill pill--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> تتم إضافة القوائم الموثّقة</span>
-  <h3>قوائم الإيجار تُفتح قريبًا</h3>
-  <p>لا ننشر المنازل إلا بعد التحقق من الإدراج والصور وتاريخ التوفّر الفعلي. وفي الأثناء، يمكن لفريق البحث عن المنازل أن يبحث لك الآن.</p>
-  <div class="template-preview" aria-label="ما الذي سيعرضه كل إدراج">
-    <p class="small muted">سيعرض كل إدراج</p>
-    <dl><div><dt>1</dt><dd>صور موثّقة</dd></div><div><dt>2</dt><dd>الخريطة والمساحة</dd></div><div><dt>3</dt><dd>المرافق</dd></div><div><dt>4</dt><dd>شروط العقد والرسوم</dd></div><div><dt>5</dt><dd>تاريخ التوفّر الفعلي</dd></div><div><dt>6</dt><dd>مصدر الإدراج</dd></div><div><dt>7</dt><dd>حالة الفحص</dd></div><div><dt>8</dt><dd>احجز معاينة</dd></div></dl>
-  </div>
-  <a class="btn btn--green" href="services/home-finding.html">اطلب منا إيجاد منزل<svg class="dir-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-</div>
+  <div class="stack-l">
+    <div class="frame frame--photo" style="--ar: 4 / 3"><img src="https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 50vw" alt="غرفة معيشة مشرقة تطل على المدينة" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+
+    <ol class="timeline">
+<li><span class="when">1</span><span class="what">شارك احتياجاتك والحي والميزانية</span></li><li><span class="when">2</span><span class="what">نتحقق من كل عرض وصوره وتوفّره</span></li><li><span class="when">3</span><span class="what">تصلك قائمة مختصرة وتحجز المعاينات</span></li><li><span class="when">4</span><span class="what">مراجعة العقد وإيجار وفحص الاستلام</span></li>    </ol>
   </div>
 </div>
   </div>
@@ -225,27 +221,23 @@
 <section class="section" id="abbassi-capital" aria-labelledby="ab-t">
   <div class="wrap split">
     <div class="stack-l">
-      <span class="pill pill--gold">الشراكة قيد التحقق</span>
       <h2 id="ab-t" style="font-size:var(--step-4);color:var(--green)">Abbassi Capital</h2>
       <p class="lead">تعريف بالعقارات ودعم في السكن، وفق ترتيبات تجارية وتراخيص موثّقة.</p>
-      <p class="muted">ستُنشر التفاصيل وإفصاحات الإحالة هنا بعد تأكيد الاتفاقية والتراخيص.</p>
+      <p class="muted">يتم التعريف بموافقتك، ونفصح دائمًا عن أي علاقة إحالة.</p>
       <a class="link-arrow" href="partners.html">كيف نتحقق من الشركاء<svg class="dir-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
     </div>
-    <div class="frame frame--sand" style="--ar: 5 / 4" data-asset-slot="partners/logos/abbassi-capital">
-  <svg class="frame-art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="currentColor" d="M40 200v-90l70-50 70 50v90zM210 200v-120h150v120zM230 100h30v30h-30zM310 100h30v30h-30zM90 130h40v70H90z"/></svg>
-  <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg>صورة قادمة: Abbassi Capital</span>
-</div>
+    <div class="frame frame--photo" style="--ar: 5 / 4"><img src="https://images.pexels.com/photos/7599735/pexels-photo-7599735.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/7599735/pexels-photo-7599735.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/7599735/pexels-photo-7599735.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/7599735/pexels-photo-7599735.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/7599735/pexels-photo-7599735.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 50vw" alt="وكيل يحمل مفاتيح منزل جديد" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+
   </div>
 </section>
-<section class="closing on-green">
-  <svg class="path-art" viewBox="0 0 600 200" aria-hidden="true" focusable="false"><path d="M20 170 C 90 140, 110 30, 200 28 C 290 26, 280 140, 350 142 C 420 144, 440 40, 500 38 C 560 36, 560 140, 580 168" fill="none" stroke="#F8F5ED" stroke-width="22" stroke-linecap="round"/><circle cx="14" cy="182" r="14" fill="none" stroke="#C9A253" stroke-width="7"/><circle cx="588" cy="182" r="14" fill="none" stroke="#C9A253" stroke-width="7"/></svg>
+<section class="photo-band closing-band">
+  <img src="https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/4321694/pexels-photo-4321694.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="100vw" alt="منظر جوي للمسجد النبوي والمدينة عند الغروب" loading="lazy" decoding="async" style="object-position:50% 50%">
   <div class="wrap">
     <h2>هل تريد أن نبدأ البحث؟</h2>
     <p>أخبرنا أين ستعمل أو تدرس، وميزانيتك، وموعد انتقالك.</p>
-    <div class="hero-actions" style="justify-content:center;margin-block-start:0">
+    <div class="hero-actions">
       <a class="btn" href="plan-your-move.html">ابدأ رحلة انتقالي<svg class="dir-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-      <a class="btn btn--line" href="contact.html#book">تحدّث إلى مستشار</a>
-    </div>
+<a class="btn btn--line on-dark" href="contact.html#book">تحدّث إلى مستشار</a>    </div>
   </div>
 </section>
 </main>
@@ -284,7 +276,6 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 Madinah Relocation. جميع الحقوق محفوظة. لا ترتبط بأي جهة حكومية.</span>
-      <span>تفاصيل التواصل والمكتب وساعات الدعم قيد التأكيد.</span>
     </div>
   </div>
 </footer>

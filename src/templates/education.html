@@ -4,7 +4,7 @@
 {% block content %}
 {{ page_hero(t('Find the Right Place to Learn and Grow.', 'اعثر على المكان المناسب للتعلّم والنمو.'),
   t('Schools, nurseries, universities, Arabic and Islamic studies, with admissions guidance from people who have done it.', 'المدارس ورياض الأطفال والجامعات والدراسات العربية والإسلامية، مع إرشاد في القبول من أشخاص خاضوا التجربة.'),
-  [(None, t('Education', 'التعليم'))], False) }}
+  [(None, t('Education', 'التعليم'))], False, None, 'lecture') }}
 {{ subnav([('schools', t('Schools', 'المدارس')), ('nurseries', t('Nurseries', 'رياض الأطفال')), ('universities', t('Universities', 'الجامعات')), ('arabic', t('Arabic learning', 'تعلّم العربية')), ('islamic-studies', t('Islamic studies', 'الدراسات الإسلامية')), ('tutoring', t('Tutoring', 'الدروس الخصوصية')), ('tours', t('School tours', 'جولات المدارس')), ('admissions', t('Admissions guidance', 'إرشاد القبول'))]) }}
 
 <section class="section" id="schools" aria-labelledby="sch-t">
@@ -18,10 +18,10 @@
        (t('Neighbourhood', 'الحي'), None), (t('Annual fees', 'الرسوم السنوية'), None),
        (t('Admissions', 'القبول'), [t('Open', 'مفتوح'), t('Waiting list', 'قائمة انتظار')]), (t('Transport', 'النقل'), [t('School bus', 'حافلة مدرسية')]),
        (t('Gender', 'الجنس'), [t('Boys', 'بنين'), t('Girls', 'بنات'), t('Mixed (early years)', 'مختلط (المراحل المبكرة)')])],
-      t('School profiles open soon', 'ملفات المدارس تُفتح قريبًا'),
-      t('Each school appears only with its official details, fees and admissions criteria confirmed, and a last-verified date.', 'لا تظهر أي مدرسة إلا بعد تأكيد بياناتها الرسمية ورسومها ومعايير القبول، مع تاريخ آخر تحقق.'),
-      [t('Official name', 'الاسم الرسمي'), t('Verified location', 'الموقع الموثّق'), t('Curriculum', 'المنهج'), t('Fees', 'الرسوم'), t('Admissions criteria', 'معايير القبول'), t('School year', 'العام الدراسي'), t('Photos with rights', 'صور مرخّصة'), t('Request an introduction', 'اطلب تعريفًا')],
-      t('Ask us to shortlist schools', 'اطلب منا قائمة مدارس'), 'services/schools-and-universities', t('schools', 'مدرسة')) }}
+      t('Find the right school', 'اعثر على المدرسة المناسبة'),
+      t('Tell us your children\'s ages and what matters to you. We compare schools, check fees and arrange tours and introductions.', 'أخبرنا بأعمار أطفالك وما يهمّك. نقارن بين المدارس، ونتحقق من الرسوم، ونرتّب الجولات والتعريف.'),
+      [t('Share ages, curriculum and area', 'شارك الأعمار والمنهج والحي'), t('We compare schools and check fees', 'نقارن المدارس ونتحقق من الرسوم'), t('Tours and introductions are arranged', 'نرتّب الجولات والتعريف'), t('Admission is decided by the school', 'القبول قرار المدرسة')],
+      t('Request a school shortlist', 'اطلب قائمة مدارس'), 'services/schools-and-universities', '', 'classroom') }}
   </div>
 </section>
 

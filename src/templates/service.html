@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "macros.html" import page_hero, frame, closing, faq_list, ticks with context %}
 {% block content %}
+{% set simg = {"relocation-planning": "city-dusk", "immigration-residency": "passport", "international-shipping": "boxes-labelled", "customs-and-delivery": "movers", "temporary-accommodation": "studio-flat", "home-finding": "keys-apartment", "home-furnishing": "living-room", "digital-onboarding": "father-son-laptop", "banking-and-utilities": "keys-handover", "transport-and-cars": "corniche", "schools-and-universities": "classroom", "jobs-and-careers": "meeting", "business-and-investment": "handshake-key", "healthcare-and-wellbeing": "family-meal", "city-orientation": "street-sunrise", "madinah-buddy": "coffee-offer", "concierge": "coffee-pour", "corporate-relocation": "meeting", "pet-relocation": "boxes-car", "departure-and-return": "arrivals"}[s.slug] %}
 {% set aside %}
 <dl class="hero-facts">
   <div><dt>{{ t('Who it is for', 'لمن هذه الخدمة') }}</dt><dd>{{ tr(s.who) }}</dd></div>
@@ -8,8 +9,8 @@
   <div><dt>{{ t('Price basis', 'أساس التسعير') }}</dt><dd>{{ t('Tailored quote; third-party and government charges shown separately', 'عرض سعر مخصّص؛ مع عرض رسوم الأطراف الأخرى والرسوم الحكومية بشكل منفصل') }}</dd></div>
 </dl>
 {% endset %}
-<section class="page-hero on-green">
-  {{ PATH_ART }}
+<section class="page-hero on-green page-hero--photo">
+  <div class="hero-photo">{{ photo(simg, '(max-width: 720px) 100vw, 55vw', True) }}</div>
   <div class="wrap">
     <div>
       <ol class="crumbs"><li><a href="{{ url('index') }}">{{ tr(UI.home) }}</a></li><li><a href="{{ url('services') }}">{{ t('Services', 'الخدمات') }}</a></li><li><span aria-current="page">{{ tr(s.name) }}</span></li></ol>

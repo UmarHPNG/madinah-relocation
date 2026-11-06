@@ -3,7 +3,7 @@
 {% block content %}
 {{ page_hero(t('Every Journey to Madinah Has a Story.', 'لكل رحلة إلى المدينة قصة.'),
   t('Founders\' adventures, family moves, student journeys and practical guides. Real stories appear only with consent; scenarios are clearly marked.', 'مغامرات المؤسسين، وانتقال العائلات، ورحلات الطلاب، وأدلة عملية. لا تظهر القصص الحقيقية إلا بموافقة أصحابها، وتُوسَم السيناريوهات بوضوح.'),
-  [(None, t('Stories & guides', 'قصص وأدلة'))], False) }}
+  [(None, t('Stories & guides', 'قصص وأدلة'))], False, None, 'father-son-reading') }}
 {% set cats = [('founders', t('Founders\' adventures', 'مغامرات المؤسسين')), ('family', t('Family moves', 'انتقال العائلات')), ('student', t('Student journeys', 'رحلات الطلاب')), ('pro', t('Professional journeys', 'رحلات مهنية')), ('everyday', t('Everyday Madinah', 'المدينة اليومية')), ('tips', t('Relocation tips', 'نصائح الانتقال')), ('diaries', t('Neighbourhood diaries', 'يوميات الأحياء')), ('video', t('Video stories', 'قصص مصوّرة'))] %}
 {% set posts = [
   ('founders', 'founders', t('The Invitation That Changed Everything', 'الدعوة التي غيّرت كل شيء'), 'real', 'path', ''),
@@ -26,17 +26,15 @@
     <div class="grid grid-3" style="row-gap:40px">
       {% for id, cat, h, kind, art, v in posts %}
       <article id="{{ id }}" data-item data-cat="{{ cat }}">
-        {{ frame(h, v, art, '4 / 3', 'stories/blog/' ~ id) }}
+        {{ frame('', '', art, '4 / 3', '', False, {'founders':'tea-friends','ahmed':'minarets','mohsin':'corniche','home':'coffee-cups','introductions':'coffee-offer','first-30-days':'historic-facade','moving-a-family':'kids-boxes','real-cost':'living-room','what-we-learned':'street-sunrise'}[id]) }}
         <p style="margin-block:14px 6px;display:flex;gap:6px;flex-wrap:wrap">
           {% if kind == 'real' %}<span class="pill">{{ t('Founders\' story', 'قصة المؤسسين') if cat == 'founders' else t('Real story', 'قصة حقيقية') }}</span>{% else %}<span class="pill pill--stone">{{ t('Editorial scenario', 'سيناريو تحريري') }}</span>{% endif %}
-          <span class="pill pill--gold">{{ t('In preparation', 'قيد الإعداد') }}</span>
         </p>
         <h3 style="font:600 var(--step-2)/1.25 var(--f-display);color:var(--green)">{{ h }}</h3>
       </article>
       {% endfor %}
     </div>
     <div class="empty" data-empty hidden style="margin-block-start:24px"><h3>{{ t('Nothing in this category yet', 'لا يوجد شيء في هذه الفئة بعد') }}</h3><p>{{ t('Stories are added as they are written and approved. Choose another category or read the founders\' story.', 'تُضاف القصص عند كتابتها والموافقة عليها. اختر فئة أخرى أو اقرأ قصة المؤسسين.') }}</p><a class="btn btn--green" href="{{ url('our-story') }}">{{ t('Read Our Story', 'اقرأ قصتنا') }}</a></div>
-    <p class="notice" style="margin-block-start:32px">{{ icon('info') }}<span>{{ t('Each article will carry a verified author, publish date, reading time, practical takeaways, a related service and a consent statement where appropriate. Testimonials are shown only from verified clients with consent; we never invent quotations.', 'ستحمل كل مقالة اسم كاتب موثّق وتاريخ النشر ومدة القراءة وخلاصات عملية وخدمة ذات صلة وبيان موافقة عند الحاجة. ولا تُعرض الشهادات إلا من عملاء موثّقين وبموافقتهم؛ ولا نختلق أي اقتباسات.') }}</span></p>
   </div>
 </section>
 {{ closing(t('Your story could be next.', 'قد تكون قصتك التالية.'), t('Tell us what brings you to Madinah.', 'أخبرنا ما الذي يأتي بك إلى المدينة.'), tr(CTA_PLAN)) }}

@@ -3,7 +3,7 @@
 {% block content %}
 {{ page_hero(t('Tell Us Your Story. We\'ll Help You Plan the Next Chapter.', 'أخبرنا قصتك، وسنساعدك على التخطيط للفصل التالي.'),
   t('Six short steps, about eight minutes. You will receive a relocation assessment, eligibility caveats, a checklist, indicative stages, a quote request and a named case owner.', 'ست خطوات قصيرة، نحو ثماني دقائق. ستحصل على تقييم للانتقال، وتنبيهات حول الأهلية، وقائمة مهام، ومراحل تقديرية، وطلب عرض سعر، ومسؤول حالة معروف بالاسم.'),
-  [(None, t('Plan your move', 'خطّط لانتقالك'))], False) }}
+  [(None, t('Plan your move', 'خطّط لانتقالك'))], False, None, 'plane') }}
 <section class="section" style="background:var(--sand-2)">
   <div class="wrap wizard" data-module="wizard">
     {% set names = [t('Your reason', 'سببك'), t('Your situation', 'وضعك'), t('Your preferences', 'تفضيلاتك'), t('Services', 'الخدمات'), t('Consultation', 'الاستشارة'), t('Review', 'المراجعة')] %}

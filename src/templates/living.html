@@ -3,16 +3,16 @@
 {% block content %}
 {{ page_hero(t('Life Happens Between the Landmarks.', 'الحياة تحدث بين المعالم.'),
   t('Where to eat, shop, exercise, see a doctor, bank and get things done, with practical how-to guides for your first weeks.', 'أين تأكل وتتسوّق وتمارس الرياضة وتراجع الطبيب وتتعامل مع البنك وتنجز أمورك، مع أدلة عملية لأسابيعك الأولى.'),
-  [(None, t('Living in Madinah', 'العيش في المدينة'))], False) }}
+  [(None, t('Living in Madinah', 'العيش في المدينة'))], False, None, 'coffee-pour') }}
 
 <section class="section" aria-labelledby="dirs-t">
   <div class="wrap">
-    <div class="section-head"><h2 id="dirs-t">{{ t('City directories', 'أدلة المدينة') }}</h2><p>{{ t('Each entry will show its address, map, verified hours, contact, photo permissions and a last-verified date. Partner entries are flagged, and reviews are moderated.', 'سيعرض كل إدراج العنوان والخريطة وساعات العمل الموثّقة ووسيلة التواصل وأذونات الصور وتاريخ آخر تحقق. وتُميَّز إدراجات الشركاء، وتخضع التقييمات للإشراف.') }}</p></div>
+    <div class="section-head"><h2 id="dirs-t">{{ t('City directories', 'أدلة المدينة') }}</h2><p>{{ t('The places residents actually use, with hours, maps and contacts checked by our team.', 'الأماكن التي يستخدمها السكان فعلًا، مع ساعات العمل والخرائط ووسائل التواصل التي تحقق منها فريقنا.') }}</p></div>
     <div class="grid grid-4">
       {% for ic, h in [('cafe', t('Food & cafes', 'الطعام والمقاهي')), ('receipt', t('Shopping', 'التسوّق')), ('health', t('Gyms & fitness', 'الصالات الرياضية')), ('park', t('Parks & family activities', 'الحدائق وأنشطة العائلة')),
         ('health', t('Healthcare', 'الرعاية الصحية')), ('car', t('Transport', 'التنقّل')), ('bank', t('Banks & telecom', 'البنوك والاتصالات')), ('translate', t('Arabic language', 'اللغة العربية')),
         ('book', t('Culture & heritage', 'الثقافة والتراث')), ('work', t('Professional services', 'الخدمات المهنية')), ('compass', t('Local essentials', 'الأساسيات المحلية')), ('file', t('Practical how-to guides', 'أدلة عملية'))] %}
-      <div class="card" style="padding:22px"><span class="icon-badge">{{ icon(ic) }}</span><h3 style="margin-block-start:14px;font-size:1.02rem">{{ h }}</h3><p style="margin-block-start:10px"><span class="pill pill--gold">{{ tr(UI.listings_soon) }}</span></p></div>
+      <div class="card" style="padding:22px"><span class="icon-badge">{{ icon(ic) }}</span><h3 style="margin-block-start:14px;font-size:1.02rem">{{ h }}</h3></div>
       {% endfor %}
     </div>
   </div>
@@ -26,8 +26,7 @@
                             (t('Understanding Common Saudi Apps', 'فهم التطبيقات السعودية الشائعة'), 'path', 'frame--dusk'), (t('Shopping for a Family', 'التسوّق لعائلة'), 'city', 'frame--sand'), (t('A Guide to Weekend Activities', 'دليل أنشطة نهاية الأسبوع'), 'hills', ''),
                             (t('Finding Your Local Routine', 'إيجاد روتينك المحلي'), 'hills', 'frame--gold')] %}
       <article>
-        {{ frame(h, v, art, '16 / 10', 'stories/blog/guide-' ~ loop.index) }}
-        <p style="margin-block:14px 4px"><span class="pill pill--stone">{{ t('In preparation', 'قيد الإعداد') }}</span></p>
+        {{ frame('', '', art, '16 / 10', '', False, ['street-sunrise','father-son-laptop','living-room','father-son-laptop','family-meal','uhud','historic-facade'][loop.index0]) }}
         <h3>{{ h }}</h3>
       </article>
       {% endfor %}
