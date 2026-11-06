@@ -3,7 +3,7 @@
 Renders every page twice: English at the root, Arabic (RTL) under /ar/.
 Usage: python3 src/build.py  -> writes dist/
 """
-import os, shutil, random, posixpath, datetime, json
+import os, re, shutil, random, posixpath, datetime, json
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
@@ -149,6 +149,28 @@ def make_url(cur_path, absolute=False):
         return rel + ("#" + frag if frag else "")
     return url
 
+SEC_RE = re.compile(r'<section class="([^"]*)"')
+def rhythm(html):
+    """Guarantee neighbouring top-level sections never share a background."""
+    prev = None
+    def kind(c):
+        cl = c.split()
+        if "checklist-stage" in cl: return None
+        if any(k in cl for k in ("section--deep", "section--green", "statement", "page-hero", "map-hero", "photo-band")): return "dark"
+        if "section--sand2" in cl or "now-strip--sand" in cl: return "tint"
+        if "section" in cl or "now-strip" in cl: return "white"
+        return None
+    out, last = [], 0
+    for m in SEC_RE.finditer(html):
+        c = m.group(1); k = kind(c)
+        if k is None: continue
+        if k == prev and k == "white": c = c + " section--sand2"; k = "tint"
+        elif k == prev and k == "dark" and "section" in c.split(): c = c + " dark-seam"
+        elif k == prev and k == "tint": c = c.replace("section--sand2", "section--white").replace("now-strip--sand", "now-strip--plain"); k = "white"
+        out.append(html[last:m.start(1)]); out.append(c); last = m.end(1); prev = k
+    out.append(html[last:])
+    return "".join(out)
+
 def build():
     if os.path.exists(DIST): shutil.rmtree(DIST)
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(DIST, "assets"))
@@ -182,7 +204,7 @@ def build():
             ctx['photo'] = lambda key, sizes="(max-width: 720px) 100vw, 50vw", eager=False, cls="", lang=lang, ra=rel_assets: Markup(img_tag(key, lang, ra, sizes, eager, cls))
             ctx['PHOTOS'] = PHOTOS
             ctx.update(p["ctx"])
-            html = env.get_template(p["tpl"]).render(**ctx)
+            html = rhythm(env.get_template(p["tpl"]).render(**ctx))
             dest = os.path.join(DIST, path)
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             with open(dest, "w", encoding="utf-8") as fh: fh.write(html)
