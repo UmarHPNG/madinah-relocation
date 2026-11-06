@@ -13,7 +13,7 @@ PHOTOS = {
     # Madinah & places
     "city-night": px(21563667, "Madinah at night, minarets above city buildings", "المدينة ليلًا، المآذن فوق مباني المدينة"),
     "city-dusk": px(4321694, "Aerial view of the Prophet's Mosque and city at dusk", "منظر جوي للمسجد النبوي والمدينة عند الغروب"),
-    "street-sunrise": px(32768904, "A Madinah street with minarets at sunrise", "شارع في المدينة مع المآذن عند الشروق"),
+    "street-sunrise": px(32768904, "A city street with minarets at sunrise", "شارع مع المآذن عند الشروق"),
     "historic-facade": px(35241877, "People walking past an ornate historic facade", "مارّة أمام واجهة تاريخية مزخرفة"),
     "quba-palms": px(38931693, "Quba Mosque minaret among palm trees", "مئذنة مسجد قباء بين النخيل"),
     "uhud": px(35013263, "Mount Uhud, Madinah", "جبل أُحد في المدينة"),
