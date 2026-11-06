@@ -376,7 +376,7 @@ document.querySelectorAll('[data-share]').forEach((btn) => {
       el.classList.add('in'); io.unobserve(el);
       // once arrived, hand back to normal hover transitions
       setTimeout(() => el.removeAttribute('data-reveal'), 1500 + (+el.style.getPropertyValue('--d') || 0) * 70);
-    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }), { rootMargin: '0px 0px -40px 0px', threshold: 0 });
     els.forEach((el) => {
       if (el.parentElement.closest('[data-reveal]') && !el.classList.contains('frame--photo')) return; // avoid double-animating nested blocks
       const sibs = [...el.parentElement.children].filter((c) => els.includes(c));
