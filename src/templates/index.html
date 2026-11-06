@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import frame, closing with context %}
+{% from "macros.html" import frame, closing, madinah_now with context %}
 {% block content %}
 <section class="map-hero on-green" data-module="map-hero" aria-labelledby="hero-title">
   <div class="hero-bg" aria-hidden="true">{{ photo('city-night', '100vw', True) }}</div>
@@ -62,6 +62,8 @@
     </div>
   </div>
 </section>
+
+{{ madinah_now() }}
 
 <section class="section" aria-labelledby="live-t">
   <div class="wrap split">
@@ -175,7 +177,7 @@
 
 <section class="section statement" aria-labelledby="stmt-t">
   <div class="wrap">
-    <h2 id="stmt-t" class="statement-h">{{ t('Come to Madinah.', 'تعال إلى المدينة.') }} <span>{{ t('Find Your Place.', 'جِد مكانك.') }}</span> <em>{{ t('Make It Home.', 'واجعلها بيتك.') }}</em></h2>
+    <h2 id="stmt-t" class="statement-h"><b class="s1">{{ t('Come to Madinah.', 'تعال إلى المدينة.') }}</b> <span>{{ t('Find Your Place.', 'جِد مكانك.') }}</span> <em>{{ t('Make It Home.', 'واجعلها بيتك.') }}</em></h2>
     <ol class="statement-steps">
       <li><a href="{{ url('discover-madinah') }}"><b>{{ t('Come to Madinah', 'تعال إلى المدينة') }}</b><span>{{ t('Twelve city guides to know the place before you arrive.', 'اثنا عشر دليلًا لتعرف المدينة قبل وصولك.') }}</span>{{ icon('arrow', 'dir-icon') }}</a></li>
       <li><a href="{{ url('discover-madinah/neighbourhoods') }}"><b>{{ t('Find your place', 'جِد مكانك') }}</b><span>{{ t('Compare areas by the routes you will actually drive.', 'قارن الأحياء بحسب الطرق التي ستسلكها فعلًا.') }}</span>{{ icon('arrow', 'dir-icon') }}</a></li>

@@ -1,9 +1,11 @@
 {% extends "base.html" %}
-{% from "macros.html" import page_hero with context %}
+{% from "macros.html" import page_hero, madinah_now with context %}
 {% block content %}
 {{ page_hero(t('A Friendly Conversation Is the Best Place to Start.', 'المحادثة الودّية هي أفضل نقطة للبداية.'),
   t('Whether you\'re ready to move or simply exploring what life in Madinah could look like, tell us what is on your mind. Our team will help you understand the next steps.', 'سواء كنت مستعدًا للانتقال أو تستكشف فقط كيف قد تبدو الحياة في المدينة، أخبرنا بما يدور في ذهنك، وسيساعدك فريقنا على فهم الخطوات التالية.'),
   [(None, t('Contact', 'تواصل معنا'))], False, None, 'coffee-offer') }}
+
+{{ madinah_now() }}
 <section class="section" id="book" style="background:var(--sand-2)">
   <div class="wrap split" style="align-items:start">
     <div class="stack-l">

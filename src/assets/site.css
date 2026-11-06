@@ -719,3 +719,156 @@ p.small svg { width: 15px; height: 15px; vertical-align: -2px; }
 @media (hover:hover) and (pointer:fine) { .statement-steps a:hover svg { translate: 4px 0; } [dir="rtl"] .statement-steps a:hover svg { translate: -4px 0; } }
 @media (max-width: 760px) { .statement-steps { grid-template-columns: 1fr; } .statement-steps li + li a { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--green-line); } }
 .search-box input::-webkit-search-cancel-button { display: none; }
+
+/* =====================================================================
+   MOTION LAYER
+   Reveal on scroll, hero entrances, parallax, header behaviour, pointer
+   highlights. Only runs when JS is present (html.js) and the visitor has
+   not asked for reduced motion.
+   ===================================================================== */
+:root { --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1); --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* --- scroll reveal --- */
+  .js [data-reveal] { opacity: 0; translate: 0 26px; transition: opacity 700ms var(--ease-out-quart), translate 900ms var(--ease-out-expo); transition-delay: calc(var(--d, 0) * 70ms); }
+  .js [data-reveal].in { opacity: 1; translate: 0 0; }
+  /* photos open like a window, then settle */
+  .js .frame--photo[data-reveal] { opacity: 1; translate: 0 0; clip-path: inset(10% 6% 0 6% round var(--r-l)); transition: clip-path 1100ms var(--ease-out-expo); transition-delay: calc(var(--d, 0) * 70ms); }
+  .js .frame--photo[data-reveal] img { scale: 1.14; transition: scale 1400ms var(--ease-out-expo); }
+  .js .frame--photo[data-reveal].in { clip-path: inset(0 0 0 0 round var(--r-l)); }
+  .js .frame--photo[data-reveal].in img { scale: 1; }
+  .js .card-link .frame--photo[data-reveal].in img { transition: scale 600ms var(--ease-out); }
+
+  /* --- hero entrances --- */
+  .js .page-hero .wrap > div:first-child > *, .js .map-hero .wrap > div:first-child > * { animation: rise-in 900ms var(--ease-out-expo) both; }
+  .js :is(.page-hero, .map-hero) .wrap > div:first-child > :nth-child(2) { animation-delay: 80ms; }
+  .js :is(.page-hero, .map-hero) .wrap > div:first-child > :nth-child(3) { animation-delay: 160ms; }
+  .js :is(.page-hero, .map-hero) .wrap > div:first-child > :nth-child(4) { animation-delay: 240ms; }
+  .js :is(.page-hero, .map-hero) .wrap > div:first-child > :nth-child(5) { animation-delay: 300ms; }
+  .js :is(.page-hero, .map-hero) .wrap > div:first-child > :nth-child(n+6) { animation-delay: 360ms; }
+  .js .page-hero .wrap > div:nth-child(2), .js .map-hero .map-card { animation: rise-in 1000ms var(--ease-out-expo) 260ms both; }
+  .js .page-hero--photo .hero-photo, .js .map-hero .hero-bg { animation: photo-settle 1800ms var(--ease-out-expo) both; }
+  @keyframes rise-in { from { opacity: 0; translate: 0 22px; } }
+  @keyframes photo-settle { from { opacity: 0; scale: 1.06; } }
+
+  /* --- parallax on hero and band photos (scroll-driven where supported) --- */
+  @supports (animation-timeline: scroll()) {
+    .page-hero--photo .hero-photo img, .map-hero .hero-bg img { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    .photo-band > img, .photo-band picture img { animation: band-drift linear both; animation-timeline: view(); }
+    @keyframes drift { to { translate: 0 14%; scale: 1.06; } }
+    @keyframes band-drift { from { translate: 0 -6%; scale: 1.12; } to { translate: 0 6%; scale: 1.12; } }
+  }
+
+  /* --- statement band: three lines arrive in turn --- */
+  .js .statement-h > * { display: inline; opacity: 0.12; transition: opacity 900ms var(--ease-out-quart); }
+  .js .statement-h.in > :nth-child(1) { opacity: 1; }
+  .js .statement-h.in > :nth-child(2) { opacity: 1; transition-delay: 350ms; }
+  .js .statement-h.in > :nth-child(3) { opacity: 1; transition-delay: 700ms; }
+  .js .statement-h[data-reveal] { opacity: 1; translate: 0 0; }
+
+  /* --- section heading underline that draws in --- */
+  .js .section-head h2 { background: linear-gradient(var(--gold), var(--gold)) no-repeat 0 100% / 0 2px; padding-block-end: 10px; transition: background-size 900ms var(--ease-out-expo) 250ms; }
+  [dir="rtl"].js .section-head h2, .js[dir="rtl"] .section-head h2 { background-position: 100% 100%; }
+  .js .section-head.in h2 { background-size: 56px 2px; }
+}
+
+/* --- header reacts to scrolling --- */
+.site-header { transition: translate 360ms var(--ease-out-expo), box-shadow 300ms var(--ease-out), background-color 300ms; }
+.site-header.is-scrolled { box-shadow: 0 10px 30px -12px rgb(2 30 22 / 0.45); background: rgb(6 78 59 / 0.94); backdrop-filter: saturate(1.4) blur(10px); }
+.site-header.is-hidden { translate: 0 -100%; }
+
+/* --- pointer-follow highlight on cards (fine pointers only) --- */
+@media (hover: hover) and (pointer: fine) {
+  .card { position: relative; isolation: isolate; }
+  .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0; transition: opacity 300ms var(--ease-out); background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(201 162 83 / 0.16), transparent 60%); pointer-events: none; }
+  .card:hover::before { opacity: 1; }
+  .card:hover { box-shadow: var(--shadow-2), inset 0 0 0 1px rgb(201 162 83 / 0.35); }
+  .card { transition: box-shadow 250ms var(--ease-out), translate 250ms var(--ease-out); }
+  .btn { position: relative; overflow: hidden; }
+  .btn::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.28), transparent 70%); opacity: 0; transition: opacity 250ms var(--ease-out); pointer-events: none; }
+  .btn:hover::after { opacity: 1; }
+  .icon-badge { transition: rotate 400ms var(--ease-out-expo), scale 400ms var(--ease-out-expo), background-color 250ms; }
+  .card-link:hover .icon-badge, .card:hover .icon-badge, .az a:hover .icon-badge { rotate: -6deg; scale: 1.08; }
+  [dir="rtl"] .card-link:hover .icon-badge, [dir="rtl"] .card:hover .icon-badge, [dir="rtl"] .az a:hover .icon-badge { rotate: 6deg; }
+}
+
+/* --- reading progress (guides & stories) --- */
+.read-progress { position: fixed; inset-block-start: 0; inset-inline: 0; height: 3px; z-index: 60; background: var(--gold); transform-origin: 0 50%; scale: var(--rp, 0) 1; pointer-events: none; }
+[dir="rtl"] .read-progress { transform-origin: 100% 50%; }
+
+/* --- back to top --- */
+.to-top { position: fixed; inset-block-end: calc(20px + env(safe-area-inset-bottom)); inset-inline-end: 20px; z-index: 40; width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--green); color: var(--on-green); box-shadow: 0 12px 30px -10px rgb(2 30 22 / 0.6); cursor: pointer; opacity: 0; translate: 0 16px; pointer-events: none; transition: opacity 250ms var(--ease-out), translate 350ms var(--ease-out-expo), scale 160ms var(--ease-out); }
+.to-top.show { opacity: 1; translate: 0 0; pointer-events: auto; }
+.to-top:active { scale: 0.94; }
+.to-top svg { width: 20px; height: 20px; rotate: -90deg; }
+@media (max-width: 760px) { .to-top { inset-block-end: calc(84px + env(safe-area-inset-bottom)); width: 44px; height: 44px; } }
+.statement-h b.s1 { font-weight: inherit; }
+/* ---------- Madinah right now ---------- */
+.now-strip { padding-block: clamp(28px, 4vw, 44px) 14px; border-block-end: 1px solid rgb(6 78 59 / 0.1); }
+.now-strip--sand { background: var(--sand-2, #F1ECDF); }
+.now-strip--white { background: #fff; border-radius: var(--r-l); box-shadow: var(--shadow-1); }
+.now-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.8fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2FA36B; margin-inline-end: 8px; vertical-align: 1px; box-shadow: 0 0 0 0 rgb(47 163 107 / 0.6); animation: live 2.2s var(--ease-out) infinite; }
+@keyframes live { 70% { box-shadow: 0 0 0 9px rgb(47 163 107 / 0); } 100% { box-shadow: 0 0 0 0 rgb(47 163 107 / 0); } }
+.now-time { margin: 8px 0 0; font: 600 clamp(2.6rem, 6vw, 3.8rem)/1 var(--f-display); color: var(--green); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.now-time time { display: inline-block; }
+.now-time .colon { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.now-sub { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--ink-2); font-size: 0.92rem; }
+.now-sub span:empty { display: none; }
+.now-diff { margin: 6px 0 0; font-weight: 600; color: var(--gold-ink); font-size: 0.92rem; }
+.now-next { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; color: var(--ink-2); }
+.now-next b { font: 600 var(--step-2)/1 var(--f-display); color: var(--green); }
+.now-next [data-now-count] { font-weight: 700; color: var(--gold-ink); font-variant-numeric: tabular-nums; }
+.now-prayers ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.now-prayers li { display: grid; gap: 4px; padding: 12px 10px; border-radius: var(--r-s); background: rgb(255 255 255 / 0.7); text-align: center; transition: background-color 400ms var(--ease-out), color 400ms, translate 400ms var(--ease-out-expo); }
+.now-prayers li span { font-size: 0.8rem; color: var(--ink-2); }
+.now-prayers li time { font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums; }
+.now-prayers li.is-next { background: var(--green); translate: 0 -3px; box-shadow: 0 10px 22px -12px rgb(2 30 22 / 0.6); }
+.now-prayers li.is-next span, .now-prayers li.is-next time { color: var(--on-green); }
+.now-prayers li.is-past { opacity: 0.55; }
+.now-temp { margin: 0; font: 600 clamp(2.6rem, 6vw, 3.8rem)/1 var(--f-display); color: var(--green); }
+.now-temp sup { font-size: 0.45em; vertical-align: 0.9em; margin-inline-start: 2px; color: var(--gold-ink); }
+.now-wx { margin: 8px 0 12px; color: var(--ink-2); }
+.now-src { margin-block-start: 18px; color: var(--ink-2); opacity: 0.8; font-size: 0.78rem; }
+@media (max-width: 980px) { .now-grid { grid-template-columns: 1fr 1fr; } .now-prayers { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 560px) { .now-grid { grid-template-columns: 1fr; } .now-prayers ol { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; } .now-prayers li { padding: 10px 2px; } .now-prayers li span { font-size: 0.7rem; } .now-prayers li time { font-size: 0.86rem; } }
+@media (prefers-reduced-motion: reduce) { .live-dot, .now-time .colon { animation: none; } }
+/* ---------- moving checklist ---------- */
+.checklist-layout { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.checklist-side { position: sticky; inset-block-start: calc(var(--header-h) + 20px); display: grid; gap: 22px; }
+.checklist-progress { display: grid; gap: 12px; justify-items: start; }
+.ring { position: relative; width: 120px; height: 120px; }
+.ring svg { width: 100%; height: 100%; rotate: -90deg; }
+.ring circle { fill: none; stroke: rgb(6 78 59 / 0.1); stroke-width: 10; }
+.ring .ring-fill { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--pct, 0)); transition: stroke-dashoffset 700ms var(--ease-out-expo); }
+.ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 600 1.6rem/1 var(--f-display); color: var(--green); font-variant-numeric: tabular-nums; }
+.checklist-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.checklist-main { display: grid; gap: clamp(28px, 4vw, 44px); }
+.checklist-stage header { display: flex; gap: 16px; align-items: center; margin-block-end: 14px; }
+.checklist-stage h2 { font-size: var(--step-3); color: var(--green); }
+.checklist-stage header p { margin: 2px 0 0; }
+.checklist-stage ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.checklist-stage li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 4px 8px 4px 4px; border-radius: var(--r-s); background: #fff; box-shadow: var(--shadow-1); transition: background-color 300ms var(--ease-out); }
+.checklist-stage li:has(input:checked) { background: var(--green-50); }
+.tick { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px; cursor: pointer; }
+.tick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.tick .box { width: 26px; height: 26px; border-radius: 8px; border: 2px solid rgb(6 78 59 / 0.35); display: grid; place-items: center; background: #fff; transition: background-color 200ms var(--ease-out), border-color 200ms, scale 160ms var(--ease-out); }
+.tick .box svg { width: 16px; height: 16px; color: #fff; stroke-dasharray: 30; stroke-dashoffset: 30; transition: stroke-dashoffset 350ms var(--ease-out-expo) 60ms; }
+.tick input:checked + .box { background: var(--green); border-color: var(--green); }
+.tick input:checked + .box svg { stroke-dashoffset: 0; }
+.tick:active .box { scale: 0.9; }
+.tick input:focus-visible + .box { outline: 3px solid var(--gold); outline-offset: 2px; }
+.tick .txt { transition: color 300ms var(--ease-out); }
+.tick input:checked ~ .txt { color: var(--ink-2); text-decoration: line-through; text-decoration-color: rgb(6 78 59 / 0.35); }
+.tick-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: var(--r-s); font-size: 0.86rem; font-weight: 600; color: var(--green); text-decoration: none; }
+.tick-link svg { width: 14px; height: 14px; }
+@media (hover:hover) and (pointer:fine) { .tick-link:hover { background: var(--green-50); } .tick:hover .box { border-color: var(--green); } }
+.hide-family li[data-family] { display: none; }
+.stage-done header .icon-badge { background: var(--gold); color: var(--green-deep); }
+@media (max-width: 900px) { .checklist-layout { grid-template-columns: 1fr; } .checklist-side { position: static; } .checklist-side .guide-toc { display: none; } }
+@media print {
+  .site-header, .site-footer, .actionbar, .closing-band, .page-hero, .checklist-actions, .guide-toc, .to-top, .now-strip, .tick-link, .read-progress { display: none !important; }
+  .checklist-layout { grid-template-columns: 1fr; } .checklist-stage li { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  .js [data-reveal] { opacity: 1 !important; translate: none !important; }
+}

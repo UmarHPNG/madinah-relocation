@@ -76,3 +76,31 @@
   <a class="btn btn--green" href="{{ url(cta_href) }}">{{ cta_label }}{{ icon('arrow', 'dir-icon') }}</a>
 </div>
 {%- endmacro %}
+
+{% macro madinah_now(tone='sand') -%}
+<section class="now-strip now-strip--{{ tone }}" data-now aria-labelledby="now-t"
+  data-i18n='{{ {"ahead": t("{h} ahead of you", "متقدمة عنك بـ {h}"), "behind": t("{h} behind you", "متأخرة عنك بـ {h}"), "same": t("Same time as you", "نفس توقيتك"), "hr": t("h", "س"), "min": t("min", "د"), "in": t("in {x}", "بعد {x}"), "now": t("now", "الآن"), "wx": [t("Clear sky","سماء صافية"), t("Mostly clear","صافية غالبًا"), t("Partly cloudy","غائم جزئيًا"), t("Cloudy","غائم"), t("Haze or fog","ضباب"), t("Drizzle","رذاذ"), t("Rain","مطر"), t("Showers","زخات مطر"), t("Thunderstorms","عواصف رعدية")]}|tojson|forceescape }}'>
+  <div class="wrap now-grid">
+    <div class="now-clock">
+      <p class="eyebrow" id="now-t"><span class="live-dot" aria-hidden="true"></span>{{ t('Madinah right now', 'المدينة الآن') }}</p>
+      <p class="now-time"><time data-now-time>--:--</time></p>
+      <p class="now-sub"><span data-now-date></span><span data-now-hijri></span></p>
+      <p class="now-diff" data-now-diff></p>
+    </div>
+    <div class="now-prayers" data-now-prayers hidden>
+      <p class="now-next"><span>{{ t('Next prayer', 'الصلاة القادمة') }}</span> <b data-now-next></b> <span data-now-count></span></p>
+      <ol>
+        {% for k, en, ar in [('Fajr','Fajr','الفجر'),('Dhuhr','Dhuhr','الظهر'),('Asr','Asr','العصر'),('Maghrib','Maghrib','المغرب'),('Isha','Isha','العشاء')] %}
+        <li data-p="{{ k }}"><span>{{ t(en, ar) }}</span><time>--:--</time></li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div class="now-weather" data-now-weather hidden>
+      <p class="now-temp"><span data-now-temp>--</span><sup>°C</sup></p>
+      <p class="now-wx" data-now-wx></p>
+      <a class="link-arrow" href="{{ url('discover-madinah/weather-and-seasons') }}">{{ t('Weather & seasons', 'الطقس والمواسم') }}{{ icon('arrow', 'dir-icon') }}</a>
+    </div>
+  </div>
+  <p class="wrap now-src small">{{ t('Prayer times: Umm al-Qura method via Aladhan. Weather: Open-Meteo. For planning only; follow your local mosque.', 'مواقيت الصلاة: تقويم أم القرى عبر Aladhan. الطقس: Open-Meteo. للتخطيط فقط، واتبع مسجدك المحلي.') }}</p>
+</section>
+{%- endmacro %}

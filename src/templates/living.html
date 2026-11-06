@@ -1,9 +1,11 @@
 {% extends "base.html" %}
-{% from "macros.html" import page_hero, frame, closing with context %}
+{% from "macros.html" import page_hero, madinah_now, frame, closing with context %}
 {% block content %}
 {{ page_hero(t('Life Happens Between the Landmarks.', 'الحياة تحدث بين المعالم.'),
   t('Where to eat, shop, exercise, see a doctor, bank and get things done, with practical how-to guides for your first weeks.', 'أين تأكل وتتسوّق وتمارس الرياضة وتراجع الطبيب وتتعامل مع البنك وتنجز أمورك، مع أدلة عملية لأسابيعك الأولى.'),
   [(None, t('Living in Madinah', 'العيش في المدينة'))], False, None, 'coffee-pour') }}
+
+{{ madinah_now() }}
 
 <section class="section" aria-labelledby="dirs-t">
   <div class="wrap">

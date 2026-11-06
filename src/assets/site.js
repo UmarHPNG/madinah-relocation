@@ -354,3 +354,167 @@ document.querySelectorAll('[data-share]').forEach((btn) => {
     }
   });
 })();
+
+/* =====================================================================
+   MOTION + REACTIONS
+   ===================================================================== */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* --- reveal on scroll: tag meaningful blocks, stagger siblings --- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const sel = [
+      'main .section-head', 'main .grid > *', 'main .split > *', 'main .az > li', 'main .statement-h', 'main .statement-steps > li',
+      'main .article-body > *', 'main .guide-text > article', 'main .guide-toc', 'main .steps', 'main .faq-list > *', 'main .acc > *',
+      'main .frame--photo', 'main .chips', 'main .photo-band .wrap > *', 'main .plan-result', 'main .now-strip', 'main .checklist-stage',
+    ].join(',');
+    const els = [...document.querySelectorAll(sel)].filter((el) => !el.closest('.page-hero, .map-hero, dialog, [hidden], .portal, .wiz'));
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.classList.add('in'); io.unobserve(el);
+      // once arrived, hand back to normal hover transitions
+      setTimeout(() => el.removeAttribute('data-reveal'), 1500 + (+el.style.getPropertyValue('--d') || 0) * 70);
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach((el) => {
+      if (el.parentElement.closest('[data-reveal]') && !el.classList.contains('frame--photo')) return; // avoid double-animating nested blocks
+      const sibs = [...el.parentElement.children].filter((c) => els.includes(c));
+      el.style.setProperty('--d', Math.min(sibs.indexOf(el), 6));
+      el.setAttribute('data-reveal', '');
+      io.observe(el);
+    });
+  }
+
+  /* --- header: shadow once scrolled, hides on the way down, returns on the way up --- */
+  const header = document.querySelector('.site-header');
+  const prog = document.querySelector('.read-progress');
+  const top = document.querySelector('[data-to-top]');
+  let lastY = scrollY, ticking = false;
+  const onScroll = () => {
+    const y = scrollY;
+    header?.classList.toggle('is-scrolled', y > 8);
+    const megaOpen = document.querySelector('.mega.is-open');
+    if (header && !megaOpen) {
+      if (y > 420 && y > lastY + 6) header.classList.add('is-hidden');
+      else if (y < lastY - 6 || y < 420) header.classList.remove('is-hidden');
+    }
+    if (prog) {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      prog.style.setProperty('--rp', h > 0 ? Math.min(y / h, 1).toFixed(4) : 0);
+    }
+    if (top) { const show = y > innerHeight * 1.4; top.classList.toggle('show', show); top.tabIndex = show ? 0 : -1; }
+    lastY = y; ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+  top?.addEventListener('click', () => { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); document.querySelector('.skip')?.focus({ preventScroll: true }); });
+
+  /* --- pointer-follow light on cards and buttons --- */
+  if (fine && !reduce) {
+    document.addEventListener('pointermove', (e) => {
+      const el = e.target.closest?.('.card, .btn');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+})();
+
+/* ---------- Madinah right now: clock, prayer times, weather ---------- */
+(() => {
+  const box = document.querySelector('[data-now]');
+  if (!box) return;
+  const ar = document.documentElement.lang === 'ar';
+  const loc = ar ? 'ar-SA-u-nu-latn' : 'en-GB';
+  const i18n = JSON.parse(box.dataset.i18n);
+  const TZ = 'Asia/Riyadh';
+  const q = (s) => box.querySelector(s);
+  const parts = (d) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d).map((p) => [p.type, p.value]));
+  const minsNow = () => { const p = parts(new Date()); return +p.hour * 60 + +p.minute; };
+  let times = null;
+
+  // time difference vs the visitor (Madinah is UTC+3 all year)
+  const diffMin = 180 + new Date().getTimezoneOffset();
+  const fmtSpan = (m) => { const h = Math.floor(Math.abs(m) / 60), mm = Math.abs(m) % 60; return (h ? h + ' ' + i18n.hr : '') + (h && mm ? ' ' : '') + (mm ? mm + ' ' + i18n.min : ''); };
+  q('[data-now-diff]').textContent = diffMin === 0 ? i18n.same : (diffMin > 0 ? i18n.ahead : i18n.behind).replace('{h}', fmtSpan(diffMin));
+
+  const tick = () => {
+    const now = new Date();
+    const hm = new Intl.DateTimeFormat(loc, { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now);
+    const t = q('[data-now-time]');
+    const html = hm.replace(':', '<span class="colon">:</span>');
+    if (t.innerHTML !== html) t.innerHTML = html;
+    q('[data-now-date]').textContent = new Intl.DateTimeFormat(ar ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long' }).format(now);
+    if (times) {
+      const m = minsNow();
+      const order = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+      const toMin = (s) => { const [h, mm] = s.split(':'); return +h * 60 + +mm; };
+      let next = order.find((k) => toMin(times[k]) > m) || 'Fajr';
+      box.querySelectorAll('[data-p]').forEach((li) => {
+        li.classList.toggle('is-next', li.dataset.p === next);
+        li.classList.toggle('is-past', toMin(times[li.dataset.p]) <= m && li.dataset.p !== next);
+      });
+      let left = toMin(times[next]) - m; if (left < 0) left += 1440;
+      q('[data-now-next]').textContent = box.querySelector(`[data-p="${next}"] span`).textContent;
+      q('[data-now-count]').textContent = left <= 0 ? i18n.now : i18n.in.replace('{x}', fmtSpan(left));
+    }
+  };
+  tick(); setInterval(tick, 1000);
+
+  const cache = (k, ttl, fn) => {
+    try { const c = JSON.parse(sessionStorage.getItem(k)); if (c && Date.now() - c.t < ttl) return Promise.resolve(c.v); } catch (e) {}
+    return fn().then((v) => { try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), v })); } catch (e) {} return v; });
+  };
+  const p = parts(new Date());
+  cache('mr-prayer-' + p.year + p.month + p.day, 6 * 3600e3, () => fetch(`https://api.aladhan.com/v1/timings/${p.day}-${p.month}-${p.year}?latitude=24.4672&longitude=39.6111&method=4`).then((r) => r.json()).then((j) => ({ t: j.data.timings, h: j.data.date.hijri })))
+    .then(({ t, h }) => {
+      times = t;
+      box.querySelectorAll('[data-p]').forEach((li) => (li.querySelector('time').textContent = t[li.dataset.p].slice(0, 5)));
+      q('[data-now-hijri]').textContent = `${+h.day} ${ar ? h.month.ar : h.month.en} ${h.year} ${ar ? 'هـ' : 'AH'}`;
+      q('[data-now-prayers]').hidden = false; tick();
+    }).catch(() => {});
+  cache('mr-wx', 20 * 60e3, () => fetch('https://api.open-meteo.com/v1/forecast?latitude=24.47&longitude=39.61&current=temperature_2m,weather_code&timezone=Asia%2FRiyadh').then((r) => r.json()).then((j) => j.current))
+    .then((c) => {
+      const code = c.weather_code;
+      const k = code === 0 ? 0 : code === 1 ? 1 : code === 2 ? 2 : code === 3 ? 3 : code <= 48 ? 4 : code <= 57 ? 5 : code <= 67 ? 6 : code <= 82 ? 7 : 8;
+      q('[data-now-temp]').textContent = Math.round(c.temperature_2m);
+      q('[data-now-wx]').textContent = i18n.wx[k];
+      q('[data-now-weather]').hidden = false;
+    }).catch(() => {});
+})();
+
+/* ---------- moving checklist (saved on this device) ---------- */
+(() => {
+  const root = document.querySelector('[data-checklist]');
+  if (!root) return;
+  const KEY = 'mr-checklist-v1';
+  const ar = document.documentElement.lang === 'ar';
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const boxes = [...root.querySelectorAll('[data-item]')];
+  const hideFam = root.querySelector('[data-hide-family]');
+  const update = () => {
+    const visible = boxes.filter((b) => !(root.classList.contains('hide-family') && b.closest('[data-family]')));
+    const done = visible.filter((b) => b.checked).length;
+    const pct = visible.length ? Math.round((done / visible.length) * 100) : 0;
+    root.style.setProperty('--pct', pct);
+    root.querySelector('[data-pct]').textContent = pct + '%';
+    root.querySelector('[data-count]').textContent = ar ? `أنجزت ${done} من ${visible.length} خطوة` : `${done} of ${visible.length} steps done`;
+    root.querySelectorAll('.checklist-stage').forEach((st) => {
+      const bs = [...st.querySelectorAll('[data-item]')].filter((b) => visible.includes(b));
+      const d = bs.filter((b) => b.checked).length;
+      st.classList.toggle('stage-done', bs.length > 0 && d === bs.length);
+      const c = root.querySelector(`[data-stage-count="${st.id}"]`); if (c) c.textContent = `${d}/${bs.length}`;
+    });
+  };
+  boxes.forEach((b) => { b.checked = !!state[b.dataset.item]; b.addEventListener('change', () => { state[b.dataset.item] = b.checked; save(); update(); }); });
+  hideFam.checked = !!state._hideFamily; root.classList.toggle('hide-family', hideFam.checked);
+  hideFam.addEventListener('change', () => { state._hideFamily = hideFam.checked; root.classList.toggle('hide-family', hideFam.checked); save(); update(); });
+  root.querySelector('[data-print]').addEventListener('click', () => print());
+  root.querySelector('[data-reset]').addEventListener('click', () => { boxes.forEach((b) => (b.checked = false)); state = { _hideFamily: hideFam.checked }; save(); update(); });
+  update();
+})();

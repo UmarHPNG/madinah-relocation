@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero, closing with context %}
+{% block content %}
+{{ page_hero(t('Your moving checklist', 'قائمة انتقالك'), t('Every step of a move to Madinah, in the order that works. Tick things off as you go: your progress is saved on this device, and you can print it.', 'كل خطوات الانتقال إلى المدينة، بالترتيب الذي ينجح. ضع علامة على ما تنجزه: يُحفظ تقدّمك على هذا الجهاز، ويمكنك طباعته.'), [(None, t('Moving checklist', 'قائمة الانتقال'))], False, None, 'boxes-labelled') }}
+
+<section class="section" data-checklist>
+  <div class="wrap checklist-layout">
+    <aside class="checklist-side">
+      <div class="card checklist-progress">
+        <p class="eyebrow">{{ t('Your progress', 'تقدّمك') }}</p>
+        <div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="ring-fill" cx="60" cy="60" r="52" pathLength="100"/></svg><b data-pct>0%</b></div>
+        <p class="small muted" role="status" aria-live="polite" data-count></p>
+        <label class="check" style="margin-block-start:6px"><input type="checkbox" data-hide-family><span>{{ t('Hide steps for families with children', 'إخفاء خطوات العائلات مع الأطفال') }}</span></label>
+        <div class="checklist-actions">
+          <button class="btn btn--green btn--sm" type="button" data-print>{{ icon('file') }}{{ t('Print or save as PDF', 'اطبع أو احفظ PDF') }}</button>
+          <button class="btn btn--line btn--sm" type="button" data-reset>{{ t('Start again', 'ابدأ من جديد') }}</button>
+        </div>
+      </div>
+      <nav class="guide-toc" aria-label="{{ t('Stages', 'المراحل') }}">
+        <ol>{% for st in STAGES %}<li><a href="#{{ st.id }}">{{ tr(st.name) }} <span class="small muted" data-stage-count="{{ st.id }}"></span></a></li>{% endfor %}</ol>
+      </nav>
+    </aside>
+    <div class="checklist-main">
+      {% for st in STAGES %}
+      <section class="checklist-stage" id="{{ st.id }}" aria-labelledby="{{ st.id }}-t">
+        <header><span class="icon-badge">{{ icon(st.icon) }}</span><div><h2 id="{{ st.id }}-t">{{ tr(st.name) }}</h2><p class="muted">{{ tr(st.sub) }}</p></div></header>
+        <ul>
+          {% for it in st['items'] %}
+          <li{% if it.tag %} data-family{% endif %}>
+            <label class="tick"><input type="checkbox" data-item="{{ it.id }}"><span class="box" aria-hidden="true">{{ icon('check') }}</span><span class="txt">{{ tr(it.text) }}{% if it.tag %} <span class="pill pill--stone">{{ tr(it.tag) }}</span>{% endif %}</span></label>
+            {% if it.link %}<a class="tick-link" href="{{ url(it.link) }}" aria-label="{{ t('How to', 'كيف') }}: {{ tr(it.text) }}">{{ t('How', 'كيف') }}{{ icon('arrow', 'dir-icon') }}</a>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+      <p class="notice">{{ icon('info') }}<span>{{ t('Every move is different. Your adviser turns this into a dated plan for your household, with what we handle and what you do.', 'كل انتقال مختلف. يحوّل مستشارك هذه القائمة إلى خطة مؤرّخة لأسرتك، توضّح ما نتولّاه وما تقوم به أنت.') }}</span></p>
+    </div>
+  </div>
+</section>
+{{ closing(t('Want someone to carry the list with you?', 'هل تريد من يحمل القائمة معك؟'), t('One case manager can coordinate every step, with each supplier\'s update in one place.', 'يمكن لمدير حالة واحد تنسيق كل خطوة، مع تحديثات كل مورّد في مكان واحد.')) }}
+{% endblock %}

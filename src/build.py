@@ -18,6 +18,7 @@ from content.services import SERVICES, SERVICE_BY_SLUG, CATS, PACKAGES
 from content.journeys import JOURNEYS, JOURNEY_BY_SLUG, REASONS
 from content.photos import PHOTOS, img_tag
 from content.articles import ARTICLES, ARTICLE_BY_SLUG, CARD_ARTICLE
+from content.checklist import STAGES
 from content.guides import GUIDES, GUIDE_BY_SLUG, REVIEWED
 
 # ---------- shared data ----------
@@ -117,6 +118,7 @@ page("stories", "stories.html", L("Stories & guides", "قصص وأدلة"), L("E
 for a in ARTICLES:
     page("stories/" + a["slug"], "article.html", a["title"], a["stand"], None, a=a)
 page("plan-your-move", "plan.html", L("Plan your move", "خطّط لانتقالك"), L("Tell us your story in six steps and receive a relocation assessment and quote request.", "أخبرنا قصتك في ست خطوات لتحصل على تقييم للانتقال وطلب عرض سعر."), "services")
+page("moving-checklist", "checklist.html", L("Moving checklist", "قائمة الانتقال"), L("Every step of a move to Madinah, in order. Tick them off, save your progress and print it.", "كل خطوات الانتقال إلى المدينة بالترتيب. ضع علامة عليها واحفظ تقدّمك واطبعها."), "services")
 page("my-relocation", "portal.html", L("My relocation", "رحلة انتقالي"), L("Your secure customer portal: timeline, tasks, documents, quotes and messages.", "بوابتك الآمنة: الجدول الزمني والمهام والمستندات وعروض الأسعار والرسائل."))
 page("contact", "contact.html", L("Contact & live support", "التواصل والدعم المباشر"), L("Book a consultation or send us a message.", "احجز استشارة أو أرسل لنا رسالة."))
 page("pricing", "pricing.html", L("Pricing & quotes", "الأسعار وعروض الأسعار"), L("How our fees work, packages, and a tailored quote request.", "كيف تعمل رسومنا، والباقات، وطلب عرض سعر مخصّص."), "services")
@@ -174,7 +176,7 @@ def build():
                 CTA_START=CTA_START, CTA_ADVISER=CTA_ADVISER, CTA_BOOK=CTA_BOOK, CTA_PLAN=CTA_PLAN,
                 SERVICES=SERVICES, SERVICE_BY_SLUG=SERVICE_BY_SLUG, CATS=CATS, PACKAGES=PACKAGES,
                 JOURNEYS=JOURNEYS, JOURNEY_BY_SLUG=JOURNEY_BY_SLUG, REASONS=REASONS,
-                STEPS=STEPS, GUIDES=GUIDES, ARTICLES=ARTICLES, ARTICLE_BY_SLUG=ARTICLE_BY_SLUG, CARD_ARTICLE=CARD_ARTICLE, GUIDE_BY_SLUG=GUIDE_BY_SLUG, REVIEWED=REVIEWED, HOME_SERVICES=HOME_SERVICES, RESOURCES=RESOURCES, MAP=MAP, L=L,
+                STEPS=STEPS, GUIDES=GUIDES, STAGES=STAGES, ARTICLES=ARTICLES, ARTICLE_BY_SLUG=ARTICLE_BY_SLUG, CARD_ARTICLE=CARD_ARTICLE, GUIDE_BY_SLUG=GUIDE_BY_SLUG, REVIEWED=REVIEWED, HOME_SERVICES=HOME_SERVICES, RESOURCES=RESOURCES, MAP=MAP, L=L,
             )
             rel_assets = url('assets/site.css')[:-len('site.css')]
             ctx['photo'] = lambda key, sizes="(max-width: 720px) 100vw, 50vw", eager=False, cls="", lang=lang, ra=rel_assets: Markup(img_tag(key, lang, ra, sizes, eager, cls))

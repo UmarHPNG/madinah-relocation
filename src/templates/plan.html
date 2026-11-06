@@ -132,6 +132,7 @@
               ('svc:international-shipping', 'Arrange a shipping survey early so dates and customs paperwork line up.', 'رتّب معاينة الشحن مبكرًا لتتوافق المواعيد وأوراق الجمارك.', 'services/international-shipping'),
               ('svc:pet-relocation', 'Check your pet\'s import requirements; some take months to complete.', 'تحقّق من متطلبات استيراد حيوانك الأليف؛ فبعضها يستغرق أشهرًا.', 'services/pet-relocation'),
               ('when:x when:12', 'Read the city guides and compare areas before deciding on timing.', 'اقرأ أدلة المدينة وقارن الأحياء قبل تحديد التوقيت.', 'discover-madinah'),
+              ('all', 'Work through the moving checklist; it saves your progress on this device.', 'اتبع قائمة الانتقال؛ فهي تحفظ تقدّمك على هذا الجهاز.', 'moving-checklist'),
               ('all', 'Read what a home really costs to set up, so your budget has no surprises.', 'اقرأ التكلفة الحقيقية لتأسيس منزل، حتى لا تفاجئك ميزانيتك.', 'stories/the-real-cost-of-setting-up-a-home'),
             ] %}
             <li data-when="{{ when }}" {% if when != 'all' %}hidden{% endif %}><a href="{{ url(link) }}"><span>{{ t(en, ar) }}</span>{{ icon('arrow', 'dir-icon') }}</a></li>

@@ -2,6 +2,7 @@
 <html lang="{{ lang }}" dir="{{ dir }}" data-type="service">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ title }}{% if not is_home %} | {{ tr(BRAND) }}{% endif %}</title>
 <meta name="description" content="{{ description }}">
@@ -119,9 +120,11 @@
   </nav>
 </dialog>
 
+{% if page_id.startswith("stories/") or page_id.startswith("discover-madinah/") %}<div class="read-progress" aria-hidden="true"></div>{% endif %}
 <main id="main">
 {% block content %}{% endblock %}
 </main>
+<button class="to-top" type="button" aria-label="{{ t('Back to top', 'العودة إلى الأعلى') }}" data-to-top tabindex="-1">{{ icon('arrow') }}</button>
 
 <footer class="site-footer">
   <div class="wrap">

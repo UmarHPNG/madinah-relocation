@@ -64,6 +64,7 @@ NAV = [
         ("services/schools-and-universities", L("Schools & universities", "المدارس والجامعات"), L("Shortlists and admissions", "القوائم والقبول")),
         ("services/madinah-buddy", L("Madinah Buddy", "رفيق المدينة"), L("A vetted local resident", "مقيم محلي موثوق")),
         ("plan-your-move", L("Plan your move", "خطّط لانتقالك"), L("Six steps, about 8 minutes", "ست خطوات، نحو ٨ دقائق")),
+        ("moving-checklist", L("Moving checklist", "قائمة الانتقال"), L("Every step, in order", "كل الخطوات بالترتيب")),
         ("pricing", L("Pricing & quotes", "الأسعار وعروض الأسعار"), L("How fees work", "كيف تُحتسب الرسوم")),
         ("faq", L("Questions", "الأسئلة الشائعة"), L("18 honest answers", "١٨ إجابة واضحة")),
      ]},
@@ -96,6 +97,7 @@ FOOTER = [
     (L("Services", "الخدمات"), [
         ("services", L("All services", "جميع الخدمات")),
         ("plan-your-move", L("Plan your move", "خطّط لانتقالك")),
+        ("moving-checklist", L("Moving checklist", "قائمة الانتقال")),
         ("pricing", L("Pricing", "الأسعار")),
         ("services/corporate-relocation", L("Corporate relocation", "نقل الموظفين للشركات")),
     ]),
