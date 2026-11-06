@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero, frame, closing with context %}
+{% block content %}
+{{ page_hero(t('Two Friends. Two Journeys. One City That Changed Everything.', 'صديقان. رحلتان. ومدينة غيّرت كل شيء.'),
+  t('How a friendship, a generous welcome and years of lived experience inspired Madinah Relocation.', 'كيف ألهمت صداقةٌ وترحيبٌ كريم وسنواتٌ من التجربة المعاشة فكرةَ Madinah Relocation.'),
+  [(None, t('Our story', 'قصتنا'))], False) }}
+
+<section class="section" aria-label="{{ t('The story in five chapters', 'القصة في خمسة فصول') }}">
+  <div class="wrap">
+    {% set chapters = [
+      (t('From New York to Madinah', 'من نيويورك إلى المدينة'), t('Ahmed Kurtagic was born and raised in New York, with family roots in Bosnia. At 20, he moved to Madinah to study at the Islamic University of Madinah. Over nine years, he built a life, raised a young family and welcomed children born in the city. Madinah became much more than a destination for study: it became home.', 'وُلد أحمد كورتاجيتش ونشأ في نيويورك، وتعود جذور عائلته إلى البوسنة. في سن العشرين انتقل إلى المدينة للدراسة في الجامعة الإسلامية بالمدينة المنورة. وعلى مدى تسع سنوات بنى حياته، وأسّس عائلة صغيرة، واستقبل أطفالًا وُلدوا في المدينة. فأصبحت المدينة أكثر من وجهة للدراسة: أصبحت بيتًا.'), 'AHMED_MADINAH_STUDENT', t('Ahmed\'s student years', 'سنوات أحمد الدراسية')),
+      (t('A shared commitment', 'التزامٌ مشترك'), t('Mohsin Tutla, originally from London, had worked in the Saudi and Hajj and Umrah sectors for approximately twenty years and moved to Jeddah in 2019. In 2022, Ahmed and Mohsin became friends through their shared commitment to serving Muslim communities and pilgrims.', 'عمل محسن تُتلا، القادم من لندن، في القطاع السعودي وقطاع الحج والعمرة نحو عشرين عامًا، وانتقل إلى جدة عام ٢٠١٩. وفي عام ٢٠٢٢ أصبح أحمد ومحسن صديقين بفضل التزامهما المشترك بخدمة المجتمعات المسلمة والحجاج.'), 'FRIENDSHIP_GROUP', t('the friendship begins', 'بداية الصداقة')),
+      (t('The invitation', 'الدعوة'), t('Ahmed invited Mohsin to stay with his family in Madinah. Through Ahmed\'s hospitality, Mohsin discovered the city\'s people, restaurants, schools, universities, neighbourhoods, networks and opportunities. Ahmed did not simply show him Madinah; he helped him experience what it means to belong.', 'دعا أحمد محسنًا للإقامة مع عائلته في المدينة. ومن خلال كرم ضيافته، تعرّف محسن على أهل المدينة ومطاعمها ومدارسها وجامعاتها وأحيائها وشبكاتها وفرصها. لم يكتفِ أحمد بأن يُريه المدينة؛ بل ساعده على أن يعيش معنى الانتماء.'), 'MOHSIN_AHMED_CITY', t('Mohsin and Ahmed around the city', 'محسن وأحمد في أرجاء المدينة')),
+      (t('A city that stays with you', 'مدينةٌ تبقى معك'), t('Today, Mohsin lives in Madinah. Ahmed has returned to New York after nine years in the city. Their journeys remind us that Madinah may be a home for a season or for a lifetime, but its relationships, experiences and memories can stay with people wherever life takes them.', 'اليوم يعيش محسن في المدينة، وعاد أحمد إلى نيويورك بعد تسع سنوات فيها. وتذكّرنا رحلتاهما بأن المدينة قد تكون بيتًا لموسم أو لعمر كامل، لكن علاقاتها وتجاربها وذكرياتها تبقى مع الناس أينما أخذتهم الحياة.'), 'CURRENT_MADINAH', t('Madinah today', 'المدينة اليوم')),
+      (t('From friendship to service', 'من الصداقة إلى الخدمة'), t('Since then, Ahmed and Mohsin have helped many people make Madinah home. They realised that the welcoming support they had offered informally could become a reliable, professionally coordinated service for others. They founded the idea of Madinah Relocation to combine a personal welcome with professional commitment.', 'ومنذ ذلك الحين ساعد أحمد ومحسن كثيرين على جعل المدينة بيتًا لهم. وأدركا أن الدعم الذي قدّماه بشكل غير رسمي يمكن أن يصبح خدمة موثوقة ومنسّقة باحترافية للآخرين. فأسّسا فكرة Madinah Relocation لتجمع بين الترحيب الشخصي والالتزام المهني.'), 'FIRST_RELOCATION_SUPPORT', t('helping the first families settle', 'مساعدة أوائل العائلات على الاستقرار')),
+    ] %}
+    {% for h, p, slot, tag in chapters %}
+    <article class="chapter">
+      <span class="num" aria-hidden="true">{{ loop.index }}</span>
+      <div><h2>{{ t('Chapter', 'الفصل') }} {{ loop.index }}: {{ h }}</h2><p>{{ p }}</p></div>
+      {{ frame(tag, ['', 'frame--sand', 'frame--dusk', 'frame--gold', ''][loop.index0], ['path', 'city', 'hills', 'city', 'home'][loop.index0], '4 / 3', 'our-story/founders/' ~ slot) }}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section--green on-green">
+  <div class="wrap" style="display:grid;justify-items:center;text-align:center;gap:22px">
+    <p class="pull" style="max-width:24ch">{{ t('What if everyone moving to Madinah could have their own Ahmed?', 'ماذا لو كان لكل من ينتقل إلى المدينة «أحمد» خاص به؟') }}</p>
+    <p class="lead">{{ t('We don\'t just help you move to Madinah. We help you build your life here.', 'نحن لا نساعدك على الانتقال إلى المدينة فحسب، بل نساعدك على بناء حياتك فيها.') }}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="tl-t">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack">
+      <h2 id="tl-t" style="font-size:var(--step-4);color:var(--green)">{{ t('Timeline', 'الخط الزمني') }}</h2>
+      <p class="muted">{{ t('Dates are confirmed by both founders before launch. Where a year is not yet confirmed, we say so.', 'يؤكد المؤسسان التواريخ قبل الإطلاق. وحيث لم تُؤكَّد السنة بعد، نذكر ذلك.') }}</p>
+    </div>
+    <ol class="timeline">
+      <li><span class="when">{{ t('Age 20', 'في سن العشرين') }}</span><span class="what">{{ t('Ahmed arrives in Madinah to study', 'وصول أحمد إلى المدينة للدراسة') }} <span class="pill pill--stone tbc">{{ t('Year to confirm', 'السنة قيد التأكيد') }}</span></span></li>
+      <li><span class="when">2019</span><span class="what">{{ t('Mohsin moves to Jeddah', 'انتقال محسن إلى جدة') }}</span></li>
+      <li><span class="when">2022</span><span class="what">{{ t('The friendship begins', 'بداية الصداقة') }}</span></li>
+      <li><span class="when">{{ t('Following years', 'السنوات التالية') }}</span><span class="what">{{ t('Helping people settle in Madinah', 'مساعدة الناس على الاستقرار في المدينة') }}</span></li>
+      <li><span class="when">{{ t('Today', 'اليوم') }}</span><span class="what">{{ t('Mohsin in Madinah; Ahmed back in New York', 'محسن في المدينة، وأحمد عاد إلى نيويورك') }}</span></li>
+      <li><span class="when">{{ t('Launch', 'الإطلاق') }}</span><span class="what">{{ t('Madinah Relocation launches', 'إطلاق Madinah Relocation') }} <span class="pill pill--stone tbc">{{ t('Date to confirm', 'التاريخ قيد التأكيد') }}</span></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--sand2" aria-labelledby="album-t">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="album-t">{{ t('Our adventures in Madinah', 'مغامراتنا في المدينة') }}</h2>
+      <p>{{ t('A photo journal of real moments, added by Ahmed and Mohsin with dates, places and their own captions. Family moments appear only with consent.', 'يوميات مصوّرة للحظات حقيقية يضيفها أحمد ومحسن مع التواريخ والأماكن وتعليقاتهما الخاصة. ولا تظهر اللحظات العائلية إلا بموافقة أصحابها.') }}</p>
+    </div>
+    {% set albums = [
+      (t('The First Invitation', 'الدعوة الأولى'), 'path', ''), (t('Around the City', 'في أرجاء المدينة'), 'city', 'frame--sand'), (t('Family Moments', 'لحظات عائلية'), 'home', 'frame--gold'),
+      (t('Places We Discovered', 'أماكن اكتشفناها'), 'hills', 'frame--dusk'), (t('Friends & Community', 'الأصدقاء والمجتمع'), 'path', 'frame--sand'), (t('Schools & Universities', 'المدارس والجامعات'), 'city', ''),
+      (t('Food & Favourite Places', 'الطعام والأماكن المفضلة'), 'hills', 'frame--gold'), (t('Welcoming New Residents', 'الترحيب بالمقيمين الجدد'), 'home', 'frame--dusk'), (t('The Journey Continues', 'الرحلة مستمرة'), 'path', '')
+    ] %}
+    <div class="grid grid-3">
+      {% for name, art, v in albums %}
+      <div>
+        {{ frame(name, v, art, '4 / 3', 'our-story/photo-albums/' ~ loop.index) }}
+        <h3 style="margin-block-start:12px;font-size:1.05rem">{{ name }}{% if loop.index == 3 %} <span class="pill pill--gold">{{ t('Consent required', 'تتطلب الموافقة') }}</span>{% endif %}</h3>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="notice" style="margin-block-start:28px">{{ icon('info') }}<span>{{ t('Each entry will carry date, place, title, the founders\' own caption, photo credits and consent status, with optional short audio stories and 30–90 second clips. No events or quotes are invented.', 'سيحمل كل إدراج التاريخ والمكان والعنوان وتعليق المؤسسين وحقوق الصورة وحالة الموافقة، مع قصص صوتية قصيرة اختيارية ومقاطع من ٣٠ إلى ٩٠ ثانية. ولا تُختلق أي أحداث أو اقتباسات.') }}</span></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="founders-t">
+  <div class="wrap">
+    <div class="section-head solo"><h2 id="founders-t">{{ t('The founders', 'المؤسسان') }}</h2></div>
+    <div class="grid grid-2" style="gap:32px">
+      {% for name, slot, facts, cta in [
+        ('Ahmed Kurtagic', 'founders/ahmed', [t('New York upbringing', 'نشأ في نيويورك'), t('Bosnian family roots', 'جذور عائلية بوسنية'), t('Former Islamic University of Madinah student', 'طالب سابق في الجامعة الإسلامية بالمدينة'), t('Nine years living in Madinah', 'تسع سنوات من العيش في المدينة'), t('Family experience and community knowledge', 'خبرة عائلية ومعرفة بالمجتمع')], t('Read Ahmed\'s Perspective', 'اقرأ رؤية أحمد')),
+        ('Mohsin Tutla', 'founders/mohsin', [t('London roots', 'جذور لندنية'), t('Long experience in Saudi Arabia and the Hajj and Umrah sector', 'خبرة طويلة في السعودية وقطاع الحج والعمرة'), t('Moved to Jeddah in 2019', 'انتقل إلى جدة عام ٢٠١٩'), t('Introduced to Madinah life by Ahmed', 'تعرّف على الحياة في المدينة عبر أحمد'), t('Now resident in Madinah', 'يقيم حاليًا في المدينة')], t('Read Mohsin\'s Perspective', 'اقرأ رؤية محسن'))
+      ] %}
+      <article class="card" style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1fr);gap:24px;align-items:start">
+        {{ frame(name, 'frame--dusk' if loop.first else 'frame--sand', 'path', '3 / 4', 'our-story/' ~ slot) }}
+        <div class="stack">
+          <h3 style="font:600 var(--step-2)/1.2 var(--f-display);color:var(--green)">{{ name }}</h3>
+          <ul class="ticks">{% for f in facts %}<li>{{ icon('check') }}<span>{{ f }}</span></li>{% endfor %}</ul>
+          <a class="link-arrow" href="{{ url('stories') }}#founders">{{ cta }}{{ icon('arrow', 'dir-icon') }}</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ closing(t('Your story can begin with a conversation.', 'قد تبدأ قصتك بمحادثة.'), t('Tell us what brings you to Madinah.', 'أخبرنا ما الذي يأتي بك إلى المدينة.'), tr(CTA_PLAN)) }}
+{% endblock %}

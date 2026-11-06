@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero, frame, closing with context %}
+{% from "directory.html" import directory, subnav with context %}
+{% block content %}
+{{ page_hero(t('Find a Place That Feels Like Home.', 'اعثر على مكانٍ تشعر فيه أنك في بيتك.'),
+  t('From first-night accommodation to your long-term family home, we help you search, compare, arrange viewings and settle in.', 'من سكن الليلة الأولى إلى منزل عائلتك الدائم، نساعدك على البحث والمقارنة وترتيب المعاينات والاستقرار.'),
+  [(None, t('Homes', 'المنازل'))]) }}
+{{ subnav([('rent', t('Rent', 'الإيجار')), ('temporary-stays', t('Temporary stays', 'الإقامة المؤقتة')), ('neighbourhood-guide', t('Neighbourhood guide', 'دليل الأحياء')), ('furnish-my-home', t('Furnish my home', 'تأثيث منزلي')), ('home-viewing', t('Home viewing', 'معاينة المنازل')), ('property-investment', t('Property investment', 'الاستثمار العقاري')), ('abbassi-capital', 'Abbassi Capital')]) }}
+
+<section class="section" id="rent" aria-labelledby="rent-t">
+  <div class="wrap">
+    <div class="section-head"><h2 id="rent-t">{{ t('Homes to rent', 'منازل للإيجار') }}</h2><p>{{ t('Every listing shows its source and whether it is a third-party listing or a home we manage.', 'يعرض كل إدراج مصدره، وما إذا كان عرضًا من طرف آخر أم منزلًا نديره نحن.') }}</p></div>
+    {{ directory(
+      [(t('Location', 'الموقع'), [t('Near the Prophet\'s Mosque', 'قرب المسجد النبوي'), t('Quba area', 'منطقة قباء'), t('North, towards Uhud', 'الشمال باتجاه أُحد'), t('Near the Islamic University', 'قرب الجامعة الإسلامية')]),
+       (t('Bedrooms', 'غرف النوم'), ['1', '2', '3', '4+']), (t('Bathrooms', 'دورات المياه'), ['1', '2', '3+']),
+       (t('Monthly budget', 'الميزانية الشهرية'), None), (t('Furnished', 'التأثيث'), [t('Furnished', 'مؤثث'), t('Unfurnished', 'غير مؤثث')]),
+       (t('Lease term', 'مدة العقد'), [t('Under 6 months', 'أقل من ٦ أشهر'), t('6–12 months', '٦–١٢ شهرًا'), t('Over 12 months', 'أكثر من ١٢ شهرًا')]),
+       (t('Close to', 'بالقرب من'), [t('A school', 'مدرسة'), t('My workplace', 'مكان عملي')]), (t('Available from', 'متاح من'), None)],
+      t('Rental listings open soon', 'قوائم الإيجار تُفتح قريبًا'),
+      t('We publish homes only after checking the listing, the images and the actual availability date. Meanwhile, our home-finding team can search for you now.', 'لا ننشر المنازل إلا بعد التحقق من الإدراج والصور وتاريخ التوفّر الفعلي. وفي الأثناء، يمكن لفريق البحث عن المنازل أن يبحث لك الآن.'),
+      [t('Verified photos', 'صور موثّقة'), t('Map and size', 'الخريطة والمساحة'), t('Amenities', 'المرافق'), t('Lease terms and fees', 'شروط العقد والرسوم'), t('Real availability date', 'تاريخ التوفّر الفعلي'), t('Listing source', 'مصدر الإدراج'), t('Inspection status', 'حالة الفحص'), t('Book a viewing', 'احجز معاينة')],
+      t('Ask us to find a home', 'اطلب منا إيجاد منزل'), 'services/home-finding', t('homes', 'منزل')) }}
+  </div>
+</section>
+
+<section class="section section--sand2">
+  <div class="wrap grid grid-3">
+    {% for id, ic, h, p, link in [
+      ('temporary-stays', 'bed', t('Temporary stays', 'الإقامة المؤقتة'), t('Short-stay homes, hotels and arrival stays while you search.', 'منازل للإقامة القصيرة وفنادق وإقامة الوصول أثناء البحث.'), 'services/temporary-accommodation'),
+      ('neighbourhood-guide', 'map', t('Neighbourhood guide', 'دليل الأحياء'), t('Atmosphere, schools, commutes and who each area suits.', 'الأجواء والمدارس والتنقّل ولمن يناسب كل حي.'), 'discover-madinah#neighbourhoods'),
+      ('furnish-my-home', 'sofa', t('Furnish my home', 'تأثيث منزلي'), t('Room-by-room budgets, shopping and assembly, with your approval at every step.', 'ميزانية لكل غرفة، وتسوّق وتركيب، بموافقتك في كل خطوة.'), 'services/home-furnishing'),
+      ('home-viewing', 'video', t('Home viewing', 'معاينة المنازل'), t('In-person or live video tours before you commit.', 'جولات حضورية أو بالفيديو المباشر قبل أن تلتزم.'), 'services/home-finding'),
+      ('property-investment', 'trend', t('Property investment', 'الاستثمار العقاري'), t('Introductions through authorised partners; special ownership rules apply.', 'تعريف عبر شركاء مرخّصين؛ مع وجود أنظمة تملّك خاصة.'), 'services/business-and-investment'),
+    ] %}
+    <a class="card card-link" id="{{ id }}" href="{{ url(link) }}"><span class="icon-badge">{{ icon(ic) }}</span><h3 style="margin-block-start:16px">{{ h }}</h3><p>{{ p }}</p></a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" id="abbassi-capital" aria-labelledby="ab-t">
+  <div class="wrap split">
+    <div class="stack-l">
+      <span class="pill pill--gold">{{ t('Partnership being verified', 'الشراكة قيد التحقق') }}</span>
+      <h2 id="ab-t" style="font-size:var(--step-4);color:var(--green)">Abbassi Capital</h2>
+      <p class="lead">{{ t('Property introductions and housing support, subject to verified commercial arrangements and licensing.', 'تعريف بالعقارات ودعم في السكن، وفق ترتيبات تجارية وتراخيص موثّقة.') }}</p>
+      <p class="muted">{{ t('Details and referral disclosures will be published here once the agreement and credentials are confirmed.', 'ستُنشر التفاصيل وإفصاحات الإحالة هنا بعد تأكيد الاتفاقية والتراخيص.') }}</p>
+      <a class="link-arrow" href="{{ url('partners') }}">{{ t('How we verify partners', 'كيف نتحقق من الشركاء') }}{{ icon('arrow', 'dir-icon') }}</a>
+    </div>
+    {{ frame('Abbassi Capital', 'frame--sand', 'home', '5 / 4', 'partners/logos/abbassi-capital') }}
+  </div>
+</section>
+{{ closing(t('Want us to start the search?', 'هل تريد أن نبدأ البحث؟'), t('Tell us where you\'ll work or study, your budget and your move date.', 'أخبرنا أين ستعمل أو تدرس، وميزانيتك، وموعد انتقالك.')) }}
+{% endblock %}

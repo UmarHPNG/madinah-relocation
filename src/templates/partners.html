@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero, closing with context %}
+{% block content %}
+{{ page_hero(t('Local Knowledge. Trusted Professional Connections.', 'معرفة محلية. وعلاقات مهنية موثوقة.'),
+  t('We introduce you to verified, licensed professionals and always tell you when a referral relationship exists.', 'نعرّفك بمختصين موثّقين ومرخّصين، ونخبرك دائمًا بوجود أي علاقة إحالة.'),
+  [(None, t('Partners', 'الشركاء'))], False) }}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ t('Partner types', 'أنواع الشركاء') }}</h2><p>{{ t('Every listing shows the verified organisation name, services, licence or credentials, partnership status, last review date and our referral disclosure.', 'يعرض كل إدراج اسم الجهة الموثّق وخدماتها وترخيصها أو اعتماداتها وحالة الشراكة وتاريخ آخر مراجعة وإفصاح الإحالة.') }}</p></div>
+    <div class="grid grid-4">
+      {% for ic, h in [('home', t('Real estate', 'العقارات')), ('truck', t('Moving', 'النقل')), ('file', t('Customs', 'الجمارك')), ('school', t('Schools', 'المدارس')), ('uni', t('Universities', 'الجامعات')), ('work', t('Recruitment', 'التوظيف')), ('phone', t('Telecom', 'الاتصالات')), ('sparkle', t('Utilities', 'الخدمات')), ('car', t('Vehicle suppliers', 'موردو السيارات')), ('health', t('Medical providers', 'مقدمو الرعاية الطبية')), ('sofa', t('Furniture', 'الأثاث')), ('users', t('Cultural & community organisations', 'المنظمات الثقافية والمجتمعية'))] %}
+      <div class="card" style="padding:22px;display:flex;gap:14px;align-items:center"><span class="icon-badge">{{ icon(ic) }}</span><h3 style="font-size:1rem">{{ h }}</h3></div>
+      {% endfor %}
+    </div>
+    <p class="notice" style="margin-block-start:24px">{{ icon('shield') }}<span>{{ t('Partner listings appear only after agreements and credentials are verified. Abbassi Capital (property) is currently under verification.', 'لا تظهر إدراجات الشركاء إلا بعد التحقق من الاتفاقيات والاعتمادات. وتخضع Abbassi Capital (العقارات) حاليًا للتحقق.') }}</span></p>
+  </div>
+</section>
+
+<section class="section section--sand2" id="become" aria-labelledby="bp-t">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack-l">
+      <h2 id="bp-t" style="font-size:var(--step-4);color:var(--green)">{{ t('Become a partner', 'كن شريكًا') }}</h2>
+      <p class="lead">{{ t('Licensed providers who share our standards can apply. We review every submission and reply with next steps.', 'يمكن للمزوّدين المرخّصين الذين يشاركوننا معاييرنا التقديم. نراجع كل طلب ونرد بالخطوات التالية.') }}</p>
+      <ol class="timeline">{% for h in [t('Submit details', 'أرسل البيانات'), t('Credential check', 'التحقق من الاعتمادات'), t('Agreement', 'الاتفاقية'), t('Listing published', 'نشر الإدراج')] %}<li><span class="when">{{ loop.index }}</span><span class="what">{{ h }}</span></li>{% endfor %}</ol>
+    </div>
+    <form class="card" data-module="simple-form" novalidate style="padding:clamp(22px,3vw,34px)">
+      <div class="form-grid">
+        <div class="field"><label for="p-org">{{ t('Organisation name', 'اسم الجهة') }}</label><input id="p-org" type="text" required autocomplete="organization"><span class="err">{{ t('Enter your organisation\'s name.', 'أدخل اسم جهتك.') }}</span></div>
+        <div class="field"><label for="p-lic">{{ t('Licence or registration', 'الترخيص أو التسجيل') }}</label><input id="p-lic" type="text" required><span class="err">{{ t('Enter the licence you operate under.', 'أدخل الترخيص الذي تعمل بموجبه.') }}</span></div>
+        <div class="field"><label for="p-svc">{{ t('Services offered', 'الخدمات المقدّمة') }}</label><input id="p-svc" type="text" required><span class="err">{{ t('List at least one service.', 'اذكر خدمة واحدة على الأقل.') }}</span></div>
+        <div class="field"><label for="p-cov">{{ t('Coverage area', 'نطاق التغطية') }}</label><input id="p-cov" type="text"></div>
+        <div class="field"><label for="p-cap">{{ t('Monthly capacity', 'الطاقة الاستيعابية الشهرية') }}</label><input id="p-cap" type="text"></div>
+        <div class="field"><label for="p-mail">{{ t('Work email', 'البريد الإلكتروني للعمل') }}</label><input id="p-mail" type="email" required autocomplete="email"><span class="err">{{ t('Enter an email like name@company.com.', 'أدخل بريدًا مثل name@company.com.') }}</span></div>
+        <label class="check full"><input type="checkbox" required><span>{{ t('We confirm our licences are current and we will disclose any referral fees to customers.', 'نؤكد أن تراخيصنا سارية وسنفصح للعملاء عن أي رسوم إحالة.') }}</span></label>
+      </div>
+      <button class="btn btn--green btn--block" type="submit" style="margin-block-start:20px">{{ t('Submit partner application', 'أرسل طلب الشراكة') }}</button>
+      <p class="notice notice--green" data-msg hidden tabindex="-1" style="margin-block-start:14px">{{ icon('check') }}<span>{{ t('Application checked. Submissions open when the partner workflow is connected; nothing has been sent yet.', 'تم التحقق من الطلب. يُفتح الإرسال عند ربط مسار الشركاء؛ لم يُرسل شيء بعد.') }}</span></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

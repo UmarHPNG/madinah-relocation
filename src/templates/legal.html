@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero with context %}
+{% block content %}
+{{ page_hero(t('Privacy, Terms and Policies', 'الخصوصية والشروط والسياسات'), t('Final policy texts are being approved before launch. These are the commitments they will contain.', 'يجري اعتماد النصوص النهائية للسياسات قبل الإطلاق. وهذه هي الالتزامات التي ستتضمنها.'), [(None, t('Policies', 'السياسات'))], False) }}
+<section class="section">
+  <div class="wrap prose">
+    {% for id, h, items in [
+      ('privacy', t('Privacy', 'الخصوصية'), [t('We collect only what we need to assess and deliver your move, and ask for family details only when necessary.', 'لا نجمع إلا ما نحتاجه لتقييم انتقالك وتنفيذه، ولا نطلب بيانات الأسرة إلا عند الضرورة.'), t('Your consent is recorded with every enquiry.', 'تُسجَّل موافقتك مع كل استفسار.'), t('Documents are encrypted, access is role-based and every view is logged.', 'تُشفَّر المستندات، وتُمنح الصلاحيات حسب الدور، ويُسجَّل كل اطلاع.'), t('We never request or store government passwords or one-time codes.', 'لا نطلب كلمات المرور الحكومية أو الرموز المؤقتة ولا نحفظها.'), t('Data follows a retention and deletion schedule.', 'تخضع البيانات لجدول احتفاظ وحذف.')]),
+      ('cookies', t('Cookies', 'ملفات تعريف الارتباط'), [t('Essential cookies only, until you choose otherwise in the consent banner.', 'ملفات أساسية فقط، حتى تختار غير ذلك عبر نافذة الموافقة.'), t('Analytics run only with consent.', 'لا تعمل أدوات التحليل إلا بموافقتك.')]),
+      ('terms', t('Terms', 'الشروط'), [t('We do not guarantee visas, residency, admissions, jobs or investment returns.', 'لا نضمن التأشيرات أو الإقامة أو القبول أو الوظائف أو عوائد الاستثمار.'), t('We are not affiliated with any government authority.', 'لا نرتبط بأي جهة حكومية.'), t('Licensed work is carried out by authorised providers, and referral relationships are disclosed.', 'يتولى المزوّدون المرخّصون الأعمال التي تتطلب ترخيصًا، ونفصح عن علاقات الإحالة.'), t('Quotes separate company fees, third-party charges and government fees.', 'يفصل عرض السعر بين رسوم الشركة ورسوم الأطراف الأخرى والرسوم الحكومية.')]),
+      ('complaints', t('Complaints', 'الشكاوى'), [t('Tell us through the contact form or your portal; choose "Complaint".', 'أخبرنا عبر نموذج التواصل أو بوابتك، واختر «شكوى».'), t('You receive an acknowledgement and a named person handling it.', 'تصلك رسالة تأكيد ويُحدَّد شخص مسؤول عن معالجتها.'), t('Urgent issues during a move are escalated the same day.', 'تُصعَّد الأمور العاجلة أثناء الانتقال في اليوم نفسه.')]),
+      ('accessibility', t('Accessibility', 'إمكانية الوصول'), [t('This site aims to meet WCAG 2.1 AA: readable contrast, full keyboard use and screen-reader labels.', 'يهدف هذا الموقع إلى تحقيق معيار WCAG 2.1 AA: تباين مقروء، واستخدام كامل بلوحة المفاتيح، وتسميات لقارئات الشاشة.'), t('Every page is available in English and Arabic.', 'كل صفحة متاحة بالإنجليزية والعربية.'), t('If something does not work for you, tell us and we will fix it or help another way.', 'إن لم يعمل شيء معك، أخبرنا وسنصلحه أو نساعدك بطريقة أخرى.')]),
+    ] %}
+    <h2 id="{{ id }}">{{ h }}</h2>
+    <ul>{% for i in items %}<li>{{ i }}</li>{% endfor %}</ul>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

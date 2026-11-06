@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero with context %}
+{% block content %}
+{{ page_hero(t('A Friendly Conversation Is the Best Place to Start.', 'المحادثة الودّية هي أفضل نقطة للبداية.'),
+  t('Whether you\'re ready to move or simply exploring what life in Madinah could look like, tell us what is on your mind. Our team will help you understand the next steps.', 'سواء كنت مستعدًا للانتقال أو تستكشف فقط كيف قد تبدو الحياة في المدينة، أخبرنا بما يدور في ذهنك، وسيساعدك فريقنا على فهم الخطوات التالية.'),
+  [(None, t('Contact', 'تواصل معنا'))], False) }}
+<section class="section" id="book" style="background:var(--sand-2)">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack-l">
+      <h2 style="font-size:var(--step-4);color:var(--green)">{{ t('Ways to reach us', 'طرق التواصل معنا') }}</h2>
+      <ul class="az" style="grid-template-columns:1fr">
+        {% for ic, h, p, href in [
+          ('calendar', t('Book a consultation', 'احجز استشارة'), t('Video, phone or in person. Start with the planner so your adviser arrives prepared.', 'فيديو أو هاتف أو حضوريًا. ابدأ بأداة التخطيط ليكون مستشارك مستعدًا.'), 'plan-your-move'),
+          ('chat', t('WhatsApp and live chat', 'واتساب والدردشة المباشرة'), t('Opening with the launch; numbers are published once verified.', 'تُفتح مع الإطلاق؛ وتُنشر الأرقام بعد التحقق منها.'), None),
+          ('phone', t('Phone', 'الهاتف'), t('To be confirmed with staffed support hours.', 'قيد التأكيد مع ساعات الدعم.'), None),
+          ('mail', t('Email', 'البريد الإلكتروني'), t('To be confirmed. Use the form for now.', 'قيد التأكيد. استخدم النموذج حاليًا.'), None),
+          ('building', t('Office visits', 'زيارة المكتب'), t('By appointment, once the office address is confirmed.', 'بموعد مسبق، بعد تأكيد عنوان المكتب.'), None),
+        ] %}
+        <li>{% if href %}<a href="{{ url(href) }}">{% else %}<div style="display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;padding:16px 4px">{% endif %}<span class="icon-badge">{{ icon(ic) }}</span><span><b>{{ h }}</b><span>{{ p }}</span></span>{% if href %}{{ icon('arrow', 'dir-icon') }}</a>{% else %}</div>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <form class="card" data-module="simple-form" novalidate style="padding:clamp(22px,3vw,36px)">
+      <h2 style="font-size:var(--step-3);color:var(--green);margin-block-end:20px">{{ t('Send us a message', 'أرسل لنا رسالة') }}</h2>
+      <div class="form-grid">
+        <div class="field"><label for="c-name">{{ t('Name', 'الاسم') }}</label><input id="c-name" type="text" required autocomplete="name"><span class="err">{{ t('Enter your name.', 'أدخل اسمك.') }}</span></div>
+        <div class="field"><label for="c-mail">{{ t('Email or phone', 'البريد الإلكتروني أو الهاتف') }}</label><input id="c-mail" type="text" required autocomplete="email"><span class="err">{{ t('Enter an email or phone so we can reply.', 'أدخل بريدًا أو رقم هاتف لنتمكن من الرد.') }}</span></div>
+        <div class="field"><label for="c-loc">{{ t('Where you are now', 'مكانك الحالي') }}</label><input id="c-loc" type="text" autocomplete="country-name"></div>
+        <div class="field"><label for="c-cat">{{ t('Enquiry', 'نوع الاستفسار') }}</label><select id="c-cat" required><option value="">{{ t('Choose one', 'اختر واحدًا') }}</option><option>{{ t('Planning a move', 'أخطط لانتقال') }}</option><option>{{ t('A specific service', 'خدمة محددة') }}</option><option>{{ t('Corporate relocation', 'نقل موظفين لشركة') }}</option><option>{{ t('Existing customer', 'عميل حالي') }}</option><option>{{ t('Partnership', 'شراكة') }}</option><option>{{ t('Complaint', 'شكوى') }}</option><option>{{ t('Urgent issue', 'أمر عاجل') }}</option></select><span class="err">{{ t('Choose what your message is about.', 'اختر موضوع رسالتك.') }}</span></div>
+        <div class="field full"><label for="c-msg">{{ t('Message', 'الرسالة') }}</label><textarea id="c-msg" required></textarea><span class="err">{{ t('Tell us a little about what you need.', 'أخبرنا قليلًا بما تحتاجه.') }}</span></div>
+        <div class="field full"><label class="check"><input type="checkbox" required><span>{{ t('You may contact me about this enquiry.', 'أوافق على التواصل معي بشأن هذا الاستفسار.') }} <a href="{{ url('legal') }}#privacy">{{ t('Privacy notice', 'إشعار الخصوصية') }}</a></span></label><span class="err">{{ t('Tick the box so we can reply.', 'ضع علامة لنتمكن من الرد.') }}</span></div>
+      </div>
+      <button class="btn btn--green btn--block" type="submit" style="margin-block-start:22px">{{ t('Send message', 'أرسل الرسالة') }}</button>
+      <p class="notice notice--green" data-msg hidden tabindex="-1" style="margin-block-start:14px">{{ icon('check') }}<span>{{ t('Your message is ready. Sending opens when the CRM is connected; nothing has been sent yet.', 'رسالتك جاهزة. يُفتح الإرسال عند ربط نظام إدارة العملاء؛ لم يُرسل شيء بعد.') }}</span></p>
+    </form>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ t('Support centre', 'مركز الدعم') }}</h2><p>{{ t('For existing customers: help articles, ticket submission, complaints and urgent escalation.', 'للعملاء الحاليين: مقالات المساعدة، وتقديم التذاكر، والشكاوى، والتصعيد العاجل.') }}</p></div>
+    <div class="grid grid-4">
+      {% for ic, h, href in [('search', t('Search the questions', 'ابحث في الأسئلة'), 'faq'), ('file', t('Open a support ticket', 'افتح تذكرة دعم'), 'my-relocation'), ('alert', t('Make a complaint', 'قدّم شكوى'), 'legal#complaints'), ('bell', t('Report an urgent issue', 'أبلغ عن أمر عاجل'), 'my-relocation')] %}
+      <a class="card card-link" href="{{ url(href) }}"><span class="icon-badge">{{ icon(ic) }}</span><h3 style="margin-block-start:14px;font-size:1.05rem">{{ h }}</h3></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

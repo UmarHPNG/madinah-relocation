@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero, frame, closing with context %}
+{% from "directory.html" import subnav with context %}
+{% block content %}
+{{ page_hero(t('Make Connections. Build Friendships. Feel at Home.', 'تواصل. ابنِ صداقات. واشعر أنك في بيتك.'),
+  t('Your Madinah Buddy, clubs, expat communities, language exchanges, family activities and a calendar of events.', 'رفيقك في المدينة، والأندية، ومجتمعات المقيمين، والتبادل اللغوي، وأنشطة العائلة، وتقويم للفعاليات.'),
+  [(None, t('Community & events', 'المجتمع والفعاليات'))], False) }}
+{{ subnav([('buddy', t('Madinah Buddy', 'رفيق المدينة')), ('clubs', t('Clubs & societies', 'الأندية والجمعيات')), ('expat', t('Expat communities', 'مجتمعات المقيمين')), ('language', t('Language exchanges', 'التبادل اللغوي')), ('family', t('Family activities', 'أنشطة العائلة')), ('events', t('Events calendar', 'تقويم الفعاليات')), ('stories', t('Community stories', 'قصص المجتمع')), ('host', t('Host a gathering', 'استضف لقاءً'))]) }}
+
+<section class="section" id="buddy" aria-labelledby="b-t">
+  <div class="wrap split">
+    {{ frame(t('a buddy introduction over coffee', 'لقاء تعارف مع الرفيق على فنجان قهوة'), 'frame--gold', 'path', '5 / 4', 'community/buddy/introduction') }}
+    <div class="stack-l">
+      <h2 id="b-t" style="font-size:var(--step-4);color:var(--green)">{{ t('How the Buddy programme works', 'كيف يعمل برنامج الرفيق') }}</h2>
+      <ol class="timeline" style="--x:0">
+        {% for h, p in [(t('Your preferences', 'تفضيلاتك'), t('Languages, family stage, interests, what you want help with.', 'اللغات ومرحلة الأسرة والاهتمامات وما تحتاج المساعدة فيه.')),
+                        (t('Vetting and matching', 'التحقق والمطابقة'), t('Buddies are eligible residents who pass vetting and agree to a code of conduct.', 'الرفقاء مقيمون مؤهلون يجتازون التحقق ويلتزمون بمدوّنة سلوك.')),
+                        (t('Introductory meeting', 'لقاء التعارف'), t('In a public place, with clear boundaries and safeguarding rules.', 'في مكان عام، مع حدود واضحة وقواعد للحماية.')),
+                        (t('Feedback and reassignment', 'التقييم وتغيير الرفيق'), t('Tell us how it\'s going; we can reassign at any time.', 'أخبرنا كيف تسير الأمور؛ ويمكننا تغيير الرفيق في أي وقت.'))] %}
+        <li><span class="when">{{ h }}</span><span class="what">{{ p }}</span></li>
+        {% endfor %}
+      </ol>
+      <a class="btn btn--green" href="{{ url('services/madinah-buddy') }}">{{ t('Explore the Buddy Programme', 'تعرّف على برنامج الرفيق') }}{{ icon('arrow', 'dir-icon') }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand2" id="events" aria-labelledby="ev-t">
+  <div class="wrap">
+    <div class="section-head"><h2 id="ev-t">{{ t('Events calendar', 'تقويم الفعاليات') }}</h2><p>{{ t('Every event will show date, time and time zone, venue, organiser, price, age suitability, language, accessibility and registration, with cancellation updates.', 'ستعرض كل فعالية التاريخ والوقت والمنطقة الزمنية والمكان والمنظّم والسعر والفئة العمرية واللغة وإمكانية الوصول والتسجيل، مع تحديثات الإلغاء.') }}</p></div>
+    <div class="empty">
+      <span class="pill pill--gold">{{ icon('calendar') }} {{ t('First events being scheduled', 'يجري جدولة أولى الفعاليات') }}</span>
+      <h3>{{ t('No events published yet', 'لا توجد فعاليات منشورة بعد') }}</h3>
+      <p>{{ t('We list only confirmed events from known organisers. Sign up to the monthly letter to hear when the calendar opens.', 'لا ندرج إلا الفعاليات المؤكدة من منظّمين معروفين. اشترك في الرسالة الشهرية لتعرف متى يُفتح التقويم.') }}</p>
+    </div>
+    <div class="grid grid-3" style="margin-block-start:24px">
+      {% for id, ic, h, p in [('clubs', 'users', t('Clubs & societies', 'الأندية والجمعيات'), t('Sport, reading, crafts and study circles.', 'الرياضة والقراءة والحرف وحلقات العلم.')), ('expat', 'globe', t('Expat communities', 'مجتمعات المقيمين'), t('Meet people who moved from your country.', 'تعرّف على من انتقلوا من بلدك.')), ('language', 'translate', t('Language exchanges', 'التبادل اللغوي'), t('Practise Arabic, help others with English.', 'تدرّب على العربية، وساعد غيرك في الإنجليزية.')),
+                            ('family', 'family', t('Family activities', 'أنشطة العائلة'), t('Parks, play groups and weekend outings.', 'الحدائق ومجموعات اللعب ونزهات نهاية الأسبوع.')), ('stories', 'chat', t('Community stories', 'قصص المجتمع'), t('Shared with consent, in residents\' own words.', 'تُنشر بالموافقة، وبكلمات المقيمين أنفسهم.')), ('host', 'home', t('Host a gathering', 'استضف لقاءً'), t('Welcome newcomers to your table or mosque circle.', 'رحّب بالقادمين الجدد على مائدتك أو في حلقتك.'))] %}
+      <div class="card" id="{{ id }}"><span class="icon-badge">{{ icon(ic) }}</span><h3 style="margin-block-start:14px">{{ h }}</h3><p>{{ p }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{{ closing(t('Find Your Community.', 'اعثر على مجتمعك.'), t('Tell us who you are and what you enjoy; we\'ll make the first introductions.', 'أخبرنا من أنت وما تحب؛ وسنتولى التعارف الأول.'), t('Find Your Community', 'اعثر على مجتمعك'), 'services/madinah-buddy') }}
+{% endblock %}

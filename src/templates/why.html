@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero, frame, closing with context %}
+{% block content %}
+{{ page_hero(t('There Are Many Reasons to Move. There Is Only One Madinah.', 'أسباب الانتقال كثيرة، والمدينة واحدة.'),
+  t('Choose the journey closest to yours. Each one starts with the feeling, then gives you the practical reality, the honest caveats and a plan.', 'اختر الرحلة الأقرب إليك. تبدأ كل رحلة بالشعور، ثم تقدّم لك الواقع العملي والتنبيهات الصريحة والخطة.'),
+  [(None, t('Why move', 'لماذا تنتقل'))]) }}
+<section class="section">
+  <div class="wrap">
+    <div class="grid grid-2" style="gap:24px">
+      {% for j in JOURNEYS %}
+      <a class="card card-link" href="{{ url(j.slug) }}" style="display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:start;padding:30px">
+        <span class="icon-badge">{{ icon(j.icon) }}</span>
+        <span class="stack" style="--g:8px">
+          <span class="small muted" style="display:block">{{ tr(j.name) }}</span>
+          <h2 style="font-size:var(--step-2);color:var(--green);margin-block-start:4px">{{ tr(j.title) }}</h2>
+          <p class="muted" style="margin-block-start:8px">{{ tr(j.opener) }}</p>
+        </span>
+        {{ icon('arrow', 'dir-icon') }}
+      </a>
+      {% endfor %}
+    </div>
+    <p class="notice" style="margin-block-start:32px">{{ icon('info') }}<span>{{ t('No journey page promises residency eligibility. Lawful pathways depend on your nationality, situation and current rules, and are confirmed in your assessment.', 'لا تَعِد أي صفحة رحلة بأهلية الإقامة. تعتمد المسارات النظامية على جنسيتك ووضعك والأنظمة الحالية، وتُؤكَّد في تقييمك.') }}</span></p>
+  </div>
+</section>
+{{ closing(t('Not sure which journey fits?', 'لست متأكدًا أي رحلة تناسبك؟'), t('An adviser can help you weigh it up in one conversation.', 'يمكن للمستشار مساعدتك في تقدير ذلك خلال محادثة واحدة.'), tr(CTA_BOOK), 'contact#book') }}
+{% endblock %}

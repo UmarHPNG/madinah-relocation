@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero, frame, closing, faq_list with context %}
+{% block content %}
+{{ page_hero(tr(j.title), tr(j.opener), [('why-madinah', t('Why move', 'لماذا تنتقل')), (None, tr(j.name))]) }}
+
+<section class="section">
+  <div class="wrap split">
+    <div class="stack-l">
+      <h2 style="font-size:var(--step-4);color:var(--green)">{{ t('The practical reality', 'الواقع العملي') }}</h2>
+      <p class="lead">{{ tr(j.reality) }}</p>
+      <p class="notice">{{ icon('alert') }}<span><b>{{ t('Eligibility', 'الأهلية') }}:</b> {{ tr(j.caveat) }}</span></p>
+    </div>
+    {{ frame(tr(j.name), 'frame--sand', 'city', '5 / 4', 'why/' ~ j.slug) }}
+  </div>
+</section>
+
+<section class="section section--deep on-green">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ t('Typical timeline', 'الجدول الزمني المعتاد') }}</h2><p>{{ t('Durations are confirmed in your plan once your situation and providers are known.', 'تُؤكَّد المدد في خطتك بعد معرفة وضعك ومزوّدي الخدمة.') }}</p></div>
+    <ol class="grid grid-4" style="list-style:none;padding:0;margin:0">
+      {% for ph in j.phases %}
+      <li style="display:grid;gap:12px;padding-block-start:18px;border-block-start:2px solid {{ 'var(--gold)' if loop.first else 'var(--green-line)' }}">
+        <span class="small" style="color:var(--gold-soft);font-weight:700">{{ t('Stage', 'المرحلة') }} {{ loop.index }}</span>
+        <span style="font:600 var(--step-1)/1.3 var(--f-text)">{{ tr(ph) }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack-l">
+      <h2 style="font-size:var(--step-3);color:var(--green)">{{ t('Your checklist', 'قائمة مهامك') }}</h2>
+      <ul class="ticks">{% for c in j.checklist %}<li>{{ icon('check') }}<span>{{ tr(c) }}</span></li>{% endfor %}</ul>
+    </div>
+    <div class="stack-l">
+      <h2 style="font-size:var(--step-3);color:var(--green)">{{ t('Services that usually help', 'الخدمات التي تساعد عادةً') }}</h2>
+      <ul class="az" style="grid-template-columns:1fr">
+        {% for slug in j.bundle %}{% set s = SERVICE_BY_SLUG[slug] %}
+        <li><a href="{{ url('services/' ~ slug) }}"><span class="icon-badge">{{ icon(s.icon) }}</span><span><b>{{ tr(s.name) }}</b></span>{{ icon('arrow', 'dir-icon') }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% if j.faq %}
+<section class="section section--sand2">
+  <div class="wrap split" style="align-items:start">
+    <h2 style="font-size:var(--step-3);color:var(--green)">{{ t('Questions', 'أسئلة') }}</h2>
+    {{ faq_list(j.faq) }}
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="wrap split">
+    {{ frame(t('stories for this journey', 'قصص هذه الرحلة'), 'frame--gold', 'path', '16 / 10', 'stories/' ~ j.slug) }}
+    <div class="stack">
+      <h2 style="font-size:var(--step-3);color:var(--green)">{{ t('Stories from this journey', 'قصص من هذه الرحلة') }}</h2>
+      <p class="muted">{{ t('Real stories are published only with consent. Until then, we share our founders\' journey.', 'لا تُنشر القصص الحقيقية إلا بموافقة أصحابها. وحتى ذلك الحين، نشارك رحلة مؤسسينا.') }}</p>
+      <a class="link-arrow" href="{{ url('our-story') }}">{{ t('Read the founders\' story', 'اقرأ قصة المؤسسين') }}{{ icon('arrow', 'dir-icon') }}</a>
+    </div>
+  </div>
+</section>
+
+{{ closing(t('Ready to see what this could look like for you?', 'هل أنت مستعد لترى كيف قد يبدو ذلك بالنسبة لك؟'), t('Book a consultation and get an honest first view of your options.', 'احجز استشارة واحصل على رأي أولي صريح حول خياراتك.'), tr(CTA_BOOK), 'contact#book') }}
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero, frame, closing with context %}
+{% from "directory.html" import directory, subnav with context %}
+{% block content %}
+{{ page_hero(t('Discover What Your Next Chapter Could Become.', 'اكتشف ما يمكن أن يصبح عليه فصلك القادم.'),
+  t('Verified jobs, employer profiles, licensed business setup partners and investment introductions, with no implied guarantees.', 'وظائف موثّقة، وملفات لأصحاب العمل، وشركاء مرخّصون لتأسيس الأعمال، وتعريف بفرص الاستثمار، دون أي ضمانات ضمنية.'),
+  [(None, t('Careers & business', 'الوظائف والأعمال'))]) }}
+{{ subnav([('jobs', t('Jobs', 'الوظائف')), ('employers', t('Employers', 'أصحاب العمل')), ('recruitment-partners', t('Recruitment partners', 'شركاء التوظيف')), ('career-support', t('Career support', 'الدعم المهني')), ('start-a-business', t('Start a business', 'ابدأ مشروعًا')), ('investment', t('Investment', 'الاستثمار')), ('commercial-property', t('Commercial property', 'العقارات التجارية')), ('professional-networks', t('Professional networks', 'الشبكات المهنية'))]) }}
+
+<section class="section" id="jobs" aria-labelledby="jobs-t">
+  <div class="wrap">
+    <div class="section-head"><h2 id="jobs-t">{{ t('Jobs board', 'لوحة الوظائف') }}</h2><p>{{ t('Apply externally or through a partner with your consent. Listing a job is never a promise of employment.', 'قدّم مباشرة أو عبر شريك بموافقتك. ولا يعني إدراج الوظيفة وعدًا بالتوظيف.') }}</p></div>
+    {{ directory(
+      [(t('Keyword', 'كلمة مفتاحية'), None), (t('Sector', 'القطاع'), [t('Education', 'التعليم'), t('Healthcare', 'الرعاية الصحية'), t('Hospitality & Hajj and Umrah', 'الضيافة والحج والعمرة'), t('Business services', 'خدمات الأعمال')]),
+       (t('Contract type', 'نوع العقد'), [t('Full time', 'دوام كامل'), t('Part time', 'دوام جزئي'), t('Contract', 'عقد مؤقت')]),
+       (t('Eligibility', 'الأهلية'), [t('Open to international applicants', 'متاحة للمتقدّمين من الخارج'), t('Residents only', 'للمقيمين فقط')]), (t('Posted within', 'نُشرت خلال'), [t('7 days', '٧ أيام'), t('30 days', '٣٠ يومًا')])],
+      t('Verified jobs are being added', 'تتم إضافة وظائف موثّقة'),
+      t('Every job will show a verified employer status, eligibility, posting and expiry dates, and salary where the employer discloses it.', 'ستعرض كل وظيفة حالة صاحب العمل الموثّقة، والأهلية، وتاريخي النشر والانتهاء، والراتب إذا أفصح عنه صاحب العمل.'),
+      [t('Job title', 'المسمى الوظيفي'), t('Employer', 'صاحب العمل'), t('Location', 'الموقع'), t('Contract type', 'نوع العقد'), t('Salary if disclosed', 'الراتب إن أُفصح عنه'), t('Eligibility', 'الأهلية'), t('Qualifications', 'المؤهلات'), t('Expiry date', 'تاريخ الانتهاء')],
+      t('Get career support', 'احصل على دعم مهني'), 'services/jobs-and-careers', t('jobs', 'وظيفة')) }}
+  </div>
+</section>
+
+<section class="section section--sand2">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ t('Business and investment', 'الأعمال والاستثمار') }}</h2><p>{{ t('We keep three things separate: educational content, introductions, and regulated advice from licensed partners. No guaranteed returns.', 'نفصل بين ثلاثة أمور: المحتوى التعليمي، والتعريف، والاستشارة المنظّمة من شركاء مرخّصين. ولا توجد عوائد مضمونة.') }}</p></div>
+    <div class="grid grid-4">
+      {% for id, ic, h, p, link in [
+        ('employers', 'building', t('Employer profiles', 'ملفات أصحاب العمل'), t('Who is hiring, verified before listing.', 'من يوظّف، مع التحقق قبل الإدراج.'), 'services/jobs-and-careers'),
+        ('recruitment-partners', 'handshake', t('Recruitment partners', 'شركاء التوظيف'), t('Referrals to agencies, with disclosure.', 'إحالات إلى وكالات توظيف، مع الإفصاح.'), 'partners'),
+        ('career-support', 'file', t('Career support', 'الدعم المهني'), t('CV, interviews and the Saudi market.', 'السيرة الذاتية والمقابلات والسوق السعودي.'), 'services/jobs-and-careers'),
+        ('start-a-business', 'layers', t('Start a business', 'ابدأ مشروعًا'), t('Licensed company-formation referrals.', 'إحالات لتأسيس الشركات عبر جهات مرخّصة.'), 'services/business-and-investment'),
+        ('investment', 'trend', t('Investment', 'الاستثمار'), t('Introductions, never advice or promised returns.', 'تعريف فقط، دون استشارة أو عوائد موعودة.'), 'services/business-and-investment'),
+        ('commercial-property', 'building', t('Commercial property', 'العقارات التجارية'), t('Offices and retail through authorised partners.', 'مكاتب ومحلات عبر شركاء مرخّصين.'), 'homes'),
+        ('professional-networks', 'users', t('Professional networks', 'الشبكات المهنية'), t('Meet people in your field.', 'تعرّف على أشخاص في مجالك.'), 'community'),
+        ('networking-events', 'calendar', t('Networking events', 'فعاليات التواصل'), t('Listed in the events calendar.', 'مدرجة في تقويم الفعاليات.'), 'community'),
+      ] %}
+      <a class="card card-link" id="{{ id }}" href="{{ url(link) }}"><span class="icon-badge">{{ icon(ic) }}</span><h3 style="margin-block-start:16px;font-size:1.05rem">{{ h }}</h3><p>{{ p }}</p></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{{ closing(t('Moving for work or a venture?', 'هل تنتقل من أجل العمل أو مشروع؟'), t('An offer or a business plan usually shapes the residency route. Start there.', 'غالبًا ما يحدد عرض العمل أو خطة المشروع مسار الإقامة. ابدأ من هناك.')) }}
+{% endblock %}

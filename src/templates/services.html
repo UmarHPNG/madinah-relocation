@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero, closing with context %}
+{% block content %}
+{{ page_hero(t('Everything You Need to Move, Settle and Thrive.', 'كل ما تحتاجه للانتقال والاستقرار والازدهار.'),
+  t('Select a single service or let us coordinate your relocation from start to finish. We work with specialist providers when professional licensing is required.', 'اختر خدمة واحدة، أو دعنا ننسّق انتقالك من البداية إلى النهاية. ونعمل مع مزوّدين متخصصين حين يتطلب الأمر ترخيصًا مهنيًا.'),
+  [(None, t('Services', 'الخدمات'))]) }}
+
+<section class="section" data-filter aria-labelledby="all-t">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="all-t">{{ t('All 20 services', 'جميع الخدمات العشرين') }}</h2>
+      <div class="field"><label for="svc-q">{{ t('Find a service', 'ابحث عن خدمة') }}</label><input id="svc-q" type="search" placeholder="{{ t('Try: school, shipping, bank', 'جرّب: مدرسة، شحن، بنك') }}"></div>
+    </div>
+    <div class="chips chips--sand" role="group" aria-label="{{ t('Filter by stage', 'التصفية حسب المرحلة') }}" style="margin-block-end:28px">
+      <button type="button" class="chip" data-cat-chip="all" aria-pressed="true">{{ t('All', 'الكل') }}</button>
+      {% for k, v in CATS.items() %}<button type="button" class="chip" data-cat-chip="{{ k }}" aria-pressed="false">{{ tr(v) }}</button>{% endfor %}
+    </div>
+    <p class="small muted" style="margin-block-end:14px" aria-live="polite"><span data-count>20</span> {{ t('services shown', 'خدمة معروضة') }}</p>
+    <div class="grid grid-3">
+      {% for s in SERVICES %}
+      <a class="card card-link" href="{{ url('services/' ~ s.slug) }}" data-item data-cat="{{ s.cat }}" style="display:grid;grid-template-rows:auto auto 1fr auto;gap:0">
+        <span class="icon-badge">{{ icon(s.icon) }}</span>
+        <h3 style="margin-block-start:16px">{{ tr(s.name) }}</h3>
+        <p>{{ tr(s.short) }}</p>
+        <span class="small" style="margin-block-start:14px;color:var(--green);font-weight:600">{{ tr(CATS[s.cat]) }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="empty" data-empty hidden style="margin-block-start:20px"><h3>{{ t('No service matches that search', 'لا توجد خدمة تطابق بحثك') }}</h3><p>{{ t('Try a broader word, or tell us what you need and we\'ll point you to the right service.', 'جرّب كلمة أعمّ، أو أخبرنا بما تحتاجه وسنرشدك إلى الخدمة المناسبة.') }}</p><a class="btn btn--green" href="{{ url('contact') }}#book">{{ tr(CTA_ADVISER) }}</a></div>
+  </div>
+</section>
+
+<section class="section section--sand2" id="packages" aria-labelledby="pk-t">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="pk-t">{{ t('Packages', 'الباقات') }}</h2>
+      <p>{{ t('Four starting points. Every package is scoped to your household, and every quote separates our fees from third-party and government charges.', 'أربع نقاط انطلاق. تُصمَّم كل باقة لأسرتك، ويفصل كل عرض سعر بين رسومنا ورسوم الأطراف الأخرى والرسوم الحكومية.') }}</p>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="{{ t('Package comparison', 'مقارنة الباقات') }}">
+      <table class="compare">
+        <thead><tr><th scope="col">{{ t('Service', 'الخدمة') }}</th>{% for p in PACKAGES %}<th scope="col"><b>{{ tr(p.name) }}</b><span>{{ tr(p.for_) }}</span></th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for s in SERVICES if s.slug in (PACKAGES[2].inc + PACKAGES[3].inc + PACKAGES[0].inc) %}
+          <tr><th scope="row">{{ tr(s.name) }}</th>{% for p in PACKAGES %}<td>{% if s.slug in p.inc %}{{ icon('check', '', t('Included', 'مشمولة')) }}{% else %}<span class="sr-only">{{ t('Not included', 'غير مشمولة') }}</span><span aria-hidden="true">–</span>{% endif %}</td>{% endfor %}</tr>
+          {% endfor %}
+          <tr><th scope="row">{{ t('Price', 'السعر') }}</th>{% for p in PACKAGES %}<td><a class="link-arrow" href="{{ url('pricing') }}#quote">{{ t('Request a quote', 'اطلب عرض سعر') }}</a></td>{% endfor %}</tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="notice" style="margin-block-start:20px">{{ icon('info') }}<span>{{ t('Package fees are being validated and are not published yet. Third-party charges (freight, rent, school fees) vary and are always shown separately.', 'يجري اعتماد رسوم الباقات ولم تُنشر بعد. وتختلف رسوم الأطراف الأخرى (الشحن والإيجار والرسوم الدراسية) وتُعرض دائمًا بشكل منفصل.') }}</span></p>
+  </div>
+</section>
+{{ closing(t('Prefer one team to coordinate everything?', 'هل تفضّل أن ينسّق فريق واحد كل شيء؟'), t('Start with your plan and we\'ll recommend the right package.', 'ابدأ بخطتك وسنقترح الباقة المناسبة.')) }}
+{% endblock %}

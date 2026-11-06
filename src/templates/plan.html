@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero with context %}
+{% block content %}
+{{ page_hero(t('Tell Us Your Story. We\'ll Help You Plan the Next Chapter.', 'أخبرنا قصتك، وسنساعدك على التخطيط للفصل التالي.'),
+  t('Six short steps, about eight minutes. You will receive a relocation assessment, eligibility caveats, a checklist, indicative stages, a quote request and a named case owner.', 'ست خطوات قصيرة، نحو ثماني دقائق. ستحصل على تقييم للانتقال، وتنبيهات حول الأهلية، وقائمة مهام، ومراحل تقديرية، وطلب عرض سعر، ومسؤول حالة معروف بالاسم.'),
+  [(None, t('Plan your move', 'خطّط لانتقالك'))], False) }}
+<section class="section" style="background:var(--sand-2)">
+  <div class="wrap wizard" data-module="wizard">
+    {% set names = [t('Your reason', 'سببك'), t('Your situation', 'وضعك'), t('Your preferences', 'تفضيلاتك'), t('Services', 'الخدمات'), t('Consultation', 'الاستشارة'), t('Review', 'المراجعة')] %}
+    <ol class="wiz-nav" aria-label="{{ t('Progress', 'التقدّم') }}">
+      {% for n in names %}<li><span class="n">{{ loop.index }}</span><span class="t">{{ n }}</span></li>{% endfor %}
+    </ol>
+    <div class="wiz-body">
+      <div class="wiz-progress" aria-hidden="true"><i style="--p:0.16"></i></div>
+      <form novalidate>
+        <!-- 1 -->
+        <fieldset class="wiz-step">
+          <h2 tabindex="-1">{{ t('Step 1: Your reason', 'الخطوة ١: سببك') }}</h2>
+          <p>{{ t('What is bringing you to Madinah? Choose the closest.', 'ما الذي يأتي بك إلى المدينة؟ اختر الأقرب.') }}</p>
+          <div class="field" data-require-one>
+            <legend class="sr-only">{{ t('Reason', 'السبب') }}</legend>
+            <div class="choice-grid" data-label="{{ t('Reason', 'السبب') }}" data-name="reason">
+              {% for id, ic, n in [('faith','faith',t('Faith','الإيمان')),('study','book',t('Study','الدراسة')),('family','family',t('Family','العائلة')),('career','work',t('Employment','العمل')),('business','trend',t('Business','الأعمال')),('investment','layers',t('Investment','الاستثمار')),('lifestyle','sun',t('Lifestyle','أسلوب الحياة')),('other','chat',t('Other','أخرى'))] %}
+              <label class="choice"><input type="radio" name="reason" value="{{ id }}" required><span>{{ icon(ic) }}{{ n }}</span></label>
+              {% endfor %}
+            </div>
+            <span class="err">{{ t('Choose the reason closest to yours.', 'اختر السبب الأقرب إليك.') }}</span>
+          </div>
+        </fieldset>
+        <!-- 2 -->
+        <fieldset class="wiz-step" hidden>
+          <h2 tabindex="-1">{{ t('Step 2: Your situation', 'الخطوة ٢: وضعك') }}</h2>
+          <p>{{ t('This helps us check which lawful pathways might fit. We ask only what we need.', 'يساعدنا هذا على معرفة المسارات النظامية التي قد تناسبك. ولا نسأل إلا عمّا نحتاجه.') }}</p>
+          <div class="form-grid">
+            <div class="field"><label for="w-country">{{ t('Country you live in now', 'البلد الذي تقيم فيه حاليًا') }}</label><input id="w-country" name="country" type="text" required autocomplete="country-name" data-label="{{ t('Country', 'البلد') }}"><span class="err">{{ t('Enter the country you live in now.', 'أدخل البلد الذي تقيم فيه حاليًا.') }}</span></div>
+            <div class="field"><label for="w-nat">{{ t('Nationality', 'الجنسية') }}</label><input id="w-nat" name="nationality" type="text" required data-label="{{ t('Nationality', 'الجنسية') }}"><span class="err">{{ t('Enter your nationality.', 'أدخل جنسيتك.') }}</span></div>
+            <div class="field"><label for="w-status">{{ t('Current status in Saudi Arabia', 'وضعك الحالي في السعودية') }}</label>
+              <select id="w-status" name="status" data-label="{{ t('Saudi status', 'الوضع في السعودية') }}"><option value="none">{{ t('None, I live abroad', 'لا شيء، أقيم في الخارج') }}</option><option value="resident">{{ t('Already a resident', 'مقيم بالفعل') }}</option><option value="visitor">{{ t('Here on a visit', 'في زيارة حاليًا') }}</option><option value="citizen">{{ t('Saudi citizen or GCC national', 'مواطن سعودي أو خليجي') }}</option></select></div>
+            <div class="field"><label for="w-house">{{ t('Who is moving?', 'من سينتقل؟') }}</label>
+              <select id="w-house" name="household" data-label="{{ t('Household', 'الأسرة') }}"><option value="1">{{ t('Just me', 'أنا فقط') }}</option><option value="2">{{ t('Two adults', 'شخصان بالغان') }}</option><option value="3">{{ t('Family with children', 'عائلة مع أطفال') }}</option><option value="4">{{ t('Extended family', 'عائلة ممتدة') }}</option></select></div>
+            <div class="field full" data-if-family hidden><label for="w-ages">{{ t('Children\'s ages', 'أعمار الأطفال') }}</label><input id="w-ages" name="ages" type="text" placeholder="{{ t('e.g. 4, 9 and 13', 'مثال: ٤ و٩ و١٣') }}" data-label="{{ t('Children\'s ages', 'أعمار الأطفال') }}"><span class="hint">{{ t('Only used to match schools.', 'تُستخدم لمطابقة المدارس فقط.') }}</span></div>
+            <div class="field"><label for="w-when">{{ t('Intended move date', 'موعد الانتقال المتوقع') }}</label>
+              <select id="w-when" name="when" data-label="{{ t('Move date', 'موعد الانتقال') }}"><option value="3">{{ t('Within 3 months', 'خلال ٣ أشهر') }}</option><option value="6">{{ t('3 to 6 months', 'من ٣ إلى ٦ أشهر') }}</option><option value="12">{{ t('6 to 12 months', 'من ٦ إلى ١٢ شهرًا') }}</option><option value="x">{{ t('Just exploring', 'أستكشف فقط') }}</option></select></div>
+            <div class="field"><label for="w-elig">{{ t('Anything we should know about eligibility?', 'هل هناك ما يجب أن نعرفه عن الأهلية؟') }}</label><input id="w-elig" name="elig" type="text" placeholder="{{ t('e.g. job offer, sponsor, admission letter', 'مثال: عرض عمل، كفيل، خطاب قبول') }}" data-label="{{ t('Eligibility context', 'سياق الأهلية') }}"></div>
+          </div>
+        </fieldset>
+        <!-- 3 -->
+        <fieldset class="wiz-step" hidden>
+          <h2 tabindex="-1">{{ t('Step 3: Your preferences', 'الخطوة ٣: تفضيلاتك') }}</h2>
+          <p>{{ t('Rough answers are fine. You can change everything later.', 'الإجابات التقريبية كافية، ويمكنك تغيير كل شيء لاحقًا.') }}</p>
+          <div class="form-grid">
+            <div class="field"><label for="w-area">{{ t('Preferred area', 'المنطقة المفضّلة') }}</label><select id="w-area" name="area" data-label="{{ t('Area', 'المنطقة') }}"><option value="">{{ t('Not sure yet', 'لست متأكدًا بعد') }}</option><option>{{ t('Near the Prophet\'s Mosque', 'قرب المسجد النبوي') }}</option><option>{{ t('Quba area', 'منطقة قباء') }}</option><option>{{ t('North, towards Uhud', 'الشمال باتجاه أُحد') }}</option><option>{{ t('Near the Islamic University', 'قرب الجامعة الإسلامية') }}</option></select></div>
+            <div class="field"><label for="w-acc">{{ t('Accommodation', 'السكن') }}</label><select id="w-acc" name="acc" data-label="{{ t('Accommodation', 'السكن') }}"><option>{{ t('Apartment', 'شقة') }}</option><option>{{ t('Villa or house', 'فيلا أو منزل') }}</option><option>{{ t('Temporary first', 'مؤقت في البداية') }}</option></select></div>
+            <div class="field"><label for="w-budget">{{ t('Monthly housing budget', 'ميزانية السكن الشهرية') }}</label><input id="w-budget" name="budget" type="text" inputmode="numeric" placeholder="{{ t('Amount and currency', 'المبلغ والعملة') }}" data-label="{{ t('Budget', 'الميزانية') }}"></div>
+            <div class="field"><label for="w-school">{{ t('School needs', 'احتياجات المدرسة') }}</label><input id="w-school" name="school" type="text" placeholder="{{ t('Curriculum or language', 'المنهج أو اللغة') }}" data-label="{{ t('Schools', 'المدارس') }}"></div>
+            <div class="field"><label for="w-ship">{{ t('Shipping from', 'الشحن من') }}</label><input id="w-ship" name="ship" type="text" placeholder="{{ t('City and approximate volume', 'المدينة والحجم التقريبي') }}" data-label="{{ t('Shipping', 'الشحن') }}"></div>
+            <div class="field"><label for="w-lang">{{ t('Preferred language', 'اللغة المفضّلة') }}</label><select id="w-lang" name="lang" data-label="{{ t('Language', 'اللغة') }}"><option>English</option><option>العربية</option><option>{{ t('Other', 'أخرى') }}</option></select></div>
+            <div class="field full"><span class="label" id="lvl">{{ t('Service level', 'مستوى الخدمة') }}</span>
+              <div class="choice-grid" role="radiogroup" aria-labelledby="lvl" data-label="{{ t('Service level', 'مستوى الخدمة') }}" data-name="level">
+                {% for p in PACKAGES %}<label class="choice"><input type="radio" name="level" value="{{ p.id }}"><span>{{ tr(p.name) }}</span></label>{% endfor %}
+                <label class="choice"><input type="radio" name="level" value="unsure" checked><span>{{ t('Advise me', 'أرشدوني') }}</span></label>
+              </div></div>
+          </div>
+        </fieldset>
+        <!-- 4 -->
+        <fieldset class="wiz-step" hidden>
+          <h2 tabindex="-1">{{ t('Step 4: Services', 'الخطوة ٤: الخدمات') }}</h2>
+          <p>{{ t('Pick what you need, or choose "Not sure, advise me".', 'اختر ما تحتاجه، أو اختر «لست متأكدًا، أرشدوني».') }}</p>
+          <div class="field" data-require-one>
+            <div class="choice-grid" data-label="{{ t('Services', 'الخدمات') }}" data-name="svc">
+              <label class="choice"><input type="checkbox" name="svc" value="unsure"><span>{{ icon('chat') }}{{ t('Not sure, advise me', 'لست متأكدًا، أرشدوني') }}</span></label>
+              {% for s in SERVICES %}<label class="choice"><input type="checkbox" name="svc" value="{{ s.slug }}" id="svc-{{ s.slug }}"><span>{{ icon(s.icon) }}{{ tr(s.name) }}</span></label>{% endfor %}
+            </div>
+            <span class="err">{{ t('Choose at least one service, or "Not sure, advise me".', 'اختر خدمة واحدة على الأقل، أو «لست متأكدًا، أرشدوني».') }}</span>
+          </div>
+        </fieldset>
+        <!-- 5 -->
+        <fieldset class="wiz-step" hidden>
+          <h2 tabindex="-1">{{ t('Step 5: Consultation', 'الخطوة ٥: الاستشارة') }}</h2>
+          <p>{{ t('How should your adviser reach you?', 'كيف يتواصل معك مستشارك؟') }}</p>
+          <div class="form-grid">
+            <div class="field"><label for="w-name">{{ t('Full name', 'الاسم الكامل') }}</label><input id="w-name" name="name" type="text" required autocomplete="name" data-label="{{ t('Name', 'الاسم') }}"><span class="err">{{ t('Enter your name so your adviser knows who to ask for.', 'أدخل اسمك ليعرف مستشارك من يطلب.') }}</span></div>
+            <div class="field"><label for="w-email">{{ t('Email', 'البريد الإلكتروني') }}</label><input id="w-email" name="email" type="email" required autocomplete="email" data-label="{{ t('Email', 'البريد الإلكتروني') }}"><span class="err">{{ t('Enter an email like name@example.com.', 'أدخل بريدًا مثل name@example.com.') }}</span></div>
+            <div class="field"><label for="w-phone">{{ t('Phone or WhatsApp (optional)', 'الهاتف أو واتساب (اختياري)') }}</label><input id="w-phone" name="phone" type="tel" autocomplete="tel" data-label="{{ t('Phone', 'الهاتف') }}"></div>
+            <div class="field"><label for="w-tz">{{ t('Your time zone', 'منطقتك الزمنية') }}</label><input id="w-tz" name="tz" type="text" data-label="{{ t('Time zone', 'المنطقة الزمنية') }}" placeholder="{{ t('e.g. London (GMT)', 'مثال: لندن (GMT)') }}"></div>
+            <div class="field full"><span class="label" id="how">{{ t('Consultation type', 'نوع الاستشارة') }}</span>
+              <div class="choice-grid" role="radiogroup" aria-labelledby="how" data-label="{{ t('Consultation', 'الاستشارة') }}" data-name="how">
+                <label class="choice"><input type="radio" name="how" value="video" checked><span>{{ icon('video') }}{{ t('Video call', 'مكالمة فيديو') }}</span></label>
+                <label class="choice"><input type="radio" name="how" value="phone"><span>{{ icon('phone') }}{{ t('Phone', 'هاتف') }}</span></label>
+                <label class="choice"><input type="radio" name="how" value="person"><span>{{ icon('users') }}{{ t('In person, if offered', 'حضوريًا، إن توفّر') }}</span></label>
+              </div></div>
+            <div class="field full"><label for="w-avail">{{ t('When are you usually free?', 'متى تكون متاحًا عادةً؟') }}</label><input id="w-avail" name="avail" type="text" data-label="{{ t('Availability', 'الأوقات المتاحة') }}" placeholder="{{ t('e.g. weekday evenings', 'مثال: مساء أيام الأسبوع') }}"></div>
+          </div>
+        </fieldset>
+        <!-- 6 -->
+        <fieldset class="wiz-step" hidden>
+          <h2 tabindex="-1">{{ t('Step 6: Review', 'الخطوة ٦: المراجعة') }}</h2>
+          <p>{{ t('Check your answers. Use Back to change anything.', 'راجع إجاباتك. استخدم «رجوع» لتعديل أي شيء.') }}</p>
+          <dl class="review" data-review></dl>
+          <div class="stack" style="margin-block-start:22px">
+            <div class="field"><label class="check"><input type="checkbox" name="privacy" required><span>{{ t('I agree that Madinah Relocation may use these details to assess my move, as set out in the privacy notice.', 'أوافق على أن تستخدم Madinah Relocation هذه البيانات لتقييم انتقالي، وفق ما ورد في إشعار الخصوصية.') }} <a href="{{ url('legal') }}#privacy">{{ t('Privacy notice', 'إشعار الخصوصية') }}</a></span></label>
+            <span class="err">{{ t('Tick the box to agree before sending.', 'ضع علامة للموافقة قبل الإرسال.') }}</span></div>
+            <label class="check"><input type="checkbox" name="wa"><span>{{ t('Send my acknowledgement by WhatsApp as well as email.', 'أرسلوا الإشعار عبر واتساب أيضًا إلى جانب البريد.') }}</span></label>
+          </div>
+        </fieldset>
+        <div class="wiz-foot">
+          <button class="btn btn--line" type="button" data-back hidden>{{ tr(UI.back) }}</button>
+          <span></span>
+          <button class="btn btn--green" type="button" data-next>{{ tr(UI.next) }}{{ icon('arrow', 'dir-icon') }}</button>
+          <button class="btn" type="submit" data-send hidden>{{ tr(UI.submit) }}{{ icon('arrow', 'dir-icon') }}</button>
+        </div>
+      </form>
+      <div class="done-box" data-done hidden>
+        <span class="icon-badge" style="margin-inline:auto;width:60px;height:60px;border-radius:50%">{{ icon('check') }}</span>
+        <h2 tabindex="-1" style="font-size:var(--step-3);color:var(--green);margin-block-start:16px">{{ t('Your plan is ready to send', 'خطتك جاهزة للإرسال') }}</h2>
+        <div class="ref" data-ref></div>
+        <p class="muted measure" style="margin-inline:auto">{{ t('This is your reference. In the live site, your plan creates a case, an adviser is assigned and you receive an acknowledgement. This preview is not connected to the CRM yet, so nothing has been sent.', 'هذا هو رقمك المرجعي. في الموقع الفعلي، تُنشئ خطتك حالة، ويُعيَّن لك مستشار، وتصلك رسالة تأكيد. هذه النسخة غير مربوطة بنظام إدارة العملاء بعد، لذا لم يُرسل شيء.') }}</p>
+        <div class="hero-actions" style="justify-content:center"><a class="btn btn--green" href="{{ url('my-relocation') }}">{{ t('See your relocation tracker', 'شاهد متتبّع انتقالك') }}</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

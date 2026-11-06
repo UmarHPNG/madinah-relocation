@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero, closing with context %}
+{% block content %}
+{{ page_hero(t('Honest Answers About Moving to Madinah.', 'إجابات صريحة عن الانتقال إلى المدينة.'),
+  t('Short answers first. Where the honest answer is "it depends", we tell you what it depends on.', 'الإجابات المختصرة أولًا. وحين تكون الإجابة الصادقة «يعتمد»، نخبرك على ماذا يعتمد.'),
+  [(None, t('Questions', 'الأسئلة الشائعة'))], False) }}
+{% set faqs = [
+ ('residency', t('Can I move to Madinah permanently?', 'هل يمكنني الانتقال إلى المدينة بشكل دائم؟'), t('It depends on an eligible, lawful residency pathway. Request an assessment and we will tell you honestly what may fit.', 'يعتمد ذلك على وجود مسار نظامي مؤهَّل للإقامة. اطلب تقييمًا وسنخبرك بصراحة بما قد يناسبك.')),
+ ('residency', t('Can I live in Madinah on an Umrah or tourist visa?', 'هل يمكنني العيش في المدينة بتأشيرة عمرة أو سياحة؟'), t('No. Visiting permissions are not a substitute for long-term residence.', 'لا. تصاريح الزيارة ليست بديلًا عن الإقامة طويلة الأمد.')),
+ ('residency', t('Can I move with my spouse and children?', 'هل يمكنني الانتقال مع زوجتي وأطفالي؟'), t('Dependant eligibility varies by residency type and sponsor conditions. We check this first.', 'تختلف أهلية التابعين بحسب نوع الإقامة وشروط الكفيل، ونتحقق من ذلك أولًا.')),
+ ('life', t('Can I study in Madinah?', 'هل يمكنني الدراسة في المدينة؟'), t('Admission and the appropriate immigration permission must both be confirmed.', 'يجب تأكيد القبول وإذن الإقامة المناسب كليهما.')),
+ ('life', t('Can I work in Madinah?', 'هل يمكنني العمل في المدينة؟'), t('Employment requires the applicable authorisation and eligibility.', 'يتطلب العمل الحصول على التصريح المناسب واستيفاء الأهلية.')),
+ ('homes', t('Can I buy property in Madinah?', 'هل يمكنني شراء عقار في المدينة؟'), t('Special rules apply. Eligibility and the property\'s location must be checked with authorised professionals.', 'توجد أنظمة خاصة. يجب التحقق من الأهلية وموقع العقار مع مختصين مرخّصين.')),
+ ('moving', t('Can you ship my belongings from overseas?', 'هل يمكنكم شحن مقتنياتي من الخارج؟'), t('We coordinate eligible international moving services with logistics partners. The quote depends on origin, volume and restrictions.', 'ننسّق خدمات النقل الدولي المؤهلة مع شركاء الشحن. ويعتمد العرض على بلد المنشأ والحجم والقيود.')),
+ ('homes', t('Can you furnish my apartment?', 'هل يمكنكم تأثيث شقتي؟'), t('Yes, through a tailored budget, shopping and installation coordination service.', 'نعم، عبر خدمة تشمل ميزانية مخصصة وتنسيق الشراء والتركيب.')),
+ ('moving', t('Will someone meet me at the airport?', 'هل سيستقبلني أحد في المطار؟'), t('Available subject to package, scheduling and confirmation.', 'متاح بحسب الباقة والجدول والتأكيد.')),
+ ('life', t('Do I need Arabic?', 'هل أحتاج إلى العربية؟'), t('Not for every part of life, but practical Arabic helps a great deal.', 'ليس في كل جوانب الحياة، لكن العربية العملية تساعد كثيرًا.')),
+ ('life', t('Can you help me choose a school?', 'هل يمكنكم مساعدتي في اختيار مدرسة؟'), t('We help with comparisons and introductions; admission is decided by the institution.', 'نساعد في المقارنة والتعريف؛ والقبول قرار المؤسسة.')),
+ ('life', t('Can you find me a job?', 'هل يمكنكم إيجاد وظيفة لي؟'), t('We provide listings and introductions. We cannot guarantee offers.', 'نوفّر الوظائف ونعرّفك بأصحاب العمل، ولا نضمن العروض.')),
+ ('service', t('What is the Madinah Buddy service?', 'ما خدمة رفيق المدينة؟'), t('A structured local orientation and social introduction service with vetted residents.', 'خدمة تعريف وتواصل اجتماعي منظّمة مع مقيمين موثوقين.')),
+ ('service', t('How much does relocation cost?', 'كم تكلفة الانتقال؟'), t('It depends on your household, residency pathway, housing, shipping and the services you choose. Request a tailored estimate.', 'يعتمد ذلك على أسرتك ومسار الإقامة والسكن والشحن والخدمات التي تختارها. اطلب تقديرًا مخصّصًا.')),
+ ('service', t('What if my plans change?', 'ماذا لو تغيّرت خططي؟'), t('Change and cancellation terms will be stated in your service agreement.', 'ستُذكر شروط التعديل والإلغاء في اتفاقية الخدمة.')),
+ ('service', t('Can you help after I move?', 'هل تساعدونني بعد الانتقال؟'), t('Yes, through optional ongoing concierge and community support.', 'نعم، عبر خدمة كونسيرج ودعم مجتمعي اختياري ومستمر.')),
+ ('service', t('Do you handle corporate moves?', 'هل تتولّون نقل موظفي الشركات؟'), t('Yes, subject to a tailored employer agreement.', 'نعم، وفق اتفاقية مخصّصة مع صاحب العمل.')),
+ ('service', t('How are my documents protected?', 'كيف تُحمى مستنداتي؟'), t('Through a secure portal with authorised, role-based access, an audit trail and a retention and deletion policy. We never ask for government passwords or one-time codes.', 'عبر بوابة آمنة بصلاحيات مخوّلة حسب الدور، وسجل تدقيق، وسياسة للاحتفاظ والحذف. ولا نطلب أبدًا كلمات مرور حكومية أو رموزًا مؤقتة.')),
+] %}
+<section class="section" data-filter>
+  <div class="wrap split" style="align-items:start;grid-template-columns:minmax(0,0.7fr) minmax(0,1.6fr)">
+    <div class="stack" style="position:sticky;top:calc(var(--header-h) + 24px)">
+      <div class="field"><label for="faq-q">{{ t('Search questions', 'ابحث في الأسئلة') }}</label><input id="faq-q" type="search" placeholder="{{ t('Try: visa, school, cost', 'جرّب: تأشيرة، مدرسة، تكلفة') }}"></div>
+      <div class="chips chips--sand" role="group" aria-label="{{ t('Topics', 'المواضيع') }}">
+        <button type="button" class="chip" data-cat-chip="all" aria-pressed="true">{{ t('All', 'الكل') }}</button>
+        {% for k, v in [('residency', t('Residency', 'الإقامة')), ('life', t('Study, work, life', 'الدراسة والعمل والحياة')), ('homes', t('Homes', 'المنازل')), ('moving', t('Moving', 'النقل')), ('service', t('Our service', 'خدمتنا'))] %}<button type="button" class="chip" data-cat-chip="{{ k }}" aria-pressed="false">{{ v }}</button>{% endfor %}
+      </div>
+      <p class="small muted" aria-live="polite"><span data-count>18</span> {{ t('questions', 'سؤالًا') }}</p>
+      <p class="notice">{{ icon('info') }}<span>{{ t('Answers are under legal review before launch and are not legal advice.', 'تخضع الإجابات لمراجعة قانونية قبل الإطلاق، وليست استشارة قانونية.') }}</span></p>
+    </div>
+    <div class="acc">
+      {% for cat, q, a in faqs %}
+      <details data-item data-cat="{{ cat }}">
+        <summary>{{ q }}<span class="pm">{{ icon('plus') }}</span></summary>
+        <div class="ans"><p>{{ a }}</p></div>
+      </details>
+      {% endfor %}
+      <div class="empty" data-empty hidden style="margin-block-start:16px"><h2 style="font-size:var(--step-2);color:var(--green)">{{ t('No question matches that search', 'لا يوجد سؤال يطابق بحثك') }}</h2><p>{{ t('Ask an adviser instead; they answer the unusual ones every day.', 'اسأل مستشارًا بدلًا من ذلك؛ فهو يجيب عن الأسئلة غير المعتادة كل يوم.') }}</p><a class="btn btn--green" href="{{ url('contact') }}#book">{{ tr(CTA_ADVISER) }}</a></div>
+    </div>
+  </div>
+</section>
+{{ closing(t('Still have a question?', 'هل ما زال لديك سؤال؟'), t('An adviser can answer it in your first conversation.', 'يمكن لمستشار الإجابة عنه في محادثتك الأولى.'), tr(CTA_BOOK), 'contact#book') }}
+{% endblock %}

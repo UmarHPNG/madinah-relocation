@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero with context %}
+{% block content %}
+{{ page_hero(t('Clear Fees. No Surprises.', 'رسوم واضحة. بلا مفاجآت.'),
+  t('Every quote separates what we charge from what others charge. Starting prices are published once costs are validated; until then, every quote is tailored.', 'يفصل كل عرض سعر بين ما نتقاضاه وما يتقاضاه الآخرون. وتُنشر الأسعار المبدئية بعد اعتماد التكاليف؛ وحتى ذلك الحين، يُصمَّم كل عرض خصيصًا لك.'),
+  [(None, t('Pricing', 'الأسعار'))], False) }}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ t('Four kinds of fee', 'أربعة أنواع من الرسوم') }}</h2><p>{{ t('You will always see which is which.', 'سترى دائمًا نوع كل رسم.') }}</p></div>
+    <div class="grid grid-4">
+      {% for ic, h, p, pill in [
+        ('chat', t('Advisory', 'استشارية'), t('Consultations and assessments by our team.', 'الاستشارات والتقييمات التي يقدّمها فريقنا.'), t('Our fee', 'رسومنا')),
+        ('route', t('Coordination', 'تنسيقية'), t('Managing your case, suppliers and timeline.', 'إدارة حالتك ومورديك وجدولك الزمني.'), t('Our fee', 'رسومنا')),
+        ('truck', t('Third-party', 'أطراف أخرى'), t('Freight, rent, furniture, school fees, paid to the provider.', 'الشحن والإيجار والأثاث والرسوم الدراسية، تُدفع للمزوّد.'), t('Passed through', 'تُمرَّر كما هي')),
+        ('passport', t('Government', 'حكومية'), t('Visas, residency and official fees, set by authorities.', 'التأشيرات والإقامة والرسوم الرسمية، تحددها الجهات المختصة.'), t('Set by authorities', 'تحددها الجهات الرسمية')),
+      ] %}
+      <div class="card"><span class="icon-badge">{{ icon(ic) }}</span><h3 style="margin-block-start:14px">{{ h }}</h3><p>{{ p }}</p><p style="margin-block-start:12px"><span class="pill{{ ' pill--stone' if loop.index > 2 else '' }}">{{ pill }}</span></p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand2" id="quote" data-module="quote" aria-labelledby="q-t">
+  <div class="wrap split" style="align-items:start">
+    <form class="card" novalidate onsubmit="event.preventDefault()" style="padding:clamp(22px,3vw,34px)">
+      <h2 id="q-t" style="font-size:var(--step-3);color:var(--green);margin-block-end:20px">{{ t('Build your quote request', 'جهّز طلب عرض السعر') }}</h2>
+      <div class="form-grid">
+        <div class="field"><label for="q-h">{{ t('Household size', 'عدد أفراد الأسرة') }}</label><select id="q-h" data-q="{{ t('Household', 'الأسرة') }}"><option>{{ t('Just me', 'أنا فقط') }}</option><option>{{ t('Two adults', 'شخصان بالغان') }}</option><option>{{ t('Family with children', 'عائلة مع أطفال') }}</option><option>{{ t('Extended family', 'عائلة ممتدة') }}</option></select></div>
+        <div class="field"><label for="q-o">{{ t('Origin country', 'بلد المنشأ') }}</label><input id="q-o" type="text" data-q="{{ t('From', 'من') }}"></div>
+        <div class="field"><label for="q-v">{{ t('Shipment volume', 'حجم الشحنة') }}</label><select id="q-v" data-q="{{ t('Shipment', 'الشحنة') }}"><option>{{ t('No shipment', 'بلا شحن') }}</option><option>{{ t('A few boxes', 'بضعة صناديق') }}</option><option>{{ t('Shared container', 'حاوية مشتركة') }}</option><option>{{ t('20 ft container', 'حاوية ٢٠ قدمًا') }}</option><option>{{ t('40 ft container', 'حاوية ٤٠ قدمًا') }}</option></select></div>
+        <div class="field"><label for="q-s">{{ t('Home size', 'حجم المنزل') }}</label><select id="q-s" data-q="{{ t('Home', 'المنزل') }}"><option>{{ t('Studio or 1 bedroom', 'استوديو أو غرفة واحدة') }}</option><option>{{ t('2–3 bedrooms', '٢–٣ غرف') }}</option><option>{{ t('4+ bedrooms', '٤ غرف أو أكثر') }}</option></select></div>
+        <div class="field"><label for="q-p">{{ t('Package', 'الباقة') }}</label><select id="q-p" data-q="{{ t('Package', 'الباقة') }}">{% for p in PACKAGES %}<option>{{ tr(p.name) }}</option>{% endfor %}<option>{{ t('Single services', 'خدمات منفردة') }}</option></select></div>
+        <div class="field"><label for="q-t2">{{ t('Arrival timeline', 'موعد الوصول') }}</label><select id="q-t2" data-q="{{ t('Arrival', 'الوصول') }}"><option>{{ t('Within 3 months', 'خلال ٣ أشهر') }}</option><option>{{ t('3 to 6 months', 'من ٣ إلى ٦ أشهر') }}</option><option>{{ t('6 to 12 months', 'من ٦ إلى ١٢ شهرًا') }}</option></select></div>
+        <fieldset class="field full"><legend class="label">{{ t('Extra assistance', 'مساعدة إضافية') }}</legend>
+          <div class="choice-grid">
+            {% for x in [t('Airport welcome', 'الاستقبال في المطار'), t('Madinah Buddy', 'رفيق المدينة'), t('Pet relocation', 'نقل الحيوانات الأليفة'), t('Furnishing', 'التأثيث')] %}
+            <label class="choice"><input type="checkbox" data-q="{{ x }}"><span>{{ x }}</span></label>
+            {% endfor %}
+          </div></fieldset>
+      </div>
+    </form>
+    <div class="stack-l" style="position:sticky;top:calc(var(--header-h) + 24px)">
+      <div class="card">
+        <h3>{{ t('Your request', 'طلبك') }}</h3>
+        <ul class="ticks" data-quote-out style="margin-block:14px 18px" aria-live="polite"></ul>
+        <p class="notice">{{ icon('info') }}<span>{{ t('Freight, customs and immigration charges are confirmed only after supplier assessment. We never promise a final figure before then.', 'لا تُؤكَّد رسوم الشحن والجمارك والإقامة إلا بعد تقييم المورّدين، ولا نَعِد برقم نهائي قبل ذلك.') }}</span></p>
+        <a class="btn btn--block" style="margin-block-start:16px" href="{{ url('plan-your-move') }}">{{ t('Send with my plan', 'أرسله مع خطتي') }}{{ icon('arrow', 'dir-icon') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ t('Terms you can read before you commit', 'شروط تقرؤها قبل أن تلتزم') }}</h2><p>{{ t('Final wording is being reviewed and will be in your service agreement.', 'تجري مراجعة الصياغة النهائية، وستكون في اتفاقية الخدمة.') }}</p></div>
+    <div class="grid grid-4">
+      {% for h, p in [(t('Deposit', 'الدفعة المقدّمة'), t('Stated in your quote before any work starts.', 'تُذكر في عرض السعر قبل بدء أي عمل.')), (t('Cancellation', 'الإلغاء'), t('Clear stages, with what is refundable at each one.', 'مراحل واضحة، مع ما يُسترد في كل مرحلة.')), (t('Refunds', 'الاسترداد'), t('How and when unused fees are returned.', 'كيف ومتى تُعاد الرسوم غير المستخدمة.')), (t('Change orders', 'أوامر التعديل'), t('Any change is quoted and approved by you first.', 'أي تعديل يُسعَّر ويوافق عليه أنت أولًا.'))] %}
+      <div class="card"><h3>{{ h }}</h3><p>{{ p }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

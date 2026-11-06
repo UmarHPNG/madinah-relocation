@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero with context %}
+{% block content %}
+{{ page_hero(t('Your Relocation, in One Secure Place.', 'انتقالك في مكان واحد آمن.'),
+  t('Your timeline, tasks, documents, quotes, appointments and messages with your adviser. The portal opens to customers in a later release.', 'جدولك الزمني ومهامك ومستنداتك وعروض الأسعار والمواعيد ورسائلك مع مستشارك. تُفتح البوابة للعملاء في إصدار لاحق.'),
+  [(None, t('My relocation', 'رحلة انتقالي'))], False) }}
+<section class="section" style="background:var(--sand-2)">
+  <div class="wrap split" style="align-items:start;grid-template-columns:minmax(0,0.75fr) minmax(0,1.6fr)">
+    <form class="card stack" data-module="simple-form" data-reset="no" novalidate style="padding:clamp(22px,3vw,32px)">
+      <h2 style="font-size:var(--step-2);color:var(--green)">{{ t('Sign in', 'تسجيل الدخول') }}</h2>
+      <div class="field"><label for="l-mail">{{ t('Email', 'البريد الإلكتروني') }}</label><input id="l-mail" type="email" required autocomplete="username"><span class="err">{{ t('Enter the email you used for your plan.', 'أدخل البريد الذي استخدمته في خطتك.') }}</span></div>
+      <div class="field"><label for="l-pw">{{ t('Password', 'كلمة المرور') }}</label><input id="l-pw" type="password" required autocomplete="current-password"><span class="err">{{ t('Enter your password.', 'أدخل كلمة المرور.') }}</span></div>
+      <button class="btn btn--green btn--block" type="submit">{{ t('Sign in to my relocation', 'الدخول إلى رحلة انتقالي') }}</button>
+      <p class="notice" data-msg hidden tabindex="-1">{{ icon('info') }}<span>{{ t('Customer accounts open with the portal release. Your adviser will invite you by email.', 'تُفتح حسابات العملاء مع إصدار البوابة، وسيدعوك مستشارك عبر البريد الإلكتروني.') }}</span></p>
+      <p class="notice notice--green">{{ icon('shield') }}<span>{{ t('Identity checks, role-based access, encrypted storage and an audit trail protect your documents. We will never ask for your Absher, Nafath or bank passwords or one-time codes.', 'تحمي مستنداتك عمليات التحقق من الهوية والصلاحيات حسب الدور والتخزين المشفّر وسجل التدقيق. ولن نطلب أبدًا كلمات مرور أبشر أو نفاذ أو البنك أو الرموز المؤقتة.') }}</span></p>
+    </form>
+
+    <div class="stack">
+      <p class="small muted"><span class="pill pill--stone">{{ t('Preview with an example case', 'معاينة بحالة مثال') }}</span></p>
+      <div class="portal" data-module="portal">
+        <aside aria-label="{{ t('Portal sections', 'أقسام البوابة') }}">
+          {% for id, ic, n in [('timeline','route',t('Timeline','الجدول الزمني')),('tasks','check',t('Tasks','المهام')),('docs','lock',t('Document vault','خزنة المستندات')),('quotes','receipt',t('Quotes & invoices','العروض والفواتير')),('msgs','chat',t('Messages','الرسائل'))] %}
+          <a href="#{{ id }}" data-go="{{ id }}" aria-current="{{ 'true' if loop.first else 'false' }}">{{ icon(ic) }}{{ n }}</a>
+          {% endfor %}
+        </aside>
+        <div class="portal-main" style="padding:26px;display:grid;gap:20px">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+            <div><p class="small muted">{{ t('Case', 'الحالة') }} MR-EXAMPLE</p><h3 style="font:600 var(--step-2)/1.2 var(--f-display);color:var(--green)">{{ t('Family move from Manchester', 'انتقال عائلة من مانشستر') }}</h3></div>
+            <span class="pill">{{ icon('user') }} {{ t('Your adviser', 'مستشارك') }}</span>
+          </div>
+          <div data-view="timeline">
+            <div class="status-track" aria-label="{{ t('Case status', 'حالة الملف') }}">
+              {% set st = [t('New','جديدة'),t('Contacted','تم التواصل'),t('Assessment','التقييم'),t('Eligibility review','مراجعة الأهلية'),t('Quoted','تم التسعير'),t('Accepted','مقبولة'),t('Preparation','التحضير'),t('In transit','في الطريق'),t('Arrived','الوصول'),t('Settling','الاستقرار'),t('Completed','مكتملة'),t('Aftercare','ما بعد الانتقال')] %}
+              {% for s in st %}<span class="{{ 'done' if loop.index < 7 else ('now' if loop.index == 7 else '') }}"{% if loop.index == 7 %} aria-current="step"{% endif %}>{{ s }}</span>{% endfor %}
+            </div>
+            <ul class="task-list" style="margin-block-start:16px">
+              <li>{{ icon('check') }}<span>{{ t('Discovery consultation', 'الاستشارة التعريفية') }}</span><span class="pill">{{ t('Done', 'منجزة') }}</span></li>
+              <li>{{ icon('check') }}<span>{{ t('Quote approved', 'تمت الموافقة على العرض') }}</span><span class="pill">{{ t('Done', 'منجزة') }}</span></li>
+              <li>{{ icon('ship') }}<span>{{ t('Shipping survey booked', 'حجز معاينة الشحن') }}</span><span class="pill pill--gold">{{ t('This week', 'هذا الأسبوع') }}</span></li>
+              <li>{{ icon('school') }}<span>{{ t('School shortlist to review', 'قائمة مدارس للمراجعة') }}</span><span class="pill pill--stone">{{ t('Waiting on you', 'بانتظارك') }}</span></li>
+            </ul>
+          </div>
+          <div data-view="tasks" hidden><ul class="task-list">
+            <li>{{ icon('upload') }}<span>{{ t('Upload passport copies for all travellers', 'ارفع نسخ جوازات جميع المسافرين') }}</span><span class="pill pill--gold">{{ t('Missing', 'ناقصة') }}</span></li>
+            <li>{{ icon('calendar') }}<span>{{ t('Confirm a time for school tours', 'أكّد موعد جولات المدارس') }}</span><span class="pill pill--stone">{{ t('Open', 'مفتوحة') }}</span></li>
+          </ul></div>
+          <div data-view="docs" hidden><ul class="task-list">
+            <li>{{ icon('lock') }}<span>{{ t('Passports (4)', 'جوازات السفر (٤)') }}</span><span class="pill">{{ t('Restricted', 'مقيّدة') }}</span></li>
+            <li>{{ icon('file') }}<span>{{ t('School records', 'السجلات المدرسية') }}</span><span class="pill">{{ t('Shared with education coordinator', 'مشاركة مع منسّق التعليم') }}</span></li>
+          </ul><p class="small muted" style="margin-block-start:10px">{{ t('Every view is logged. Documents follow a retention and deletion schedule.', 'تُسجَّل كل عملية اطلاع، وتخضع المستندات لجدول احتفاظ وحذف.') }}</p></div>
+          <div data-view="quotes" hidden><ul class="task-list">
+            <li>{{ icon('receipt') }}<span>{{ t('Coordination fee', 'رسوم التنسيق') }}</span><span class="pill">{{ t('Company fee', 'رسوم الشركة') }}</span></li>
+            <li>{{ icon('ship') }}<span>{{ t('Freight', 'الشحن') }}</span><span class="pill pill--stone">{{ t('Third-party', 'طرف آخر') }}</span></li>
+            <li>{{ icon('passport') }}<span>{{ t('Residency fees', 'رسوم الإقامة') }}</span><span class="pill pill--gold">{{ t('Government', 'حكومية') }}</span></li>
+          </ul></div>
+          <div data-view="msgs" hidden><ul class="task-list">
+            <li>{{ icon('chat') }}<span>{{ t('Adviser: Your shipping survey is confirmed for Thursday.', 'المستشار: تم تأكيد معاينة الشحن يوم الخميس.') }}</span><span class="small muted">{{ t('Example', 'مثال') }}</span></li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

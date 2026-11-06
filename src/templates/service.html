@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero, frame, closing, faq_list, ticks with context %}
+{% block content %}
+{% set aside %}
+<dl class="hero-facts">
+  <div><dt>{{ t('Who it is for', 'لمن هذه الخدمة') }}</dt><dd>{{ tr(s.who) }}</dd></div>
+  <div><dt>{{ t('Indicative timeline', 'المدة التقديرية') }}</dt><dd>{{ t('Confirmed in your plan after verification', 'تُؤكَّد في خطتك بعد التحقق') }}</dd></div>
+  <div><dt>{{ t('Price basis', 'أساس التسعير') }}</dt><dd>{{ t('Tailored quote; third-party and government charges shown separately', 'عرض سعر مخصّص؛ مع عرض رسوم الأطراف الأخرى والرسوم الحكومية بشكل منفصل') }}</dd></div>
+</dl>
+{% endset %}
+<section class="page-hero on-green">
+  {{ PATH_ART }}
+  <div class="wrap">
+    <div>
+      <ol class="crumbs"><li><a href="{{ url('index') }}">{{ tr(UI.home) }}</a></li><li><a href="{{ url('services') }}">{{ t('Services', 'الخدمات') }}</a></li><li><span aria-current="page">{{ tr(s.name) }}</span></li></ol>
+      <span class="icon-badge" style="margin-block-end:18px">{{ icon(s.icon) }}</span>
+      <h1 style="font-size:var(--step-5)">{{ tr(s.name) }}</h1>
+      <p class="lead">{{ tr(s.short) }}</p>
+      <div class="hero-actions">
+        <a class="btn" href="{{ url('plan-your-move') }}#svc-{{ s.slug }}">{{ tr(UI.request) }}{{ icon('arrow', 'dir-icon') }}</a>
+        <a class="btn btn--line" href="{{ url('contact') }}#book">{{ tr(CTA_ADVISER) }}</a>
+      </div>
+    </div>
+    <div>{{ aside }}</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack-l">
+      <h2 style="font-size:var(--step-3);color:var(--green)">{{ t('What\'s included', 'ما الذي تشمله الخدمة') }}</h2>
+      {{ ticks(s.inc) }}
+    </div>
+    <div class="stack-l">
+      <h2 style="font-size:var(--step-3);color:var(--green)">{{ t('What\'s not included', 'ما الذي لا تشمله') }}</h2>
+      {{ ticks(s.exc or [t('Nothing hidden: anything extra is quoted before you approve it.', 'لا شيء مخفي: أي إضافة يُقدَّم لها عرض سعر قبل موافقتك.')], True) }}
+      <p class="notice notice--green">{{ icon('route') }}<span><b>{{ t('Depends on', 'تعتمد على') }}:</b> {{ tr(s.depends) }}</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--deep on-green">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ t('How it works', 'كيف تعمل') }}</h2><p>{{ t('Each step appears in your relocation timeline, so you always know what is next.', 'تظهر كل خطوة في جدول انتقالك، فتعرف دائمًا ما الخطوة التالية.') }}</p></div>
+    <ol class="grid" style="grid-template-columns:repeat({{ s.steps|length }}, minmax(0,1fr));list-style:none;padding:0;margin:0" data-steps-row>
+      {% for st in s.steps %}
+      <li style="display:grid;gap:12px;padding-block-start:18px;border-block-start:2px solid {{ 'var(--gold)' if loop.first else 'var(--green-line)' }}">
+        <span class="small" style="color:var(--gold-soft);font-weight:700">{{ loop.index }}</span>
+        <span style="font-weight:600">{{ tr(st) }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack-l">
+      <h2 style="font-size:var(--step-3);color:var(--green)">{{ t('What we\'ll ask you for', 'ما الذي سنطلبه منك') }}</h2>
+      {{ ticks(s.need) }}
+      <p class="notice">{{ icon('lock') }}<span>{{ t('Documents are shared through your secure portal, never by email. We never ask for government passwords or one-time codes.', 'تُشارك المستندات عبر بوابتك الآمنة، لا عبر البريد الإلكتروني. ولا نطلب أبدًا كلمات مرور حكومية أو رموزًا مؤقتة.') }}</span></p>
+    </div>
+    <div class="stack-l">
+      {% if s.faq %}<h2 style="font-size:var(--step-3);color:var(--green)">{{ t('Questions', 'أسئلة') }}</h2>{{ faq_list(s.faq) }}{% endif %}
+      <h2 style="font-size:var(--step-3);color:var(--green)">{{ tr(UI.related) }}</h2>
+      <ul class="az" style="grid-template-columns:1fr">
+        {% for slug in s.related %}{% set r = SERVICE_BY_SLUG[slug] %}
+        <li><a href="{{ url('services/' ~ slug) }}"><span class="icon-badge">{{ icon(r.icon) }}</span><span><b>{{ tr(r.name) }}</b></span>{{ icon('arrow', 'dir-icon') }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{{ closing(t('Add this to your plan', 'أضف هذه الخدمة إلى خطتك'), t('Your request goes to one case manager, who scopes it with the rest of your move.', 'يصل طلبك إلى مدير حالة واحد يحدد نطاقه مع بقية انتقالك.'), tr(UI.request), 'plan-your-move#svc-' ~ s.slug) }}
+{% endblock %}

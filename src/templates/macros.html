@@ -1,0 +1,74 @@
+{% macro page_hero(h1, lead, crumbs=[], actions=True, aside=None) -%}
+<section class="page-hero on-green">
+  {{ PATH_ART }}
+  <div class="wrap">
+    <div>
+      <ol class="crumbs">
+        <li><a href="{{ url('index') }}">{{ tr(UI.home) }}</a></li>
+        {% for slug, label in crumbs %}<li>{% if slug %}<a href="{{ url(slug) }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>{% endfor %}
+      </ol>
+      <h1>{{ h1 }}</h1>
+      {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+      {% if actions %}
+      <div class="hero-actions">
+        <a class="btn" href="{{ url('plan-your-move') }}">{{ tr(CTA_START) }}{{ icon('arrow', 'dir-icon') }}</a>
+        <a class="btn btn--line" href="{{ url('contact') }}#book">{{ tr(CTA_ADVISER) }}</a>
+      </div>
+      {% endif %}
+    </div>
+    {% if aside %}<div>{{ aside }}</div>{% endif %}
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro frame(tag, variant='', art='city', ar='4 / 3', slot='', video=False) -%}
+<div class="frame {{ variant }}" style="--ar: {{ ar }}" data-asset-slot="{{ slot }}">
+  {{ FRAME_ART[art] }}
+  <span class="tag">{{ icon('video' if video else 'camera') }}{{ tr(UI.video_to_come) if video else tr(UI.photo_to_come) }}: {{ tag }}</span>
+</div>
+{%- endmacro %}
+
+{% macro closing(h2, p, label=None, href='plan-your-move') -%}
+<section class="closing on-green">
+  {{ PATH_ART }}
+  <div class="wrap">
+    <h2>{{ h2 }}</h2>
+    <p>{{ p }}</p>
+    <div class="hero-actions" style="justify-content:center;margin-block-start:0">
+      <a class="btn" href="{{ url(href) }}">{{ label or tr(CTA_START) }}{{ icon('arrow', 'dir-icon') }}</a>
+      {% if href.startswith('contact') %}
+      {% else %}
+      <a class="btn btn--line" href="{{ url('contact') }}#book">{{ tr(CTA_ADVISER) }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro faq_list(items) -%}
+<div class="acc">
+  {% for q, a in items %}
+  <details>
+    <summary>{{ tr(q) if q is mapping else q }}<span class="pm">{{ icon('plus') }}</span></summary>
+    <div class="ans"><p>{{ tr(a) if a is mapping else a }}</p></div>
+  </details>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro ticks(items, x=False) -%}
+<ul class="ticks{% if x %} x{% endif %}">{% for i in items %}<li>{{ icon('x' if x else 'check') }}<span>{{ tr(i) if i is mapping else i }}</span></li>{% endfor %}</ul>
+{%- endmacro %}
+
+{% macro empty_dir(title, text, fields, cta_label, cta_href) -%}
+<div class="empty">
+  <span class="pill pill--gold">{{ icon('clock') }} {{ tr(UI.listings_soon) }}</span>
+  <h3>{{ title }}</h3>
+  <p>{{ text }}</p>
+  <div class="template-preview" aria-label="{{ t('What every listing will show', 'ما الذي سيعرضه كل إدراج') }}">
+    <p class="small muted">{{ t('Every listing will show', 'سيعرض كل إدراج') }}</p>
+    <dl>{% for f in fields %}<div><dt>{{ loop.index }}</dt><dd>{{ f }}</dd></div>{% endfor %}</dl>
+  </div>
+  <a class="btn btn--green" href="{{ url(cta_href) }}">{{ cta_label }}{{ icon('arrow', 'dir-icon') }}</a>
+</div>
+{%- endmacro %}

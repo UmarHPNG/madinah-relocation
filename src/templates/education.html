@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero, frame, closing with context %}
+{% from "directory.html" import directory, subnav with context %}
+{% block content %}
+{{ page_hero(t('Find the Right Place to Learn and Grow.', 'اعثر على المكان المناسب للتعلّم والنمو.'),
+  t('Schools, nurseries, universities, Arabic and Islamic studies, with admissions guidance from people who have done it.', 'المدارس ورياض الأطفال والجامعات والدراسات العربية والإسلامية، مع إرشاد في القبول من أشخاص خاضوا التجربة.'),
+  [(None, t('Education', 'التعليم'))], False) }}
+{{ subnav([('schools', t('Schools', 'المدارس')), ('nurseries', t('Nurseries', 'رياض الأطفال')), ('universities', t('Universities', 'الجامعات')), ('arabic', t('Arabic learning', 'تعلّم العربية')), ('islamic-studies', t('Islamic studies', 'الدراسات الإسلامية')), ('tutoring', t('Tutoring', 'الدروس الخصوصية')), ('tours', t('School tours', 'جولات المدارس')), ('admissions', t('Admissions guidance', 'إرشاد القبول'))]) }}
+
+<section class="section" id="schools" aria-labelledby="sch-t">
+  <div class="wrap">
+    <div class="section-head"><h2 id="sch-t">{{ t('School and nursery directory', 'دليل المدارس ورياض الأطفال') }}</h2>
+      <div class="hero-actions" style="margin:0"><a class="btn btn--green" href="{{ url('services/schools-and-universities') }}">{{ t('Help Me Find a School', 'ساعدني في إيجاد مدرسة') }}{{ icon('arrow', 'dir-icon') }}</a></div></div>
+    {{ directory(
+      [(t('Level', 'المرحلة'), [t('Nursery', 'روضة'), t('Primary', 'ابتدائي'), t('Intermediate', 'متوسط'), t('Secondary', 'ثانوي')]),
+       (t('Child\'s age', 'عمر الطفل'), None), (t('Curriculum', 'المنهج'), [t('Saudi national', 'الوطني السعودي'), t('British', 'البريطاني'), t('American', 'الأمريكي'), t('International', 'دولي')]),
+       (t('Language', 'لغة التدريس'), [t('Arabic', 'العربية'), t('English', 'الإنجليزية'), t('Bilingual', 'ثنائي اللغة')]),
+       (t('Neighbourhood', 'الحي'), None), (t('Annual fees', 'الرسوم السنوية'), None),
+       (t('Admissions', 'القبول'), [t('Open', 'مفتوح'), t('Waiting list', 'قائمة انتظار')]), (t('Transport', 'النقل'), [t('School bus', 'حافلة مدرسية')]),
+       (t('Gender', 'الجنس'), [t('Boys', 'بنين'), t('Girls', 'بنات'), t('Mixed (early years)', 'مختلط (المراحل المبكرة)')])],
+      t('School profiles open soon', 'ملفات المدارس تُفتح قريبًا'),
+      t('Each school appears only with its official details, fees and admissions criteria confirmed, and a last-verified date.', 'لا تظهر أي مدرسة إلا بعد تأكيد بياناتها الرسمية ورسومها ومعايير القبول، مع تاريخ آخر تحقق.'),
+      [t('Official name', 'الاسم الرسمي'), t('Verified location', 'الموقع الموثّق'), t('Curriculum', 'المنهج'), t('Fees', 'الرسوم'), t('Admissions criteria', 'معايير القبول'), t('School year', 'العام الدراسي'), t('Photos with rights', 'صور مرخّصة'), t('Request an introduction', 'اطلب تعريفًا')],
+      t('Ask us to shortlist schools', 'اطلب منا قائمة مدارس'), 'services/schools-and-universities', t('schools', 'مدرسة')) }}
+  </div>
+</section>
+
+<section class="section section--deep on-green" id="universities" aria-labelledby="uni-t">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack-l">
+      <h2 id="uni-t" style="font-size:var(--step-4)">{{ t('Universities', 'الجامعات') }}</h2>
+      <p class="lead">{{ t('Ahmed came to Madinah at 20 to study at the Islamic University. University profiles will cover courses, eligibility, admission windows, application steps, student housing and residency implications.', 'جاء أحمد إلى المدينة في سن العشرين للدراسة في الجامعة الإسلامية. وستشمل ملفات الجامعات البرامج والأهلية ومواعيد القبول وخطوات التقديم وسكن الطلاب وما يتعلق بالإقامة.') }}</p>
+      <p class="notice">{{ icon('info') }}<span>{{ t('Scholarship information appears only where the institution has officially confirmed it.', 'لا تظهر معلومات المنح إلا إذا أكّدتها المؤسسة رسميًا.') }}</span></p>
+      <a class="btn" href="{{ url('move-for-study') }}">{{ t('Explore Study Options', 'استكشف خيارات الدراسة') }}{{ icon('arrow', 'dir-icon') }}</a>
+    </div>
+    <div class="grid grid-2">
+      {% for id, ic, h, p in [
+        ('arabic', 'translate', t('Arabic learning', 'تعلّم العربية'), t('Language schools and practical Arabic for daily life.', 'معاهد اللغة والعربية العملية للحياة اليومية.')),
+        ('islamic-studies', 'book', t('Islamic studies', 'الدراسات الإسلامية'), t('Programmes and study options, confirmed from official sources.', 'البرامج وخيارات الدراسة، مؤكدة من مصادرها الرسمية.')),
+        ('tutoring', 'users', t('Tutoring', 'الدروس الخصوصية'), t('Support for children adapting to a new curriculum.', 'دعم للأطفال في التكيّف مع منهج جديد.')),
+        ('tours', 'calendar', t('School tours', 'جولات المدارس'), t('Visits arranged in person or by video.', 'زيارات حضورية أو عبر الفيديو.')),
+        ('nurseries', 'family', t('Nurseries', 'رياض الأطفال'), t('Early-years options near family neighbourhoods.', 'خيارات للطفولة المبكرة قرب الأحياء العائلية.')),
+        ('admissions', 'file', t('Admissions guidance', 'إرشاد القبول'), t('Documents, timelines and what institutions decide.', 'المستندات والمواعيد وما تقرّره المؤسسات.')),
+      ] %}
+      <div id="{{ id }}" style="padding:20px;border-radius:var(--r-m);border:1px solid var(--green-line)"><span class="icon-badge">{{ icon(ic) }}</span><h3 style="margin-block-start:14px;font-size:1.05rem">{{ h }}</h3><p class="small" style="color:var(--on-green-2);margin-block-start:6px">{{ p }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{{ closing(t('Choosing a school from abroad?', 'هل تختار مدرسة من الخارج؟'), t('We\'ll shortlist, arrange tours and coordinate applications. Admission is always the school\'s decision.', 'سنعدّ قائمة مختصرة، ونرتّب الجولات، وننسّق الطلبات. ويبقى القبول قرار المدرسة دائمًا.'), t('Help Me Find a School', 'ساعدني في إيجاد مدرسة'), 'services/schools-and-universities') }}
+{% endblock %}

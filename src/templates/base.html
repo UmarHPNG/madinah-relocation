@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }}{% if not is_home %} | {{ tr(BRAND) }}{% endif %}</title>
+<meta name="description" content="{{ description }}">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#064E3B">
+<link rel="alternate" hreflang="en" href="{{ alt_en }}">
+<link rel="alternate" hreflang="ar" href="{{ alt_ar }}">
+<link rel="preload" href="{{ url('assets/fonts/playfair-display-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url('assets/fonts/montserrat-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url('assets/fonts.css') }}">
+<link rel="stylesheet" href="{{ url('assets/site.css') }}">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Madinah Relocation","slogan":"A Personal Welcome. A Professional Commitment.","areaServed":"Madinah, Saudi Arabia"}</script>
+</head>
+<body data-page="{{ page_id }}">
+<a class="skip" href="#main">{{ tr(UI.skip) }}</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{{ url('index') }}" aria-label="{{ tr(BRAND) }} — {{ tr(UI.home) }}">
+      {{ logo_mark('', True) }}
+      <span class="brand-words" aria-hidden="true"><b>Madinah</b><span>RELOCATION</span></span>
+    </a>
+    <nav class="nav-main" aria-label="{{ t('Main', 'الرئيسية') }}">
+      {% for g in NAV %}
+      <div>
+        <button type="button" aria-expanded="false" aria-controls="mega-{{ g.id }}" data-mega="{{ g.id }}"{% if group == g.id %} data-current{% endif %}>{{ tr(g.label) }}{{ icon('chev', 'chev') }}</button>
+      </div>
+      {% endfor %}
+      {% for slug, label in NAV_LINKS %}
+      <a href="{{ url(slug) }}"{% if page_id == slug %} aria-current="page"{% endif %}>{{ tr(label) }}</a>
+      {% endfor %}
+    </nav>
+    <div class="nav-tools">
+      <a class="lang-link" href="{{ alt_rel }}" hreflang="{{ 'ar' if lang == 'en' else 'en' }}" lang="{{ 'ar' if lang == 'en' else 'en' }}" title="{{ tr(UI.lang_name) }}"><span lang="{{ 'ar' if lang == 'en' else 'en' }}">{{ tr(UI.lang_label) }}</span></a>
+      <a class="btn btn--line btn--sm on-dark" href="{{ url('contact') }}#book">{{ tr(CTA_ADVISER) }}</a>
+      <a class="btn btn--sm" href="{{ url('plan-your-move') }}">{{ tr(CTA_START) }}</a>
+      <button class="menu-btn" type="button" aria-label="{{ tr(UI.menu) }}" aria-haspopup="dialog" aria-controls="drawer" data-drawer-open>{{ icon('menu') }}</button>
+    </div>
+  </div>
+  {% for g in NAV %}
+  <div class="mega" id="mega-{{ g.id }}" data-mega-panel="{{ g.id }}">
+    <div class="wrap">
+      <div class="mega-intro">
+        <h2>{{ tr(g.intro) }}</h2>
+        <p>{{ tr(g.text) }}</p>
+        <a class="btn btn--green btn--sm" href="{{ url(g.cta[0]) }}">{{ tr(g.cta[1]) }}{{ icon('arrow', 'dir-icon') }}</a>
+      </div>
+      <ul class="mega-links">
+        {% for slug, name, desc in g.links %}
+        <li><a href="{{ url(slug) }}"><b>{{ tr(name) }}</b><span>{{ tr(desc) }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% endfor %}
+</header>
+
+<dialog class="drawer" id="drawer" aria-label="{{ tr(UI.menu) }}">
+  <div class="drawer-top">
+    <a class="brand" href="{{ url('index') }}" aria-label="{{ tr(BRAND) }}">{{ logo_mark('', True) }}<span class="brand-words" aria-hidden="true"><b>Madinah</b><span>RELOCATION</span></span></a>
+    <button class="menu-btn" type="button" aria-label="{{ tr(UI.close) }}" data-drawer-close style="display:grid">{{ icon('close') }}</button>
+  </div>
+  <nav aria-label="{{ t('Mobile', 'الجوال') }}">
+    {% for g in NAV %}
+    <details>
+      <summary>{{ tr(g.label) }}{{ icon('chev') }}</summary>
+      <ul>
+        <li><a href="{{ url(g.cta[0]) }}">{{ tr(g.cta[1]) }}</a></li>
+        {% for slug, name, desc in g.links %}<li><a href="{{ url(slug) }}">{{ tr(name) }}</a></li>{% endfor %}
+      </ul>
+    </details>
+    {% endfor %}
+    {% for slug, label in NAV_LINKS %}<a class="d-link" href="{{ url(slug) }}">{{ tr(label) }}</a>{% endfor %}
+    <a class="d-link" href="{{ alt_rel }}" lang="{{ 'ar' if lang == 'en' else 'en' }}">{{ tr(UI.lang_label) }}</a>
+    <div class="d-actions">
+      <a class="btn" href="{{ url('plan-your-move') }}">{{ tr(CTA_START) }}</a>
+      <a class="btn btn--line on-dark" href="{{ url('contact') }}#book">{{ tr(CTA_ADVISER) }}</a>
+    </div>
+  </nav>
+</dialog>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="{{ url('index') }}" aria-label="{{ tr(BRAND) }}">{{ logo_mark('', True) }}<span class="brand-words" aria-hidden="true"><b>Madinah</b><span>RELOCATION</span></span></a>
+        <p class="foot-promise">{{ tr(PROMISE) }}</p>
+        <form class="newsletter-form" data-module="newsletter" novalidate>
+          <label class="small" for="nl-{{ page_id|replace('/', '-') }}">{{ tr(UI.newsletter) }}</label>
+          <div class="newsletter">
+            <input id="nl-{{ page_id|replace('/', '-') }}" type="email" required autocomplete="email" placeholder="{{ tr(UI.email) }}">
+            <button class="btn btn--sm" type="submit">{{ tr(UI.subscribe) }}</button>
+          </div>
+          <p class="small muted nl-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      {% for head, links in FOOTER %}
+      <div>
+        <h2>{{ tr(head) }}</h2>
+        <ul>{% for slug, label in links %}<li><a href="{{ url(slug) }}">{{ tr(label) }}</a></li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="foot-bottom">
+      <span>© {{ year }} {{ tr(BRAND) }}. {{ tr(UI.rights) }} {{ tr(UI.no_gov) }}</span>
+      <span>{{ t('Contact details, office and support hours are being confirmed.', 'تفاصيل التواصل والمكتب وساعات الدعم قيد التأكيد.') }}</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="{{ t('Quick actions', 'إجراءات سريعة') }}">
+  <a class="btn btn--line" href="{{ url('contact') }}#book">{{ tr(CTA_ADVISER) }}</a>
+  <a class="btn" href="{{ url('plan-your-move') }}">{{ tr(CTA_START) }}</a>
+</nav>
+<script src="{{ url('assets/site.js') }}" defer></script>
+</body>
+</html>

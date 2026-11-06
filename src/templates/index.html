@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+{% from "macros.html" import frame, closing with context %}
+{% block content %}
+<section class="map-hero on-green" data-module="map-hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <h1 id="hero-title">{{ t('Your New Life in Madinah Starts Here.', 'حياتك الجديدة في المدينة تبدأ من هنا.') }}</h1>
+      <p class="lead">{{ t('A city of faith, learning, family, opportunity and belonging. Wherever your journey begins, Madinah Relocation helps you plan, move, settle and feel at home.', 'مدينة الإيمان والعلم والعائلة والفرص والانتماء. أينما بدأت رحلتك، تساعدك Madinah Relocation على التخطيط والانتقال والاستقرار والشعور بأنك في بيتك.') }}</p>
+      <p class="reason-label" id="reason-label">{{ t('What brings you here?', 'ما الذي يأتي بك إلى هنا؟') }}</p>
+      <div class="chips" role="group" aria-labelledby="reason-label">
+        {% for r in REASONS %}
+        <button type="button" class="chip" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-reason="{{ r.id }}">{{ icon(r.icon) }}{{ tr(r.short) }}</button>
+        {% endfor %}
+      </div>
+      <div class="hero-actions">
+        <a class="btn" href="{{ url('plan-your-move') }}" data-plan-link>{{ t('Plan My Move', 'خطّط لانتقالي') }}{{ icon('arrow', 'dir-icon') }}</a>
+        <a class="btn btn--line" href="{{ url('discover-madinah') }}">{{ t('Discover Madinah', 'اكتشف المدينة') }}</a>
+        <a class="link-arrow" href="{{ url('our-story') }}" style="align-self:center">{{ t('Read Our Story', 'اقرأ قصتنا') }}{{ icon('arrow', 'dir-icon') }}</a>
+      </div>
+    </div>
+
+    <div class="map-card">
+      <svg class="map" viewBox="0 40 600 440" role="img" aria-labelledby="map-t map-d">
+        <title id="map-t">{{ t('Illustrative map of Madinah', 'خريطة توضيحية للمدينة المنورة') }}</title>
+        <desc id="map-d">{{ t('Ring roads around the Prophet\'s Mosque with places to live, study, work and relax. Not to scale.', 'الطرق الدائرية حول المسجد النبوي مع أماكن للسكن والدراسة والعمل والترفيه. ليست بمقياس رسم.') }}</desc>
+        <path class="hill" d="M228 92c30-34 92-46 150-30 30 8 52 28 40 44-34 10-80 6-118 14-34 6-90 4-72-28z"/>
+        {% for b in MAP.blocks %}<rect class="block" x="{{ b[0] }}" y="{{ b[1] }}" width="{{ b[2] }}" height="{{ b[3] }}" rx="3"/>{% endfor %}
+        {% for g in MAP.greens %}<path class="green-area" d="{{ g }}"/>{% endfor %}
+        <ellipse class="road" cx="300" cy="268" rx="236" ry="196"/>
+        <ellipse class="road road--main" cx="300" cy="268" rx="148" ry="124"/>
+        <ellipse class="road road--main" cx="300" cy="268" rx="62" ry="54"/>
+        <path class="road road--main" d="M300 214 L316 120 L330 40"/>
+        <path class="road road--main" d="M352 240 L470 150 L560 96"/>
+        <path class="road" d="M286 320 L266 392 L246 470"/>
+        <path class="road" d="M240 262 L120 250 L30 236"/>
+        <path class="road" d="M350 300 L470 360 L580 420"/>
+        <circle class="haram" cx="300" cy="268" r="11"/>
+        <circle class="mk" cx="300" cy="268" r="4" fill="#C9A253"/>
+        <path class="route" d="" data-route/>
+        {% for p in MAP.pins %}
+        <g class="pin" data-cat="{{ p.cat }}" data-id="{{ p.id }}" transform="translate({{ p.x }} {{ p.y }})">
+          <title>{{ tr(p.label) }}</title>
+          <circle class="halo" r="9"/>
+          <circle class="o" r="7.5"/>
+          <circle class="i" r="3.5"/>
+          {% if p.show %}<text x="{{ 12 if p.side != 'l' else -12 }}" y="4" text-anchor="{{ 'start' if p.side != 'l' else 'end' }}">{{ tr(p.label) }}</text>{% endif %}
+        </g>
+        {% endfor %}
+        <g class="landmark"><text x="316" y="295">{{ t('Prophet\'s Mosque', 'المسجد النبوي') }}</text></g>
+      </svg>
+      <p class="map-note">{{ t('Illustrative, not to scale. Verified places are added as listings are confirmed.', 'توضيحية وليست بمقياس رسم. تُضاف الأماكن الموثّقة عند تأكيدها.') }}</p>
+      <div class="map-panel" aria-live="polite">
+        {% for r in REASONS %}
+        <div data-panel="{{ r.id }}"{% if not loop.first %} hidden{% endif %}>
+          <p class="mp-title">{{ tr(r.name) }}</p>
+          <p>{{ tr(r.panel) }}</p>
+          <a class="link-arrow" href="{{ url(r.slug) }}">{{ t('See this journey', 'اطّلع على هذه الرحلة') }}{{ icon('arrow', 'dir-icon') }}</a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="live-t">
+  <div class="wrap split">
+    <div class="stack">
+      <h2 id="live-t" style="font-size:var(--step-4);color:var(--green)">{{ t('A city to live in, not just visit.', 'مدينةٌ للعيش، لا للزيارة فقط.') }}</h2>
+      <p class="lead">{{ t('Madinah is known around the world for its extraordinary spiritual significance. But for people who call it home, it is also a city of everyday routines, friendships, study, work, family life and new beginnings.', 'تُعرف المدينة حول العالم بمكانتها الروحية الاستثنائية. لكنها لمن يسكنها مدينةُ العادات اليومية والصداقات والدراسة والعمل والحياة العائلية والبدايات الجديدة.') }}</p>
+      <p class="muted">{{ t('Discover what living here can mean for you.', 'اكتشف ما يمكن أن يعنيه العيش هنا بالنسبة لك.') }}</p>
+      <a class="btn btn--green" href="{{ url('why-madinah') }}">{{ t('Why Madinah?', 'لماذا المدينة؟') }}{{ icon('arrow', 'dir-icon') }}</a>
+    </div>
+    <div class="grid grid-2">
+      {{ frame(t('a family unpacking at home', 'عائلة تفرغ أمتعتها في منزلها'), '', 'home', '3 / 4', 'home/hero-video/family-unpacking') }}
+      <div class="grid" style="align-content:end">
+        {{ frame(t('a university campus', 'حرم جامعي'), 'frame--sand', 'city', '1 / 1', 'home/city-photography/campus') }}
+        {{ frame(t('a neighbourhood cafe', 'مقهى في الحي'), 'frame--gold', 'hills', '1 / 1', 'home/city-photography/cafe') }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand2" aria-labelledby="why-t">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="why-t">{{ t('Six reasons people come', 'ستة أسباب تأتي بالناس') }}</h2>
+      <p>{{ t('Each reason has its own journey: the practical reality, the honest caveats and the services that usually help.', 'لكل سبب رحلته الخاصة: الواقع العملي، والتنبيهات الصريحة، والخدمات التي تساعد عادةً.') }}</p>
+    </div>
+    <div class="grid grid-3">
+      {% for r in REASONS %}
+      <a class="card card-link" href="{{ url(r.slug) }}">
+        <span class="icon-badge">{{ icon(r.icon) }}</span>
+        <h3 style="margin-block-start:18px">{{ tr(r.name) }}</h3>
+        <p>{{ tr(JOURNEY_BY_SLUG[r.slug].title) }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="az-t">
+  <div class="wrap split split--wide-start" style="align-items:start">
+    <div>
+      <div class="section-head solo" style="margin-block-end:28px">
+        <h2 id="az-t">{{ t('Everything you need, from A to Z.', 'كل ما تحتاجه، من الألف إلى الياء.') }}</h2>
+      </div>
+      <ul class="az">
+        {% for slug, ic, name in HOME_SERVICES %}
+        <li><a href="{{ url('services/' ~ slug) }}"><span class="icon-badge">{{ icon(ic) }}</span><span><b>{{ tr(name) }}</b></span>{{ icon('arrow', 'dir-icon') }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="stack" style="position:sticky;top:calc(var(--header-h) + 32px)">
+      <p class="lead">{{ t('From exploring residency options and moving your belongings to finding a home, setting up your mobile phone and meeting your first local friend, our team coordinates the details.', 'من استكشاف خيارات الإقامة ونقل مقتنياتك، إلى إيجاد منزل، وإعداد هاتفك الجوال، والتعرّف على أول صديق محلي، يتولى فريقنا تنسيق التفاصيل.') }}</p>
+      <p class="notice notice--green">{{ icon('shield') }}<span>{{ t('Where professional licensing is required, we work with authorised specialist providers.', 'حيث يتطلب الأمر ترخيصًا مهنيًا، نعمل مع مزوّدين متخصصين مرخّصين.') }}</span></p>
+      <a class="btn btn--green" href="{{ url('services') }}">{{ t('All Services', 'جميع الخدمات') }}{{ icon('arrow', 'dir-icon') }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--green on-green" aria-labelledby="friend-t">
+  <div class="wrap split">
+    {{ frame(t('Ahmed and Mohsin in Madinah', 'أحمد ومحسن في المدينة'), 'frame--dusk', 'path', '4 / 5', 'our-story/founders/FOUNDERS_PHOTO_01') }}
+    <div class="stack-l">
+      <h2 id="friend-t" style="font-size:var(--step-4)">{{ t('One friend welcoming another.', 'صديقٌ يرحّب بصديقه.') }}</h2>
+      <p class="lead">{{ t('Our story began when Ahmed Kurtagic opened his Madinah home and community to Mohsin Tutla. That experience inspired a service built around genuine human connection and professional reliability.', 'بدأت قصتنا عندما فتح أحمد كورتاجيتش بيته ومجتمعه في المدينة لمحسن تُتلا. وألهمت تلك التجربة خدمةً تقوم على التواصل الإنساني الصادق والموثوقية المهنية.') }}</p>
+      <p class="pull">{{ t('What if everyone moving to Madinah could have their own Ahmed?', 'ماذا لو كان لكل من ينتقل إلى المدينة «أحمد» خاص به؟') }}</p>
+      <a class="btn" href="{{ url('our-story') }}">{{ t('Meet Ahmed & Mohsin', 'تعرّف على أحمد ومحسن') }}{{ icon('arrow', 'dir-icon') }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--deep on-green" data-module="journey-steps" aria-labelledby="steps-t">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="steps-t">{{ t('Your journey in eight steps', 'رحلتك في ثماني خطوات') }}</h2>
+      <p>{{ t('Every move follows the same path. Choose a step to see what happens and who does what.', 'يتبع كل انتقال المسار نفسه. اختر خطوة لترى ما يحدث ومن يتولى كل مهمة.') }}</p>
+    </div>
+    <div role="tablist" aria-label="{{ t('Eight steps', 'ثماني خطوات') }}" class="steps">
+      <span class="prog" aria-hidden="true"></span>
+      {% for s in STEPS %}
+      <button type="button" role="tab" id="st-{{ loop.index }}" aria-controls="sp-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}"><span class="dot">{{ loop.index }}</span>{{ tr(s.name) }}</button>
+      {% endfor %}
+    </div>
+    {% for s in STEPS %}
+    <div class="step-panel" role="tabpanel" id="sp-{{ loop.index }}" aria-labelledby="st-{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
+      <div><p class="sp-title">{{ tr(s.name) }}</p><p>{{ tr(s.text) }}</p></div>
+      <div>
+        <p class="small" style="color:var(--gold-soft);font-weight:600">{{ t('What happens', 'ما الذي يحدث') }}</p>
+        <ul class="ticks" style="margin-block-start:10px">{% for i in s['items'] %}<li>{{ icon('check') }}<span>{{ tr(i) }}</span></li>{% endfor %}</ul>
+      </div>
+    </div>
+    {% endfor %}
+    <p style="margin-block-start:28px"><a class="link-arrow" href="{{ url('my-relocation') }}">{{ t('See how the relocation tracker shows each step', 'شاهد كيف يعرض متتبّع الانتقال كل خطوة') }}{{ icon('arrow', 'dir-icon') }}</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="buddy-t">
+  <div class="wrap split">
+    <div class="stack-l">
+      <h2 id="buddy-t" style="font-size:var(--step-4);color:var(--green)">{{ t('Your own Madinah Buddy.', 'رفيقك الخاص في المدينة.') }}</h2>
+      <p class="lead">{{ t('Imagine arriving in a new city and already having someone to call. We connect eligible customers with vetted residents who can help them get familiar with everyday life.', 'تخيّل أن تصل إلى مدينة جديدة ولديك بالفعل من تتصل به. نربط العملاء المؤهلين بمقيمين موثوقين يساعدونهم على التآلف مع الحياة اليومية.') }}</p>
+      <ul class="ticks">
+        <li>{{ icon('check') }}<span>{{ t('Matched by language, family stage and interests', 'مطابقة بحسب اللغة ومرحلة الأسرة والاهتمامات') }}</span></li>
+        <li>{{ icon('check') }}<span>{{ t('Vetted residents with a code of conduct', 'مقيمون موثوقون ملتزمون بمدوّنة سلوك') }}</span></li>
+        <li>{{ icon('check') }}<span>{{ t('Clear boundaries, feedback and reassignment', 'حدود واضحة وتقييم وإمكانية التغيير') }}</span></li>
+      </ul>
+      <a class="btn btn--green" href="{{ url('services/madinah-buddy') }}">{{ t('Explore the Buddy Programme', 'تعرّف على برنامج الرفيق') }}{{ icon('arrow', 'dir-icon') }}</a>
+    </div>
+    {{ frame(t('a buddy\'s first walk with a new family', 'أول جولة للرفيق مع عائلة جديدة'), 'frame--sand', 'path', '5 / 4', 'community/buddy/first-walk') }}
+  </div>
+</section>
+
+<section class="section section--sand2" aria-labelledby="res-t">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="res-t">{{ t('City resources', 'موارد المدينة') }}</h2>
+      <p>{{ t('We only show real, verified listings. Each directory opens as its listings are confirmed, with a last-verified date on every entry.', 'لا نعرض إلا قوائم حقيقية وموثّقة. يُفتح كل دليل عند تأكيد قوائمه، مع تاريخ آخر تحقق على كل إدراج.') }}</p>
+    </div>
+    <div class="grid grid-4">
+      {% for slug, ic, name in RESOURCES %}
+      <a class="card card-link" href="{{ url(slug) }}">
+        <span class="icon-badge">{{ icon(ic) }}</span>
+        <h3 style="margin-block-start:16px;font-size:1.05rem">{{ tr(name) }}</h3>
+        <p><span class="pill pill--gold">{{ tr(UI.listings_soon) }}</span></p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="real-t">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="real-t">{{ t('Real journeys', 'رحلات حقيقية') }}</h2>
+      <p>{{ t('We start with our founders\' documented story. Other journeys are clearly marked as editorial scenarios until real stories are collected with consent.', 'نبدأ بقصة مؤسسينا الموثّقة. وتُوسَم الرحلات الأخرى بوضوح بأنها سيناريوهات تحريرية حتى نجمع قصصًا حقيقية بموافقة أصحابها.') }}</p>
+    </div>
+    <div class="grid grid-3">
+      <a class="card-link" href="{{ url('our-story') }}">
+        {{ frame(t('the first invitation', 'الدعوة الأولى'), '', 'path', '4 / 3', 'our-story/photo-albums/the-first-invitation') }}
+        <p style="margin-block:16px 6px"><span class="pill">{{ t('Founders\' story', 'قصة المؤسسين') }}</span></p>
+        <h3>{{ t('The Invitation That Changed Everything', 'الدعوة التي غيّرت كل شيء') }}</h3>
+      </a>
+      <a class="card-link" href="{{ url('stories') }}#first-30-days">
+        {{ frame(t('a newcomer\'s first week', 'الأسبوع الأول لقادم جديد'), 'frame--sand', 'city', '4 / 3', 'stories/blog/first-30-days') }}
+        <p style="margin-block:16px 6px"><span class="pill pill--stone">{{ t('Editorial scenario', 'سيناريو تحريري') }}</span></p>
+        <h3>{{ t('A Newcomer\'s First 30 Days', 'أول ٣٠ يومًا لقادم جديد') }}</h3>
+      </a>
+      <a class="card-link" href="{{ url('stories') }}#moving-a-family">
+        {{ frame(t('a family at the airport', 'عائلة في المطار'), 'frame--gold', 'hills', '4 / 3', 'stories/blog/moving-a-family') }}
+        <p style="margin-block:16px 6px"><span class="pill pill--stone">{{ t('Editorial scenario', 'سيناريو تحريري') }}</span></p>
+        <h3>{{ t('Moving a Family Internationally', 'نقل عائلة إلى بلد آخر') }}</h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" data-module="mini-planner" aria-labelledby="mp-t">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack-l">
+      <h2 id="mp-t" style="font-size:var(--step-4);color:var(--green)">{{ t('Relocation planner', 'أداة تخطيط الانتقال') }}</h2>
+      <p class="lead">{{ t('Five quick questions. Your answers carry straight into your full plan, so nothing is asked twice.', 'خمسة أسئلة سريعة. تنتقل إجاباتك مباشرة إلى خطتك الكاملة، فلا يُسأل شيء مرتين.') }}</p>
+      <ul class="ticks">
+        <li>{{ icon('clock') }}<span>{{ t('About one minute', 'نحو دقيقة واحدة') }}</span></li>
+        <li>{{ icon('lock') }}<span>{{ t('Nothing is sent until you choose to', 'لا يُرسل شيء حتى تقرّر ذلك') }}</span></li>
+      </ul>
+    </div>
+    <form class="card" style="padding:clamp(22px,3vw,34px)" novalidate data-to="{{ url('plan-your-move') }}">
+      <div class="form-grid">
+        <div class="field full"><label for="mp-reason">{{ t('Reason for your move', 'سبب انتقالك') }}</label>
+          <select id="mp-reason" name="reason">{% for r in REASONS %}<option value="{{ r.id }}">{{ tr(r.name) }}</option>{% endfor %}<option value="other">{{ t('Something else', 'سبب آخر') }}</option></select></div>
+        <div class="field"><label for="mp-country">{{ t('Country of residence', 'بلد الإقامة') }}</label>
+          <input id="mp-country" name="country" type="text" autocomplete="country-name" placeholder="{{ t('e.g. United Kingdom', 'مثال: المملكة المتحدة') }}"></div>
+        <div class="field"><label for="mp-house">{{ t('Household size', 'عدد أفراد الأسرة') }}</label>
+          <select id="mp-house" name="household"><option value="1">{{ t('Just me', 'أنا فقط') }}</option><option value="2">{{ t('Two adults', 'شخصان بالغان') }}</option><option value="3">{{ t('Family with children', 'عائلة مع أطفال') }}</option><option value="4">{{ t('Extended family', 'عائلة ممتدة') }}</option></select></div>
+        <div class="field"><label for="mp-when">{{ t('Timeline', 'الإطار الزمني') }}</label>
+          <select id="mp-when" name="timeline"><option value="3">{{ t('Within 3 months', 'خلال ٣ أشهر') }}</option><option value="6">{{ t('3 to 6 months', 'من ٣ إلى ٦ أشهر') }}</option><option value="12">{{ t('6 to 12 months', 'من ٦ إلى ١٢ شهرًا') }}</option><option value="x">{{ t('Just exploring', 'أستكشف فقط') }}</option></select></div>
+        <div class="field"><label for="mp-help">{{ t('Help needed', 'المساعدة المطلوبة') }}</label>
+          <select id="mp-help" name="help"><option value="all">{{ t('Everything, coordinated', 'كل شيء، بتنسيق كامل') }}</option><option value="residency">{{ t('Residency first', 'الإقامة أولًا') }}</option><option value="home">{{ t('Home and schools', 'المنزل والمدارس') }}</option><option value="settle">{{ t('Settling in', 'الاستقرار') }}</option><option value="unsure">{{ t('Not sure, advise me', 'لست متأكدًا، أرشدوني') }}</option></select></div>
+      </div>
+      <button class="btn btn--block" type="submit" style="margin-block-start:22px">{{ t('Build My Plan', 'ابنِ خطتي') }}{{ icon('arrow', 'dir-icon') }}</button>
+    </form>
+  </div>
+</section>
+
+{{ closing(t('Madinah may be the next chapter in your story.', 'قد تكون المدينة الفصل التالي في قصتك.'), t('Let\'s help you begin it with confidence.', 'دعنا نساعدك على بدئه بثقة.'), tr(CTA_BOOK), 'contact#book') }}
+{% endblock %}

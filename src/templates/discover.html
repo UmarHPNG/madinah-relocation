@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero, frame, closing with context %}
+{% block content %}
+{{ page_hero(t('Discover the Madinah Beyond the Postcards.', 'اكتشف المدينة بعيدًا عن الصور التقليدية.'),
+  t('Explore the city\'s spiritual significance alongside its everyday neighbourhoods, universities, parks, workplaces, shops, community life and evolving opportunities.', 'استكشف المكانة الروحية للمدينة إلى جانب أحيائها اليومية وجامعاتها وحدائقها وأماكن العمل والمتاجر والحياة المجتمعية والفرص المتنامية.'),
+  [(None, t('Discover Madinah', 'اكتشف المدينة'))]) }}
+
+{% set guides = [
+  ('overview', 'compass', t('Overview', 'نظرة عامة'), t('The city at a glance: how it is laid out around the Prophet\'s Mosque and its three ring roads.', 'المدينة في لمحة: كيف تتوزّع حول المسجد النبوي وطرقها الدائرية الثلاثة.')),
+  ('history-and-heritage', 'book', t('History & heritage', 'التاريخ والتراث'), t('Quba, Uhud and the places that shaped the city\'s story.', 'قباء وأُحد والأماكن التي صنعت تاريخ المدينة.')),
+  ('neighbourhoods', 'map', t('Neighbourhoods', 'الأحياء'), t('Atmosphere, homes, schools and commutes, area by area.', 'الأجواء والمنازل والمدارس والتنقّل، حيًّا بحي.')),
+  ('weather-and-seasons', 'sun', t('Weather & seasons', 'الطقس والمواسم'), t('Hot summers, mild winters, and how life adapts across the year.', 'صيف حار وشتاء معتدل، وكيف تتكيف الحياة على مدار العام.')),
+  ('transport', 'car', t('Transport', 'التنقّل'), t('Driving, buses, taxis and the Haramain high-speed railway.', 'القيادة والحافلات وسيارات الأجرة وقطار الحرمين السريع.')),
+  ('cost-of-living', 'receipt', t('Cost of living', 'تكاليف المعيشة'), t('Rent, groceries, schooling and bills, from sourced figures only.', 'الإيجار والبقالة والتعليم والفواتير، من أرقام موثّقة المصدر فقط.')),
+  ('family-life', 'family', t('Family life', 'حياة العائلة'), t('Schools, parks, weekends and the rhythm of family days.', 'المدارس والحدائق ونهايات الأسبوع وإيقاع أيام العائلة.')),
+  ('culture-and-etiquette', 'users', t('Culture & etiquette', 'الثقافة والآداب'), t('Customs, dress, hospitality and everyday courtesy.', 'العادات واللباس والضيافة والمجاملات اليومية.')),
+  ('healthcare', 'health', t('Healthcare', 'الرعاية الصحية'), t('Hospitals, clinics, insurance and how registration works.', 'المستشفيات والعيادات والتأمين وكيف يتم التسجيل.')),
+  ('shopping-and-food', 'cafe', t('Shopping & food', 'التسوّق والطعام'), t('Markets, malls, dates and where residents really eat.', 'الأسواق والمراكز التجارية والتمور وأين يأكل السكان حقًا.')),
+  ('weekends-and-activities', 'park', t('Weekends & activities', 'نهاية الأسبوع والأنشطة'), t('Parks, heritage walks, sport and day trips.', 'الحدائق وجولات التراث والرياضة والرحلات اليومية.')),
+  ('frequently-asked-questions', 'chat', t('Questions about the city', 'أسئلة عن المدينة'), t('Short answers to what newcomers ask first.', 'إجابات مختصرة عمّا يسأل عنه القادمون الجدد أولًا.')),
+] %}
+<section class="section" data-filter aria-labelledby="g-t">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="g-t">{{ t('Twelve city guides', 'اثنا عشر دليلًا للمدينة') }}</h2>
+      <div class="field"><label for="g-q">{{ t('Search the guides', 'ابحث في الأدلة') }}</label><input id="g-q" type="search" placeholder="{{ t('Try: schools, summer, rent', 'جرّب: مدارس، صيف، إيجار') }}"></div>
+    </div>
+    <div class="grid grid-3">
+      {% for id, ic, name, desc in guides %}
+      <article class="card" id="{{ id }}" data-item>
+        <span class="icon-badge">{{ icon(ic) }}</span>
+        <h3 style="margin-block-start:16px">{{ name }}</h3>
+        <p>{{ desc }}</p>
+        <p style="margin-block-start:14px"><span class="pill pill--stone">{{ tr(UI.updated) }}: {{ tr(UI.awaiting) }}</span></p>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="empty" data-empty hidden style="margin-block-start:20px">{{ t('No guide matches that search. Try a broader word, or ask an adviser.', 'لا يوجد دليل يطابق بحثك. جرّب كلمة أعمّ، أو اسأل مستشارًا.') }}</p>
+  </div>
+</section>
+
+<section class="section section--sand2" aria-labelledby="tpl-t">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack-l">
+      <h2 id="tpl-t" style="font-size:var(--step-4);color:var(--green)">{{ t('What each guide covers', 'ما الذي يغطيه كل دليل') }}</h2>
+      <p class="lead">{{ t('Every guide follows the same structure, so you can compare quickly. Costs appear only where we can name the source, and every guide shows when it was last reviewed.', 'يتبع كل دليل البنية نفسها لتتمكن من المقارنة بسرعة. ولا تظهر التكاليف إلا حين نستطيع ذكر مصدرها، ويعرض كل دليل تاريخ آخر مراجعة له.') }}</p>
+      {{ frame(t('a residential street in the evening', 'شارع سكني في المساء'), 'frame--dusk', 'city', '16 / 10', 'discover/neighbourhoods/street') }}
+    </div>
+    <div class="grid grid-2">
+      <div class="card"><h3>{{ t('City guide', 'دليل المدينة') }}</h3>
+        <ul class="ticks" style="margin-block-start:14px">{% for i in [t('Summary and why it matters','ملخص وأهمية الموضوع'), t('Photos, video and a map','صور وفيديو وخريطة'), t('Practical information','معلومات عملية'), t('Costs, where sourced','التكاليف عند توفّر المصدر'), t('Tips and nearby resources','نصائح وموارد قريبة'), t('Related services','خدمات ذات صلة')] %}<li>{{ icon('check') }}<span>{{ i }}</span></li>{% endfor %}</ul></div>
+      <div class="card"><h3>{{ t('Neighbourhood guide', 'دليل الحي') }}</h3>
+        <ul class="ticks" style="margin-block-start:14px">{% for i in [t('Atmosphere and who it suits','الأجواء ولمن يناسب'), t('Route-based distances','المسافات بحسب الطرق'), t('Property types and rent ranges','أنواع العقارات ونطاقات الإيجار'), t('Schools and amenities','المدارس والمرافق'), t('Pros and cons','المزايا والعيوب'), t('Available listings','العروض المتاحة')] %}<li>{{ icon('check') }}<span>{{ i }}</span></li>{% endfor %}</ul></div>
+    </div>
+  </div>
+</section>
+
+{{ closing(t('Seen enough to start planning?', 'هل رأيت ما يكفي لتبدأ التخطيط؟'), t('Tell us what brings you to Madinah and we\'ll match the guides to your plan.', 'أخبرنا ما الذي يأتي بك إلى المدينة وسنربط الأدلة بخطتك.')) }}
+{% endblock %}
