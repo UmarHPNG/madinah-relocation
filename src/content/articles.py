@@ -16,7 +16,7 @@ def A(slug, cat, kind, photo, title, stand, minutes, body, takeaways, related, n
                 body=body, takeaways=takeaways, related=related, author=FOUNDERS_SRC if kind == "real" else TEAM, note=note)
 
 ARTICLES = [
-A("the-invitation-that-changed-everything", "founders", "real", "tea-friends",
+A("the-invitation-that-changed-everything", "founders", "real", "coffee-setup",
   L("The Invitation That Changed Everything", "الدعوة التي غيّرت كل شيء"),
   L("How a friendship, a generous welcome and years of lived experience became Madinah Relocation.", "كيف تحوّلت صداقة وترحيب كريم وسنوات من التجربة إلى Madinah Relocation."), 5,
   [H("From New York to Madinah", "من نيويورك إلى المدينة"),

@@ -28,7 +28,7 @@
       {% set aslug = CARD_ARTICLE.get(id) %}
       <article id="{{ id }}" data-item data-cat="{{ cat }}"{% if aslug %} class="story-card"{% endif %}>
       {% if aslug %}<a class="card-link" href="{{ url('stories/' ~ aslug) }}">{% endif %}
-        {{ frame('', '', art, '4 / 3', '', False, {'founders':'tea-friends','ahmed':'wm-iu-gate','mohsin':'corniche','home':'coffee-cups','introductions':'coffee-offer','first-30-days':'historic-facade','moving-a-family':'kids-boxes','real-cost':'living-room','what-we-learned':'street-sunrise'}[id]) }}
+        {{ frame('', '', art, '4 / 3', '', False, {'founders':'coffee-setup','ahmed':'wm-iu-gate','mohsin':'corniche','home':'coffee-cups','introductions':'coffee-offer','first-30-days':'historic-facade','moving-a-family':'kids-boxes','real-cost':'living-room','what-we-learned':'street-sunrise'}[id]) }}
         <p style="margin-block:14px 6px;display:flex;gap:6px;flex-wrap:wrap">
           {% if kind == 'real' %}<span class="pill">{{ t('Founders\' story', 'قصة المؤسسين') if cat == 'founders' else t('Real story', 'قصة حقيقية') }}</span>{% else %}<span class="pill pill--stone">{{ t('Practical guide', 'دليل عملي') }}</span>{% endif %}
           {% if aslug %}<span class="pill pill--stone">{{ icon('clock') }} {{ ARTICLE_BY_SLUG[aslug].minutes }} {{ t('min read', 'دقائق قراءة') }}</span>{% else %}<span class="pill pill--stone">{{ t('Coming soon', 'قريبًا') }}</span>{% endif %}

@@ -718,3 +718,4 @@ p.small svg { width: 15px; height: 15px; vertical-align: -2px; }
 .statement-steps svg { grid-row: 1; grid-column: 2; width: 18px; height: 18px; color: var(--gold); transition: translate .2s cubic-bezier(.23,1,.32,1); }
 @media (hover:hover) and (pointer:fine) { .statement-steps a:hover svg { translate: 4px 0; } [dir="rtl"] .statement-steps a:hover svg { translate: -4px 0; } }
 @media (max-width: 760px) { .statement-steps { grid-template-columns: 1fr; } .statement-steps li + li a { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--green-line); } }
+.search-box input::-webkit-search-cancel-button { display: none; }
