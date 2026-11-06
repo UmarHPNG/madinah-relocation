@@ -8,7 +8,7 @@
   <div class="wrap">
     <div class="grid grid-2" style="gap:24px">
       {% for j in JOURNEYS %}
-      <a class="card card-link" href="{{ url(j.slug) }}" style="display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:start;padding:30px">
+      <a class="card card-link journey-row" href="{{ url(j.slug) }}">
         <span class="icon-badge">{{ icon(j.icon) }}</span>
         <span class="stack" style="--g:8px">
           <span class="small muted" style="display:block">{{ tr(j.name) }}</span>

@@ -76,7 +76,7 @@
         ('Ahmed Kurtagic', 'founders/ahmed', [t('New York upbringing', 'نشأ في نيويورك'), t('Bosnian family roots', 'جذور عائلية بوسنية'), t('Former Islamic University of Madinah student', 'طالب سابق في الجامعة الإسلامية بالمدينة'), t('Nine years living in Madinah', 'تسع سنوات من العيش في المدينة'), t('Family experience and community knowledge', 'خبرة عائلية ومعرفة بالمجتمع')], t('Read Ahmed\'s Perspective', 'اقرأ رؤية أحمد')),
         ('Mohsin Tutla', 'founders/mohsin', [t('London roots', 'جذور لندنية'), t('Long experience in Saudi Arabia and the Hajj and Umrah sector', 'خبرة طويلة في السعودية وقطاع الحج والعمرة'), t('Moved to Jeddah in 2019', 'انتقل إلى جدة عام ٢٠١٩'), t('Introduced to Madinah life by Ahmed', 'تعرّف على الحياة في المدينة عبر أحمد'), t('Now resident in Madinah', 'يقيم حاليًا في المدينة')], t('Read Mohsin\'s Perspective', 'اقرأ رؤية محسن'))
       ] %}
-      <article class="card" style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1fr);gap:24px;align-items:start">
+      <article class="card founder-card">
         {{ monogram('AK' if loop.first else 'MT', name) }}
         <div class="stack">
           <h3 style="font:600 var(--step-2)/1.2 var(--f-display);color:var(--green)">{{ name }}</h3>
