@@ -30,7 +30,7 @@ PHOTOS = {
     "movers": px(7464232, "Two movers carrying boxes in a sunlit room", "عاملا نقل يحملان الصناديق في غرفة مشمسة"),
     "kids-boxes": px(7642209, "Two girls holding boxes in their new home", "فتاتان تحملان الصناديق في منزلهما الجديد"),
     "living-room": px(2030037, "A bright living room with city views", "غرفة معيشة مشرقة تطل على المدينة"),
-    "living-warm": px(36353282, "A living room with a brown sofa and pendant lights", "غرفة معيشة بأريكة بنية وإضاءة معلّقة"),
+    "living-warm": px(8089172, "A minimalist living room with an open kitchen", "غرفة معيشة بسيطة مع مطبخ مفتوح"),
     "studio-flat": px(7511695, "A modern apartment with kitchen and bedroom", "شقة حديثة بمطبخ وغرفة نوم"),
     "keys-apartment": px(31015267, "Holding house keys inside a new apartment", "مفاتيح المنزل داخل شقة جديدة"),
     "keys-handover": px(7642004, "Two adults exchanging house keys", "شخصان يتبادلان مفاتيح المنزل"),
