@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "macros.html" import page_hero, frame, closing, faq_list, ticks with context %}
 {% block content %}
-{% set simg = {"relocation-planning": "city-dusk", "immigration-residency": "passport", "international-shipping": "boxes-labelled", "customs-and-delivery": "movers", "temporary-accommodation": "studio-flat", "home-finding": "keys-apartment", "home-furnishing": "living-room", "digital-onboarding": "father-son-laptop", "banking-and-utilities": "keys-handover", "transport-and-cars": "street-sunrise", "schools-and-universities": "classroom", "jobs-and-careers": "meeting", "business-and-investment": "handshake-key", "healthcare-and-wellbeing": "family-meal", "city-orientation": "street-sunrise", "madinah-buddy": "coffee-offer", "concierge": "coffee-pour", "corporate-relocation": "meeting", "pet-relocation": "boxes-car", "departure-and-return": "arrivals"}[s.slug] %}
+{% set simg = {"relocation-planning": "city-dusk", "immigration-residency": "passport", "international-shipping": "boxes-labelled", "customs-and-delivery": "movers", "temporary-accommodation": "studio-flat", "home-finding": "keys-apartment", "home-furnishing": "living-room", "digital-onboarding": "father-son-laptop", "banking-and-utilities": "keys-handover", "transport-and-cars": "wm-station-inside", "schools-and-universities": "classroom", "jobs-and-careers": "meeting", "business-and-investment": "handshake-key", "healthcare-and-wellbeing": "family-meal", "city-orientation": "wm-ghamama", "madinah-buddy": "coffee-offer", "concierge": "coffee-pour", "corporate-relocation": "meeting", "pet-relocation": "boxes-car", "departure-and-return": "wm-airport"}[s.slug] %}
 {% set aside %}
 <dl class="hero-facts">
   <div><dt>{{ t('Who it is for', 'لمن هذه الخدمة') }}</dt><dd>{{ tr(s.who) }}</dd></div>
@@ -72,5 +72,30 @@
     </div>
   </div>
 </section>
+
+{% if s.slug == 'temporary-accommodation' %}
+<section class="section section--sand2" aria-labelledby="hotels-t">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="hotels-t">{{ t('Hotels for your arrival stay', 'فنادق لإقامة وصولك') }}</h2>
+      <p>{{ t('Hotels near the Prophet\'s Mosque that we can book for your first nights. Availability and rates are confirmed when you request them.', 'فنادق قريبة من المسجد النبوي يمكننا حجزها للياليك الأولى. يُؤكَّد التوفّر والأسعار عند طلبك.') }}</p>
+    </div>
+    <div class="grid grid-3" style="row-gap:40px">
+      {% for key, name, line in [
+        ('hotel-dar-al-iman', 'InterContinental Dar Al Iman Madinah', t('Within the courtyard of the Prophet\'s Mosque, with rooms overlooking the Haram.', 'داخل ساحة المسجد النبوي، مع غرف تطل على الحرم.')),
+        ('hotel-pullman', 'Pullman Zamzam Madina', t('A large five-star hotel a short walk from the Holy Mosque, with family rooms and suites.', 'فندق كبير من فئة الخمس نجوم على مسافة قصيرة سيرًا من المسجد النبوي، مع غرف وأجنحة عائلية.')),
+        ('hotel-anwar', 'Anwar Al Madinah Mövenpick', t('Directly beside the Prophet\'s Mosque and linked to a shopping mall; Madinah\'s largest hotel.', 'بجوار المسجد النبوي مباشرة ومتصل بمركز تسوّق؛ أكبر فنادق المدينة.')),
+      ] %}
+      <article class="photo-card">
+        {{ frame('', '', 'city', '16 / 10', '', False, key) }}
+        <h3>{{ name }}</h3>
+        <p>{{ line }}</p>
+        <a class="link-arrow" href="{{ url('plan-your-move') }}#svc-temporary-accommodation">{{ t('Ask us to book', 'اطلب منا الحجز') }}{{ icon('arrow', 'dir-icon') }}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
 {{ closing(t('Add this to your plan', 'أضف هذه الخدمة إلى خطتك'), t('Your request goes to one case manager, who scopes it with the rest of your move.', 'يصل طلبك إلى مدير حالة واحد يحدد نطاقه مع بقية انتقالك.'), tr(UI.request), 'plan-your-move#svc-' ~ s.slug) }}
 {% endblock %}

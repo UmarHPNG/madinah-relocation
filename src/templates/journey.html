@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "macros.html" import page_hero, frame, closing, faq_list with context %}
 {% block content %}
-{% set jimg = {"move-for-faith": "prayer-father-son", "move-for-study": "quran-study", "move-with-family": "kids-boxes", "move-for-career": "meeting", "move-for-business": "historic-facade", "move-for-lifestyle": "coffee-cups", "move-for-a-season": "quba-palms"}[j.slug] %}
+{% set jimg = {"move-for-faith": "prayer-father-son", "move-for-study": "wm-iu-arabic", "move-with-family": "kids-boxes", "move-for-career": "meeting", "move-for-business": "historic-facade", "move-for-lifestyle": "coffee-cups", "move-for-a-season": "wm-quba-night"}[j.slug] %}
 {{ page_hero(tr(j.title), tr(j.opener), [('why-madinah', t('Why move', 'لماذا تنتقل')), (None, tr(j.name))], True, None, jimg) }}
 
 <section class="section">

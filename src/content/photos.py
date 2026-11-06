@@ -6,10 +6,30 @@ from .common import L
 def px(pid, en, ar, pos="50% 50%"):
     return dict(kind="px", id=pid, alt=L(en, ar), pos=pos)
 
+def wm(file, en, ar, author, lic, pos="50% 50%"):
+    return dict(kind="wm", file=file, alt=L(en, ar), pos=pos, author=author, lic=lic)
+
+def hx(url_tpl, en, ar, credit, pos="50% 50%"):
+    return dict(kind="hx", tpl=url_tpl, alt=L(en, ar), pos=pos, author=credit, lic="Hotel's own photo")
+
 def lo(name, en, ar, pos="50% 50%"):
     return dict(kind="local", name=name, alt=L(en, ar), pos=pos)
 
 PHOTOS = {
+    # Verified Madinah places (Wikimedia Commons, free licences, credited on the policies page)
+    "wm-mosque-umbrellas": wm("Mezquita del Profeta, Medina, Arabia Saudita, 2025-05-22, DD 02.jpg", "The Prophet's Mosque courtyard with its shade umbrellas, Madinah", "ساحة المسجد النبوي بمظلاتها، المدينة المنورة", "Diego Delso", "CC BY-SA 4.0"),
+    "wm-quba-night": wm("Mezquita de Quba, Medina, Arabia Saudita, 2025-05-22, DD 13-15 HDR.jpg", "Quba Mosque at night, Madinah", "مسجد قباء ليلًا، المدينة المنورة", "Diego Delso", "CC BY-SA 4.0"),
+    "wm-uhud": wm("Monte Uhud, Medina, Arabia Saudita, 2025-05-22, DD 06.jpg", "Mount Uhud, Madinah", "جبل أُحد، المدينة المنورة", "Diego Delso", "CC BY-SA 4.0", "50% 40%"),
+    "wm-ghamama": wm("Mezquita de Al-Ghamama, Medina, Arabia Saudita, 2025-05-22, DD 03.jpg", "Al-Ghamama Mosque in central Madinah", "مسجد الغمامة في وسط المدينة المنورة", "Diego Delso", "CC BY-SA 4.0"),
+    "wm-iu-gate": wm("Islamic University of Medina Main Gate.jpg", "Main gate of the Islamic University of Madinah", "البوابة الرئيسية للجامعة الإسلامية بالمدينة المنورة", "AhmedA1995", "CC BY-SA 4.0"),
+    "wm-iu-arabic": wm("Faculty of Arabic Language, Islamic University of Madinah.jpg", "Faculty of Arabic Language, Islamic University of Madinah", "كلية اللغة العربية، الجامعة الإسلامية بالمدينة المنورة", "Imam Khairul Annas", "CC BY-SA 3.0"),
+    "wm-station-inside": wm("Haramain High Speed Railway Station Interior 2022.jpg", "Inside the Haramain high-speed railway station", "داخل محطة قطار الحرمين السريع", "Wikimedia Commons contributor", "CC BY 2.0"),
+    "wm-station": wm("メディナ駅の駅舎.jpg", "Madinah station of the Haramain high-speed railway", "محطة المدينة المنورة لقطار الحرمين السريع", "Wikimedia Commons contributor", "CC BY 4.0"),
+    "wm-airport": wm("Pengambilan Bagasi Terminal Baru (Kedatangan) Bandar Udara Internasional Pangeran Muhammad bin Abdul Aziz Madinah.jpg", "Arrivals baggage hall, Prince Mohammad bin Abdulaziz Airport, Madinah", "صالة استلام الأمتعة في مطار الأمير محمد بن عبدالعزيز بالمدينة المنورة", "Imam Khairul Annas", "CC BY-SA 3.0"),
+    # Hotels (each hotel's own published photo)
+    "hotel-dar-al-iman": hx("https://digital.ihg.com/is/image/ihg/intercontinental-madinah-9047763518-2x1?wid={w}", "The Prophet's Mosque seen from InterContinental Dar Al Iman Madinah", "المسجد النبوي من فندق إنتركونتيننتال دار الإيمان المدينة", "InterContinental Dar Al Iman Madinah / IHG"),
+    "hotel-pullman": hx("https://m.ahstatic.com/is/image/accorhotels/aja_p_3895-48:16by9?wid={w}&hei={h}&fmt=jpg", "A Pullman Zamzam Madina room overlooking the Prophet's Mosque", "غرفة في فندق بولمان زمزم المدينة تطل على المسجد النبوي", "Pullman Zamzam Madina / Accor"),
+    "hotel-anwar": hx("https://m.ahstatic.com/is/image/accorhotels/6242-33:16by9?wid={w}&hei={h}&fmt=jpg", "A guest room at Anwar Al Madinah Mövenpick", "غرفة في فندق أنوار المدينة موفنبيك", "Anwar Al Madinah Mövenpick / Accor"),
     # Madinah & places
     "city-night": px(21563667, "Madinah at night, minarets above city buildings", "المدينة ليلًا، المآذن فوق مباني المدينة"),
     "city-dusk": px(4321694, "Aerial view of the Prophet's Mosque and city at dusk", "منظر جوي للمسجد النبوي والمدينة عند الغروب"),
@@ -55,6 +75,11 @@ PHOTOS = {
 }
 
 def url(p, w):
+    if p["kind"] == "wm":
+        from urllib.parse import quote
+        return f"https://commons.wikimedia.org/wiki/Special:FilePath/{quote(p['file'])}?width={w}"
+    if p["kind"] == "hx":
+        return p["tpl"].format(w=w, h=round(w * 9 / 16))
     if p["kind"] == "px":
         return f"https://images.pexels.com/photos/{p['id']}/pexels-photo-{p['id']}.jpeg?auto=compress&cs=tinysrgb&w={w}"
     return None
@@ -65,9 +90,10 @@ def img_tag(key, lang, rel_assets, sizes="(max-width: 720px) 100vw, 50vw", eager
     load = 'fetchpriority="high" loading="eager"' if eager else 'loading="lazy" decoding="async"'
     style = f'style="object-position:{p["pos"]}"'
     c = f' class="{cls}"' if cls else ""
-    if p["kind"] == "px":
-        srcset = ", ".join(f"{url(p, w)} {w}w" for w in (640, 1024, 1600, 2200))
-        return f'<img{c} src="{url(p, 1600)}" srcset="{srcset}" sizes="{sizes}" alt="{alt}" {load} {style}>'
+    if p["kind"] in ("px", "wm", "hx"):
+        widths = (640, 1024, 1600) if p["kind"] != "px" else (640, 1024, 1600, 2200)
+        srcset = ", ".join(f"{url(p, w)} {w}w" for w in widths)
+        return f'<img{c} src="{url(p, 1600)}" referrerpolicy="no-referrer" srcset="{srcset}" sizes="{sizes}" alt="{alt}" {load} {style}>'
     base = f"{rel_assets}img/{p['name']}"
     srcset = ", ".join(f"{base}-{w}.webp {w}w" for w in (480, 960, 1600))
     return f'<img{c} src="{base}-1600.webp" srcset="{srcset}" sizes="{sizes}" alt="{alt}" {load} {style}>'

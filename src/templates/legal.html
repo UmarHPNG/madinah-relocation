@@ -14,6 +14,11 @@
     <h2 id="{{ id }}">{{ h }}</h2>
     <ul>{% for i in items %}<li>{{ i }}</li>{% endfor %}</ul>
     {% endfor %}
-  </div>
-</section>
+    <h2 id="credits">{{ t('Photo credits', 'حقوق الصور') }}</h2>
+    <ul>
+      {% for key, p in PHOTOS.items() if p.kind in ('wm', 'hx') %}
+      <li>{{ tr(p.alt) }}: {{ p.author }}{% if p.kind == 'wm' %}, <a href="https://commons.wikimedia.org/wiki/File:{{ p.file|urlencode }}">Wikimedia Commons</a>, {{ p.lic }}{% endif %}</li>
+      {% endfor %}
+      <li>{{ t('Other photographs: Pexels (free Pexels licence).', 'الصور الأخرى: Pexels (رخصة Pexels المجانية).') }}</li>
+    </ul>
 {% endblock %}
