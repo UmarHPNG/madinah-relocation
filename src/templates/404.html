@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero on-green page-hero--photo">
+  <div class="hero-photo">{{ photo('street-sunrise', '(max-width: 720px) 100vw, 55vw', True) }}</div>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" style="color:var(--gold-soft)">404</p>
+      <h1 style="margin-block-start:10px">{{ t('This road doesn\'t lead anywhere.', 'هذا الطريق لا يؤدي إلى أي مكان.') }}</h1>
+      <p class="lead">{{ t('The page may have moved, or the link was mistyped. These will get you back on track.', 'ربما نُقلت الصفحة، أو كُتب الرابط بشكل خاطئ. هذه الروابط ستعيدك إلى الطريق.') }}</p>
+      <div class="hero-actions">
+        <a class="btn" href="{{ url('index') }}">{{ tr(UI.home) }}{{ icon('arrow', 'dir-icon') }}</a>
+        <button class="btn btn--line" type="button" data-search-open>{{ icon('search') }}{{ t('Search the site', 'ابحث في الموقع') }}</button>
+      </div>
+      <p class="small" style="margin-block-start:22px"><a href="{{ '/' if lang == 'ar' else '/ar' }}" style="color:var(--gold-soft)" lang="{{ 'en' if lang == 'ar' else 'ar' }}">{{ 'Go to the English home page' if lang == 'ar' else 'العربية: الصفحة الرئيسية' }}</a></p>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ t('Popular places to start', 'أماكن شائعة للبدء') }}</h2></div>
+    <ul class="az">
+      {% for id, ic, name in [('plan-your-move','route',t('Plan your move','خطّط لانتقالك')),('services','layers',t('Services','الخدمات')),('discover-madinah','map',t('Discover Madinah','اكتشف المدينة')),('stories','book',t('Stories & guides','قصص وأدلة')),('faq','chat',t('Questions','الأسئلة الشائعة')),('contact','mail',t('Contact','التواصل'))] %}
+      <li><a href="{{ url(id) }}"><span class="icon-badge">{{ icon(ic) }}</span><span><b>{{ name }}</b></span>{{ icon('arrow', 'dir-icon') }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

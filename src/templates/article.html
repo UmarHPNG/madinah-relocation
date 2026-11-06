@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "macros.html" import closing with context %}
+{% block content %}
+{% set catname = {'founders': t('Founders\' adventures', 'مغامرات المؤسسين'), 'family': t('Family moves', 'انتقال العائلات'), 'tips': t('Relocation tips', 'نصائح الانتقال')}[a.cat] %}
+<section class="page-hero on-green page-hero--photo">
+  <div class="hero-photo">{{ photo(a.photo, '(max-width: 720px) 100vw, 55vw', True) }}</div>
+  <div class="wrap">
+    <div>
+      <ol class="crumbs"><li><a href="{{ url('index') }}">{{ tr(UI.home) }}</a></li><li><a href="{{ url('stories') }}">{{ t('Stories & guides', 'قصص وأدلة') }}</a></li><li><span aria-current="page">{{ tr(a.title) }}</span></li></ol>
+      <p class="eyebrow" style="color:var(--gold-soft)">{{ catname }}</p>
+      <h1 style="margin-block-start:10px">{{ tr(a.title) }}</h1>
+      <p class="lead">{{ tr(a.stand) }}</p>
+      <p class="article-meta">
+        <span>{{ icon('user') }}{{ tr(a.author) }}</span>
+        <span>{{ icon('clock') }}{{ a.minutes }} {{ t('min read', 'دقائق قراءة') }}</span>
+        <span>{{ icon('calendar') }}{{ t('Reviewed', 'رُوجع') }} {{ tr(REVIEWED) }}</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="article-body">
+      {% for kind, text in a.body %}
+        {% if kind == 'h' %}<h2>{{ tr(text) }}</h2>
+        {% elif kind == 'pull' %}<blockquote class="pull">{{ tr(text) }}</blockquote>
+        {% else %}<p>{{ tr(text) }}</p>{% endif %}
+      {% endfor %}
+      {% if a.note %}<p class="notice">{{ icon('mic') }}<span>{{ tr(a.note) }}</span></p>{% endif %}
+      <aside class="card" aria-labelledby="take-t">
+        <h2 id="take-t" style="margin:0 0 14px;font-size:var(--step-2)">{{ t('Practical takeaways', 'خلاصات عملية') }}</h2>
+        <ul class="ticks">{% for k in a.takeaways %}<li>{{ icon('check') }}<span>{{ tr(k) }}</span></li>{% endfor %}</ul>
+      </aside>
+      <div>
+        <h2 style="font-size:var(--step-2)">{{ t('Services mentioned', 'خدمات ذات صلة') }}</h2>
+        <ul class="az" style="grid-template-columns:1fr;margin-block-start:14px">
+          {% for slug in a.related %}{% set r = SERVICE_BY_SLUG[slug] %}
+          <li><a href="{{ url('services/' ~ slug) }}"><span class="icon-badge">{{ icon(r.icon) }}</span><span><b>{{ tr(r.name) }}</b></span>{{ icon('arrow', 'dir-icon') }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="share-row">
+        <button type="button" class="btn btn--line" data-share data-done="{{ t('Link copied', 'تم نسخ الرابط') }}">{{ icon('chat') }}{{ t('Share this story', 'شارك هذه القصة') }}</button>
+        <a class="link-arrow" href="{{ url('stories') }}">{{ t('All stories & guides', 'كل القصص والأدلة') }}{{ icon('arrow', 'dir-icon') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand2" aria-labelledby="more-t">
+  <div class="wrap">
+    <div class="section-head"><h2 id="more-t">{{ t('Read next', 'اقرأ أيضًا') }}</h2></div>
+    <div class="grid grid-3" style="row-gap:32px">
+      {% for o in ARTICLES if o.slug != a.slug %}{% if loop.index <= 3 %}
+      <a class="card-link" href="{{ url('stories/' ~ o.slug) }}">
+        <div class="frame frame--photo" style="--ar: 4 / 3">{{ photo(o.photo, '(max-width: 720px) 100vw, 33vw') }}</div>
+        <h3 style="margin-block-start:14px;font:600 var(--step-1)/1.3 var(--f-display);color:var(--green)">{{ tr(o.title) }}</h3>
+        <p class="small muted" style="margin-block-start:6px">{{ o.minutes }} {{ t('min read', 'دقائق قراءة') }}</p>
+      </a>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ closing(t('Your story can begin with a conversation.', 'قد تبدأ قصتك بمحادثة.'), t('Tell us what brings you to Madinah, and we\'ll help you write the next chapter.', 'أخبرنا ما الذي يأتي بك إلى المدينة، وسنساعدك على كتابة الفصل التالي.'), tr(CTA_PLAN), 'plan-your-move', 'street-sunrise') }}
+{% endblock %}

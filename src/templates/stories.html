@@ -11,9 +11,9 @@
   ('mohsin', 'founders', t('From London to a Life in Madinah', 'من لندن إلى حياة في المدينة'), 'real', 'hills', 'frame--sand'),
   ('home', 'everyday', t('What Does \'Home\' Mean?', 'ماذا يعني «البيت»؟'), 'real', 'home', 'frame--gold'),
   ('introductions', 'founders', t('Our Favourite First Introductions', 'تعريفاتنا الأولى المفضّلة'), 'real', 'path', 'frame--sand'),
-  ('first-30-days', 'tips', t('A Newcomer\'s First 30 Days', 'أول ٣٠ يومًا لقادم جديد'), 'scenario', 'city', ''),
-  ('moving-a-family', 'family', t('Moving a Family Internationally', 'نقل عائلة إلى بلد آخر'), 'scenario', 'hills', 'frame--gold'),
-  ('real-cost', 'tips', t('The Real Cost of Setting Up a Home', 'التكلفة الحقيقية لتأسيس منزل'), 'scenario', 'home', 'frame--dusk'),
+  ('first-30-days', 'tips', t('A Newcomer\'s First 30 Days', 'أول ٣٠ يومًا لقادم جديد'), 'guide', 'city', ''),
+  ('moving-a-family', 'family', t('Moving a Family Internationally', 'نقل عائلة إلى بلد آخر'), 'guide', 'hills', 'frame--gold'),
+  ('real-cost', 'tips', t('The Real Cost of Setting Up a Home', 'التكلفة الحقيقية لتأسيس منزل'), 'guide', 'home', 'frame--dusk'),
   ('what-we-learned', 'founders', t('What We Learned Helping Others Settle', 'ما تعلّمناه من مساعدة الآخرين على الاستقرار'), 'real', 'path', ''),
 ] %}
 <section class="section" data-filter aria-labelledby="st-t">
@@ -25,12 +25,16 @@
     </div>
     <div class="grid grid-3" style="row-gap:40px">
       {% for id, cat, h, kind, art, v in posts %}
-      <article id="{{ id }}" data-item data-cat="{{ cat }}">
-        {{ frame('', '', art, '4 / 3', '', False, {'founders':'tea-friends','ahmed':'minarets','mohsin':'corniche','home':'coffee-cups','introductions':'coffee-offer','first-30-days':'historic-facade','moving-a-family':'kids-boxes','real-cost':'living-room','what-we-learned':'street-sunrise'}[id]) }}
+      {% set aslug = CARD_ARTICLE.get(id) %}
+      <article id="{{ id }}" data-item data-cat="{{ cat }}"{% if aslug %} class="story-card"{% endif %}>
+      {% if aslug %}<a class="card-link" href="{{ url('stories/' ~ aslug) }}">{% endif %}
+        {{ frame('', '', art, '4 / 3', '', False, {'founders':'tea-friends','ahmed':'wm-iu-gate','mohsin':'corniche','home':'coffee-cups','introductions':'coffee-offer','first-30-days':'historic-facade','moving-a-family':'kids-boxes','real-cost':'living-room','what-we-learned':'street-sunrise'}[id]) }}
         <p style="margin-block:14px 6px;display:flex;gap:6px;flex-wrap:wrap">
-          {% if kind == 'real' %}<span class="pill">{{ t('Founders\' story', 'قصة المؤسسين') if cat == 'founders' else t('Real story', 'قصة حقيقية') }}</span>{% else %}<span class="pill pill--stone">{{ t('Editorial scenario', 'سيناريو تحريري') }}</span>{% endif %}
+          {% if kind == 'real' %}<span class="pill">{{ t('Founders\' story', 'قصة المؤسسين') if cat == 'founders' else t('Real story', 'قصة حقيقية') }}</span>{% else %}<span class="pill pill--stone">{{ t('Practical guide', 'دليل عملي') }}</span>{% endif %}
+          {% if aslug %}<span class="pill pill--stone">{{ icon('clock') }} {{ ARTICLE_BY_SLUG[aslug].minutes }} {{ t('min read', 'دقائق قراءة') }}</span>{% else %}<span class="pill pill--stone">{{ t('Coming soon', 'قريبًا') }}</span>{% endif %}
         </p>
         <h3 style="font:600 var(--step-2)/1.25 var(--f-display);color:var(--green)">{{ h }}</h3>
+        {% if aslug %}<p class="muted" style="margin-block-start:8px">{{ tr(ARTICLE_BY_SLUG[aslug].stand) }}</p></a>{% endif %}
       </article>
       {% endfor %}
     </div>

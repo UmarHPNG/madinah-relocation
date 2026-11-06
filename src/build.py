@@ -9,6 +9,7 @@ from markupsafe import Markup
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(os.path.dirname(ROOT), "dist")
+SITE = "https://madinah-relocation.vercel.app"
 
 import sys; sys.path.insert(0, ROOT)
 from icons import icon as _icon, logo_mark as _logo, PATH_ART, FRAME_ART
@@ -16,6 +17,8 @@ from content.common import *  # noqa
 from content.services import SERVICES, SERVICE_BY_SLUG, CATS, PACKAGES
 from content.journeys import JOURNEYS, JOURNEY_BY_SLUG, REASONS
 from content.photos import PHOTOS, img_tag
+from content.articles import ARTICLES, ARTICLE_BY_SLUG, CARD_ARTICLE
+from content.guides import GUIDES, GUIDE_BY_SLUG, REVIEWED
 
 # ---------- shared data ----------
 STEPS = [
@@ -96,6 +99,8 @@ page("index", "index.html", L("Madinah Relocation — Your New Life in Madinah S
      L("Personal, professionally managed relocation and integration support for people making Madinah their home.", "دعم شخصي ومُدار باحترافية للانتقال والاندماج لمن يريد أن يجعل المدينة بيته."))
 page("our-story", "our-story.html", L("Our story", "قصتنا"), L("Two friends, two journeys, one city: how Madinah Relocation began.", "صديقان ورحلتان ومدينة واحدة: كيف بدأت Madinah Relocation."))
 page("discover-madinah", "discover.html", L("Discover Madinah", "اكتشف المدينة"), L("Madinah beyond the postcards: neighbourhoods, seasons, costs, culture and family life.", "المدينة بعيدًا عن الصور التقليدية: الأحياء والمواسم والتكاليف والثقافة وحياة العائلة."), "why")
+for g in GUIDES:
+    page("discover-madinah/" + g["slug"], "guide.html", g["name"], g["card"], "why", g=g)
 page("why-madinah", "why.html", L("Why move to Madinah", "لماذا تنتقل إلى المدينة"), L("Seven reasons people move to Madinah, with honest eligibility caveats.", "سبعة أسباب لانتقال الناس إلى المدينة، مع تنبيهات صريحة حول الأهلية."), "why")
 for j in JOURNEYS:
     page(j["slug"], "journey.html", j["name"], j["opener"], "why", j=j)
@@ -109,6 +114,8 @@ page("living-in-madinah", "living.html", L("Living in Madinah", "العيش في
 page("community", "community.html", L("Community & events", "المجتمع والفعاليات"), L("The Madinah Buddy programme, clubs, language exchanges and events.", "برنامج رفيق المدينة والأندية والتبادل اللغوي والفعاليات."), "living")
 page("partners", "partners.html", L("Partners", "الشركاء"), L("Verified professional partners and how to become one.", "شركاء مهنيون موثّقون، وكيف تصبح شريكًا."), "living")
 page("stories", "stories.html", L("Stories & guides", "قصص وأدلة"), L("Every journey to Madinah has a story: founders' adventures, family moves and practical guides.", "لكل رحلة إلى المدينة قصة: مغامرات المؤسسين وانتقال العائلات وأدلة عملية."))
+for a in ARTICLES:
+    page("stories/" + a["slug"], "article.html", a["title"], a["stand"], None, a=a)
 page("plan-your-move", "plan.html", L("Plan your move", "خطّط لانتقالك"), L("Tell us your story in six steps and receive a relocation assessment and quote request.", "أخبرنا قصتك في ست خطوات لتحصل على تقييم للانتقال وطلب عرض سعر."), "services")
 page("my-relocation", "portal.html", L("My relocation", "رحلة انتقالي"), L("Your secure customer portal: timeline, tasks, documents, quotes and messages.", "بوابتك الآمنة: الجدول الزمني والمهام والمستندات وعروض الأسعار والرسائل."))
 page("contact", "contact.html", L("Contact & live support", "التواصل والدعم المباشر"), L("Book a consultation or send us a message.", "احجز استشارة أو أرسل لنا رسالة."))
@@ -121,7 +128,11 @@ PAGE_IDS = {p["id"] for p in PAGES}
 def out_path(pid, lang):
     return ("ar/" if lang == "ar" else "") + pid + ".html"
 
-def make_url(cur_path):
+def clean(path):
+    u = "/" + path[:-5]
+    return {"/index": "/", "/ar/index": "/ar"}.get(u, u)
+
+def make_url(cur_path, absolute=False):
     lang = "ar" if cur_path.startswith("ar/") else "en"
     cur_dir = posixpath.dirname(cur_path) or "."
     def url(target):
@@ -132,7 +143,7 @@ def make_url(cur_path):
             if target not in PAGE_IDS:
                 raise ValueError(f"broken link: {target} from {cur_path}")
             dest = out_path(target, lang)
-        rel = posixpath.relpath(dest, cur_dir)
+        rel = ("/" + dest) if absolute else posixpath.relpath(dest, cur_dir)
         return rel + ("#" + frag if frag else "")
     return url
 
@@ -156,12 +167,14 @@ def build():
                 PATH_ART=Markup(PATH_ART), FRAME_ART={k: Markup(v) for k, v in FRAME_ART.items()},
                 alt_rel=posixpath.relpath(out_path(p["id"], other), posixpath.dirname(path) or "."),
                 alt_en="/" + out_path(p["id"], "en"), alt_ar="/" + out_path(p["id"], "ar"),
-                year=datetime.date.today().year,
+                year=datetime.date.today().year, SITE=SITE,
+                canonical=SITE + clean(path), alt_en_abs=SITE + clean(out_path(p["id"], "en")), alt_ar_abs=SITE + clean(out_path(p["id"], "ar")),
+                og_image=SITE + "/assets/og-" + lang + ".jpg", og_type="article" if p["id"].startswith(("stories/", "discover-madinah/")) else "website",
                 BRAND=BRAND, PROMISE=PROMISE, UI=UI, NAV=NAV, NAV_LINKS=NAV_LINKS, FOOTER=FOOTER,
                 CTA_START=CTA_START, CTA_ADVISER=CTA_ADVISER, CTA_BOOK=CTA_BOOK, CTA_PLAN=CTA_PLAN,
                 SERVICES=SERVICES, SERVICE_BY_SLUG=SERVICE_BY_SLUG, CATS=CATS, PACKAGES=PACKAGES,
                 JOURNEYS=JOURNEYS, JOURNEY_BY_SLUG=JOURNEY_BY_SLUG, REASONS=REASONS,
-                STEPS=STEPS, HOME_SERVICES=HOME_SERVICES, RESOURCES=RESOURCES, MAP=MAP, L=L,
+                STEPS=STEPS, GUIDES=GUIDES, ARTICLES=ARTICLES, ARTICLE_BY_SLUG=ARTICLE_BY_SLUG, CARD_ARTICLE=CARD_ARTICLE, GUIDE_BY_SLUG=GUIDE_BY_SLUG, REVIEWED=REVIEWED, HOME_SERVICES=HOME_SERVICES, RESOURCES=RESOURCES, MAP=MAP, L=L,
             )
             rel_assets = url('assets/site.css')[:-len('site.css')]
             ctx['photo'] = lambda key, sizes="(max-width: 720px) 100vw, 50vw", eager=False, cls="", lang=lang, ra=rel_assets: Markup(img_tag(key, lang, ra, sizes, eager, cls))
@@ -172,6 +185,52 @@ def build():
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             with open(dest, "w", encoding="utf-8") as fh: fh.write(html)
             count += 1
+    # 404 page (absolute links, served at any depth)
+    for lang in ("en", "ar"):
+        path = out_path("404", lang)
+        url = make_url(path, absolute=True)
+        p404 = dict(id="404", title=L("Page not found", "الصفحة غير موجودة"), desc=L("We couldn't find that page.", "لم نجد هذه الصفحة."), group=None)
+        tr = lambda d, lang=lang: d[lang] if isinstance(d, dict) and lang in d else d
+        t = lambda en, ar, lang=lang: ar if lang == "ar" else en
+        ctx = dict(lang=lang, dir="rtl" if lang == "ar" else "ltr", page_id="404", group=None, title=tr(p404["title"]), description=tr(p404["desc"]),
+                   is_home=False, url=url, tr=tr, t=t, icon=lambda *a, **k: Markup(_icon(*a, **k)), logo_mark=lambda *a: Markup(_logo(*a)),
+                   PATH_ART=Markup(PATH_ART), FRAME_ART={k: Markup(v) for k, v in FRAME_ART.items()},
+                   alt_rel="/ar" if lang == "en" else "/", alt_en="/", alt_ar="/ar", year=datetime.date.today().year, SITE=SITE,
+                   canonical=None, alt_en_abs=None, alt_ar_abs=None, og_image=SITE + "/assets/og-" + lang + ".jpg", og_type="website", noindex=True,
+                   BRAND=BRAND, PROMISE=PROMISE, UI=UI, NAV=NAV, NAV_LINKS=NAV_LINKS, FOOTER=FOOTER,
+                   CTA_START=CTA_START, CTA_ADVISER=CTA_ADVISER, CTA_BOOK=CTA_BOOK, CTA_PLAN=CTA_PLAN, SERVICE_BY_SLUG=SERVICE_BY_SLUG,
+                   GUIDES=GUIDES, GUIDE_BY_SLUG=GUIDE_BY_SLUG, L=L, PHOTOS=PHOTOS)
+        ctx['photo'] = lambda key, sizes="100vw", eager=False, cls="", lang=lang: Markup(img_tag(key, lang, "/assets/", sizes, eager, cls))
+        html = env.get_template("404.html").render(**ctx)
+        with open(os.path.join(DIST, path), "w", encoding="utf-8") as fh: fh.write(html)
+    # sitemap + robots
+    today = datetime.date.today().isoformat()
+    rows = []
+    for p in PAGES:
+        if p["id"] == "my-relocation": continue
+        for lang in ("en", "ar"):
+            loc = SITE + clean(out_path(p["id"], lang))
+            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE + clean(out_path(p["id"], l))}"/>' for l in ("en", "ar"))
+            alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE + clean(out_path(p["id"], "en"))}"/>'
+            rows.append(f"<url><loc>{loc}</loc><lastmod>{today}</lastmod>{alts}</url>")
+    with open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8") as fh:
+        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
+    with open(os.path.join(DIST, "robots.txt"), "w") as fh:
+        fh.write(f"User-agent: *\nAllow: /\nDisallow: /my-relocation\nDisallow: /ar/my-relocation\n\nSitemap: {SITE}/sitemap.xml\n")
+    # search index per language
+    sect = dict(why=L("Why Madinah", "لماذا المدينة"), services=L("Services", "الخدمات"), living=L("Living", "المعيشة"))
+    for lang in ("en", "ar"):
+        idx = []
+        for p in PAGES:
+            tr = lambda d: d[lang] if isinstance(d, dict) and lang in d else d
+            u = "/" + out_path(p["id"], lang)[:-5]
+            u = {"/index": "/", "/ar/index": "/ar"}.get(u, u)
+            kind = "Guide" if p["id"].startswith("discover-madinah/") else "Story" if p["id"].startswith("stories/") else "Service" if p["id"].startswith("services/") else None
+            kind_ar = {"Guide": "دليل", "Story": "قصة", "Service": "خدمة"}.get(kind)
+            label = (kind_ar if lang == "ar" else kind) if kind else (tr(sect[p["group"]]) if p["group"] in sect else "")
+            idx.append(dict(t=tr(p["title"]), d=tr(p["desc"]), u=u, k=label))
+        with open(os.path.join(DIST, "assets", f"search-{lang}.json"), "w", encoding="utf-8") as fh:
+            json.dump(idx, fh, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(DIST, "vercel.json"), "w") as fh:
         json.dump({"cleanUrls": True, "trailingSlash": False}, fh, indent=2)
     print(f"built {count} pages -> {DIST}")

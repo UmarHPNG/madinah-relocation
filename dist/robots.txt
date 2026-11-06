@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /my-relocation
+Disallow: /ar/my-relocation
+
+Sitemap: https://madinah-relocation.vercel.app/sitemap.xml

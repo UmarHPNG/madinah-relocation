@@ -81,7 +81,7 @@
         <div class="stack">
           <h3 style="font:600 var(--step-2)/1.2 var(--f-display);color:var(--green)">{{ name }}</h3>
           <ul class="ticks">{% for f in facts %}<li>{{ icon('check') }}<span>{{ f }}</span></li>{% endfor %}</ul>
-          <a class="link-arrow" href="{{ url('stories') }}#founders">{{ cta }}{{ icon('arrow', 'dir-icon') }}</a>
+          <a class="link-arrow" href="{{ url('stories/' ~ ('ahmeds-nine-years-in-madinah' if loop.first else 'from-london-to-a-life-in-madinah')) }}">{{ cta }}{{ icon('arrow', 'dir-icon') }}</a>
         </div>
       </article>
       {% endfor %}

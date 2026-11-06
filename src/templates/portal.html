@@ -19,7 +19,7 @@
       <p class="small muted"><span class="pill pill--stone">{{ t('Preview with an example case', 'معاينة بحالة مثال') }}</span></p>
       <div class="portal" data-module="portal">
         <aside aria-label="{{ t('Portal sections', 'أقسام البوابة') }}">
-          {% for id, ic, n in [('timeline','route',t('Timeline','الجدول الزمني')),('tasks','check',t('Tasks','المهام')),('docs','lock',t('Document vault','خزنة المستندات')),('quotes','receipt',t('Quotes & invoices','العروض والفواتير')),('msgs','chat',t('Messages','الرسائل'))] %}
+          {% for id, ic, n in [('timeline','route',t('Timeline','الجدول الزمني')),('tasks','check',t('Tasks','المهام')),('docs','lock',t('Document vault','خزنة المستندات')),('appts','calendar',t('Appointments','المواعيد')),('ship','ship',t('Shipping','الشحن')),('lists','star',t('Shortlists','القوائم المختصرة')),('quotes','receipt',t('Quotes & invoices','العروض والفواتير')),('msgs','chat',t('Messages','الرسائل')),('after','sparkle',t('Aftercare','ما بعد الانتقال'))] %}
           <a href="#{{ id }}" data-go="{{ id }}" aria-current="{{ 'true' if loop.first else 'false' }}">{{ icon(ic) }}{{ n }}</a>
           {% endfor %}
         </aside>
@@ -29,7 +29,7 @@
             <span class="pill">{{ icon('user') }} {{ t('Your adviser', 'مستشارك') }}</span>
           </div>
           <div data-view="timeline">
-            <div class="status-track" aria-label="{{ t('Case status', 'حالة الملف') }}">
+            <div class="status-track" tabindex="0" role="group" aria-label="{{ t('Case status', 'حالة الملف') }}">
               {% set st = [t('New','جديدة'),t('Contacted','تم التواصل'),t('Assessment','التقييم'),t('Eligibility review','مراجعة الأهلية'),t('Quoted','تم التسعير'),t('Accepted','مقبولة'),t('Preparation','التحضير'),t('In transit','في الطريق'),t('Arrived','الوصول'),t('Settling','الاستقرار'),t('Completed','مكتملة'),t('Aftercare','ما بعد الانتقال')] %}
               {% for s in st %}<span class="{{ 'done' if loop.index < 7 else ('now' if loop.index == 7 else '') }}"{% if loop.index == 7 %} aria-current="step"{% endif %}>{{ s }}</span>{% endfor %}
             </div>
@@ -48,6 +48,25 @@
             <li>{{ icon('lock') }}<span>{{ t('Passports (4)', 'جوازات السفر (٤)') }}</span><span class="pill">{{ t('Restricted', 'مقيّدة') }}</span></li>
             <li>{{ icon('file') }}<span>{{ t('School records', 'السجلات المدرسية') }}</span><span class="pill">{{ t('Shared with education coordinator', 'مشاركة مع منسّق التعليم') }}</span></li>
           </ul><p class="small muted" style="margin-block-start:10px">{{ t('Every view is logged. Documents follow a retention and deletion schedule.', 'تُسجَّل كل عملية اطلاع، وتخضع المستندات لجدول احتفاظ وحذف.') }}</p></div>
+          <div data-view="appts" hidden><ul class="task-list">
+            <li>{{ icon('video') }}<span>{{ t('Planning call with your adviser', 'مكالمة تخطيط مع مستشارك') }}</span><span class="pill">{{ t('Video', 'فيديو') }}</span></li>
+            <li>{{ icon('school') }}<span>{{ t('School tours (two schools)', 'جولات مدرسية (مدرستان)') }}</span><span class="pill pill--gold">{{ t('Awaiting your time', 'بانتظار موعدك') }}</span></li>
+            <li>{{ icon('key') }}<span>{{ t('Home viewings', 'معاينة المنازل') }}</span><span class="pill pill--stone">{{ t('After arrival', 'بعد الوصول') }}</span></li>
+          </ul><p class="small muted" style="margin-block-start:10px">{{ t('Reminders arrive by email, and by WhatsApp if you opt in.', 'تصلك التذكيرات عبر البريد، وعبر واتساب إن اخترت ذلك.') }}</p></div>
+          <div data-view="ship" hidden>
+            <div class="status-track" tabindex="0" role="group" aria-label="{{ t('Shipping milestones', 'مراحل الشحن') }}">
+              {% for s in [t('Survey','المعاينة'),t('Packing','التغليف'),t('Departed','المغادرة'),t('At sea','في البحر'),t('Customs','الجمارك'),t('Delivered','التسليم')] %}<span class="{{ 'done' if loop.index < 2 else ('now' if loop.index == 2 else '') }}"{% if loop.index == 2 %} aria-current="step"{% endif %}>{{ s }}</span>{% endfor %}
+            </div>
+            <p class="small muted" style="margin-block-start:12px">{{ t('Milestones update as your shipping partner reports them, with the documents customs needs listed at each stage.', 'تتحدّث المراحل حين يبلغ عنها شريك الشحن، مع قائمة بالمستندات التي تحتاجها الجمارك في كل مرحلة.') }}</p>
+          </div>
+          <div data-view="lists" hidden><ul class="task-list">
+            <li>{{ icon('home') }}<span>{{ t('Homes: 3 shortlisted, 1 viewing requested', 'المنازل: ٣ في القائمة، وطلب معاينة واحد') }}</span><span class="pill">{{ t('Verified listings', 'عروض موثّقة') }}</span></li>
+            <li>{{ icon('school') }}<span>{{ t('Schools: 2 shortlisted for ages 6 and 11', 'المدارس: مدرستان لعمر ٦ و١١') }}</span><span class="pill pill--stone">{{ t('Waiting on you', 'بانتظارك') }}</span></li>
+          </ul></div>
+          <div data-view="after" hidden><ul class="task-list">
+            <li>{{ icon('users') }}<span>{{ t('30-day check-in with your Buddy', 'متابعة الثلاثين يومًا مع رفيقك') }}</span><span class="pill pill--stone">{{ t('Scheduled', 'مجدولة') }}</span></li>
+            <li>{{ icon('star') }}<span>{{ t('Aftercare survey: how settled do you feel?', 'استبيان ما بعد الانتقال: إلى أي حد تشعر بالاستقرار؟') }}</span><span class="pill pill--gold">{{ t('Two minutes', 'دقيقتان') }}</span></li>
+          </ul></div>
           <div data-view="quotes" hidden><ul class="task-list">
             <li>{{ icon('receipt') }}<span>{{ t('Coordination fee', 'رسوم التنسيق') }}</span><span class="pill">{{ t('Company fee', 'رسوم الشركة') }}</span></li>
             <li>{{ icon('ship') }}<span>{{ t('Freight', 'الشحن') }}</span><span class="pill pill--stone">{{ t('Third-party', 'طرف آخر') }}</span></li>

@@ -205,6 +205,14 @@
       $('[data-done]', wiz).hidden = false;
       $('[data-done] h2', wiz).focus();
       navItems.forEach((n) => { n.classList.add('done'); n.removeAttribute('aria-current'); });
+      // personalise the first checklist from the answers
+      const fd = new FormData(form);
+      const facts = new Set();
+      for (const [k, v] of fd.entries()) facts.add(k + ':' + v);
+      $$('[data-when]', wiz).forEach((li) => {
+        const w = li.dataset.when.split(' ');
+        li.hidden = !(w.includes('all') || w.some((c) => facts.has(c)));
+      });
       store.set('mini', null);
     });
     render();
@@ -288,5 +296,61 @@
       links.forEach((x) => x.setAttribute('aria-current', String(x === a)));
       $$('[data-view]', p).forEach((v) => (v.hidden = v.dataset.view !== a.dataset.go));
     }));
+  });
+})();
+
+/* share button on articles: native share sheet where available, otherwise copy link */
+document.querySelectorAll('[data-share]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const data = { title: document.title, url: location.href };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(location.href);
+      const label = btn.lastChild; const prev = label.textContent;
+      label.textContent = btn.dataset.done;
+      setTimeout(() => { label.textContent = prev; }, 2000);
+    } catch (e) { /* user cancelled the share sheet */ }
+  });
+});
+
+/* site search: loads a small per-language index on first open */
+(() => {
+  const dlg = document.querySelector('[data-index]');
+  if (!dlg) return;
+  const input = dlg.querySelector('[data-search-input]');
+  const list = dlg.querySelector('[data-search-results]');
+  const empty = dlg.querySelector('[data-search-empty]');
+  const hints = dlg.querySelector('[data-search-hints]');
+  let index = null;
+  const norm = (s) => (s || '').toLowerCase().normalize('NFKD').replace(/[ً-ٰٟ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+  const load = async () => { if (!index) { try { index = await (await fetch(dlg.dataset.index)).json(); } catch (e) { index = []; } } };
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const run = () => {
+    const q = norm(input.value.trim());
+    hints.hidden = !!q;
+    if (!q || !index) { list.innerHTML = ''; empty.hidden = true; return; }
+    const words = q.split(/\s+/);
+    const hits = index.map((p) => {
+      const t = norm(p.t), d = norm(p.d);
+      let score = 0;
+      for (const w of words) { if (t.includes(w)) score += 3; else if (d.includes(w)) score += 1; else return null; }
+      return { p, score };
+    }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 12);
+    list.innerHTML = hits.map(({ p }) => `<li><a href="${p.u}">${p.k ? `<small>${esc(p.k)}</small>` : ''}<b>${esc(p.t)}</b><span>${esc(p.d)}</span></a></li>`).join('');
+    empty.hidden = hits.length > 0;
+  };
+  document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', async () => {
+    document.getElementById('drawer')?.open && document.getElementById('drawer').close();
+    dlg.showModal(); input.focus(); await load(); run();
+  }));
+  dlg.querySelector('[data-search-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  input.addEventListener('input', run);
+  dlg.querySelectorAll('[data-search-q]').forEach((c) => c.addEventListener('click', () => { input.value = c.dataset.searchQ; run(); input.focus(); }));
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); list.querySelector('a')?.click(); } });
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !dlg.open && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+      e.preventDefault(); document.querySelector('[data-search-open]').click();
+    }
   });
 })();

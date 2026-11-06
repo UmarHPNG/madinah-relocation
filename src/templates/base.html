@@ -8,13 +8,31 @@
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
 <meta name="theme-color" content="#064E3B">
-<link rel="alternate" hreflang="en" href="{{ alt_en }}">
-<link rel="alternate" hreflang="ar" href="{{ alt_ar }}">
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" hreflang="en" href="{{ alt_en_abs }}">
+<link rel="alternate" hreflang="ar" href="{{ alt_ar_abs }}">
+<link rel="alternate" hreflang="x-default" href="{{ alt_en_abs }}">{% endif %}
+<link rel="icon" href="{{ url('assets/favicon.svg') }}" type="image/svg+xml">
+<link rel="icon" href="{{ url('assets/favicon-32.png') }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ url('assets/apple-touch-icon.png') }}">
+<meta property="og:site_name" content="Madinah Relocation">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+{% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{ 'ar_SA' if lang == 'ar' else 'en_GB' }}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{{ url('assets/fonts/playfair-display-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ url('assets/fonts/montserrat-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ url('assets/fonts.css') }}">
 <link rel="stylesheet" href="{{ url('assets/site.css') }}">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Madinah Relocation","slogan":"A Personal Welcome. A Professional Commitment.","areaServed":"Madinah, Saudi Arabia"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Madinah Relocation","slogan":"A Personal Welcome. A Professional Commitment.","url":"{{ SITE }}/","logo":"{{ SITE }}/assets/icon-512.png","image":"{{ SITE }}/assets/og-en.jpg","areaServed":{"@type":"City","name":"Madinah","containedInPlace":{"@type":"Country","name":"Saudi Arabia"}},"availableLanguage":["English","Arabic"],"founder":[{"@type":"Person","name":"Ahmed Kurtagic"},{"@type":"Person","name":"Mohsin Tutla"}]}</script>
+{% if a is defined and a %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Article","headline":tr(a.title),"description":tr(a.stand),"inLanguage":lang,"image":SITE ~ "/assets/og-" ~ lang ~ ".jpg","author":{"@type":"Organization","name":"Madinah Relocation"},"publisher":{"@type":"Organization","name":"Madinah Relocation","logo":{"@type":"ImageObject","url":SITE ~ "/assets/icon-512.png"}},"mainEntityOfPage":canonical}|tojson }}</script>{% endif %}
+{% if g is defined and g %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Article","headline":tr(g.name) ~ " — " ~ t("Discover Madinah", "اكتشف المدينة"),"description":tr(g.lead),"inLanguage":lang,"author":{"@type":"Organization","name":"Madinah Relocation"},"mainEntityOfPage":canonical}|tojson }}</script>{% endif %}
 </head>
 <body data-page="{{ page_id }}">
 <a class="skip" href="#main">{{ tr(UI.skip) }}</a>
@@ -35,6 +53,7 @@
       {% endfor %}
     </nav>
     <div class="nav-tools">
+      <button class="icon-btn" type="button" aria-label="{{ t('Search the site', 'ابحث في الموقع') }}" aria-haspopup="dialog" aria-controls="search" data-search-open>{{ icon('search') }}</button>
       <a class="lang-link" href="{{ alt_rel }}" hreflang="{{ 'ar' if lang == 'en' else 'en' }}" lang="{{ 'ar' if lang == 'en' else 'en' }}" title="{{ tr(UI.lang_name) }}"><span lang="{{ 'ar' if lang == 'en' else 'en' }}">{{ tr(UI.lang_label) }}</span></a>
       <a class="btn btn--line btn--sm on-dark" href="{{ url('contact') }}#book">{{ tr(CTA_ADVISER) }}</a>
       <a class="btn btn--sm" href="{{ url('plan-your-move') }}">{{ tr(CTA_START) }}</a>
@@ -58,6 +77,23 @@
   </div>
   {% endfor %}
 </header>
+
+<dialog class="search-dialog" id="search" aria-label="{{ t('Search the site', 'ابحث في الموقع') }}" data-index="{{ url('assets/search-' ~ lang ~ '.json') }}">
+  <form method="dialog" class="search-box" role="search">
+    {{ icon('search') }}
+    <label class="sr-only" for="site-q">{{ t('Search the site', 'ابحث في الموقع') }}</label>
+    <input id="site-q" type="search" autocomplete="off" placeholder="{{ t('Search guides, services and stories', 'ابحث في الأدلة والخدمات والقصص') }}" data-search-input>
+    <button class="icon-btn icon-btn--ink" type="button" aria-label="{{ tr(UI.close) }}" data-search-close>{{ icon('close') }}</button>
+  </form>
+  <div class="search-results" aria-live="polite">
+    <ul data-search-results></ul>
+    <p class="small muted" data-search-empty hidden>{{ t('Nothing matches that yet. Try a broader word, or ask an adviser.', 'لا توجد نتائج مطابقة. جرّب كلمة أعم، أو اسأل مستشارًا.') }}</p>
+    <div class="search-hints" data-search-hints>
+      <p class="small muted">{{ t('Popular', 'الأكثر بحثًا') }}</p>
+      <div class="chips chips--sand">{% for q in [t('schools','مدارس'), t('residency','إقامة'), t('cost of living','تكاليف المعيشة'), t('transport','التنقّل'), t('shipping','الشحن'), t('healthcare','الرعاية الصحية')] %}<button type="button" class="chip" data-search-q="{{ q }}">{{ q }}</button>{% endfor %}</div>
+    </div>
+  </div>
+</dialog>
 
 <dialog class="drawer" id="drawer" aria-label="{{ tr(UI.menu) }}">
   <div class="drawer-top">

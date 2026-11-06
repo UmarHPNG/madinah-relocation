@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_hero, frame, closing with context %}
+{% block content %}
+{{ page_hero(tr(g.name), tr(g.lead), [('discover-madinah', t('Discover Madinah', 'اكتشف المدينة')), (None, tr(g.name))], False, None, g.photo) }}
+
+<section class="section">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack-l">
+      <p class="eyebrow">{{ t('Why it matters', 'لماذا يهم') }}</p>
+      <p class="lead" style="color:var(--ink)">{{ tr(g.why) }}</p>
+      <p class="small muted">{{ icon('calendar') }} {{ t('Last reviewed', 'آخر مراجعة') }}: {{ tr(REVIEWED) }}</p>
+    </div>
+    <aside class="card guide-facts" aria-labelledby="facts-t">
+      <h2 id="facts-t" style="font-size:var(--step-2);color:var(--green)">{{ t('At a glance', 'في لمحة') }}</h2>
+      <dl>
+        {% for label, val in g.facts %}<div><dt>{{ tr(label) }}</dt><dd>{{ tr(val) }}</dd></div>{% endfor %}
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--sand2" aria-label="{{ tr(g.name) }}">
+  <div class="wrap guide-body">
+    <nav class="guide-toc" aria-label="{{ t('On this page', 'في هذه الصفحة') }}">
+      <p class="eyebrow">{{ t('On this page', 'في هذه الصفحة') }}</p>
+      <ol>{% for h, p in g.sections %}<li><a href="#s{{ loop.index }}">{{ tr(h) }}</a></li>{% endfor %}<li><a href="#tips">{{ t('Tips from residents', 'نصائح من السكان') }}</a></li></ol>
+    </nav>
+    <div class="stack-l guide-text">
+      {% for h, p in g.sections %}
+      <article id="s{{ loop.index }}">
+        <h2>{{ tr(h) }}</h2>
+        <p>{{ tr(p) }}</p>
+      </article>
+      {% endfor %}
+      <article id="tips" class="card">
+        <h2>{{ t('Tips from residents', 'نصائح من السكان') }}</h2>
+        <ul class="ticks">{% for tip in g.tips %}<li>{{ icon('check') }}<span>{{ tr(tip) }}</span></li>{% endfor %}</ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="rel-t">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack-l">
+      <h2 id="rel-t" style="font-size:var(--step-3);color:var(--green)">{{ t('Services that help', 'خدمات تساعدك') }}</h2>
+      <ul class="az" style="grid-template-columns:1fr">
+        {% for slug in g.related %}{% set r = SERVICE_BY_SLUG[slug] %}
+        <li><a href="{{ url('services/' ~ slug) }}"><span class="icon-badge">{{ icon(r.icon) }}</span><span><b>{{ tr(r.name) }}</b><br><span class="small muted">{{ tr(r.short) }}</span></span>{{ icon('arrow', 'dir-icon') }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="stack-l">
+      <h2 style="font-size:var(--step-3);color:var(--green)">{{ t('Keep reading', 'تابع القراءة') }}</h2>
+      <ul class="az" style="grid-template-columns:1fr">
+        {% for slug in g.links %}{% set o = GUIDE_BY_SLUG[slug] %}
+        <li><a href="{{ url('discover-madinah/' ~ slug) }}"><span class="icon-badge">{{ icon(o.icon) }}</span><span><b>{{ tr(o.name) }}</b><br><span class="small muted">{{ tr(o.card) }}</span></span>{{ icon('arrow', 'dir-icon') }}</a></li>
+        {% endfor %}
+      </ul>
+      <div class="notice">{{ icon('book') }}<span><b>{{ t('Official sources', 'مصادر رسمية') }}:</b>
+        {% for name, href in g.sources %}<a href="{{ href }}" rel="noopener" target="_blank">{{ name }}</a>{{ ', ' if not loop.last }}{% endfor %}.
+        {{ t('Rules and fees change: always confirm with the authority before you act.', 'تتغيّر الأنظمة والرسوم: تأكّد دائمًا من الجهة المختصة قبل أن تتصرّف.') }}</span></div>
+    </div>
+  </div>
+</section>
+
+{{ closing(t('Want this mapped to your move?', 'هل تريد ربط هذا بانتقالك؟'), t('An adviser can turn this guide into decisions for your household: area, school, budget and timing.', 'يمكن للمستشار تحويل هذا الدليل إلى قرارات لأسرتك: الحي والمدرسة والميزانية والتوقيت.'), None, 'plan-your-move', 'city-night') }}
+{% endblock %}

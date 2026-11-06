@@ -8,13 +8,26 @@
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
 <meta name="theme-color" content="#064E3B">
-<link rel="alternate" hreflang="en" href="/stories.html">
-<link rel="alternate" hreflang="ar" href="/ar/stories.html">
+<link rel="canonical" href="https://madinah-relocation.vercel.app/ar/stories">
+<link rel="alternate" hreflang="en" href="https://madinah-relocation.vercel.app/stories">
+<link rel="alternate" hreflang="ar" href="https://madinah-relocation.vercel.app/ar/stories">
+<link rel="alternate" hreflang="x-default" href="https://madinah-relocation.vercel.app/stories"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Madinah Relocation">
+<meta property="og:type" content="website">
+<meta property="og:title" content="قصص وأدلة">
+<meta property="og:description" content="لكل رحلة إلى المدينة قصة: مغامرات المؤسسين وانتقال العائلات وأدلة عملية.">
+<meta property="og:url" content="https://madinah-relocation.vercel.app/ar/stories"><meta property="og:image" content="https://madinah-relocation.vercel.app/assets/og-ar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/playfair-display-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Madinah Relocation","slogan":"A Personal Welcome. A Professional Commitment.","areaServed":"Madinah, Saudi Arabia"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Madinah Relocation","slogan":"A Personal Welcome. A Professional Commitment.","url":"https://madinah-relocation.vercel.app/","logo":"https://madinah-relocation.vercel.app/assets/icon-512.png","image":"https://madinah-relocation.vercel.app/assets/og-en.jpg","areaServed":{"@type":"City","name":"Madinah","containedInPlace":{"@type":"Country","name":"Saudi Arabia"}},"availableLanguage":["English","Arabic"],"founder":[{"@type":"Person","name":"Ahmed Kurtagic"},{"@type":"Person","name":"Mohsin Tutla"}]}</script>
 </head>
 <body data-page="stories">
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -39,6 +52,7 @@
       <a href="contact.html">تواصل معنا</a>
     </nav>
     <div class="nav-tools">
+      <button class="icon-btn" type="button" aria-label="ابحث في الموقع" aria-haspopup="dialog" aria-controls="search" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
       <a class="lang-link" href="../stories.html" hreflang="en" lang="en" title="Read this page in English"><span lang="en">English</span></a>
       <a class="btn btn--line btn--sm on-dark" href="contact.html#book">تحدّث إلى مستشار</a>
       <a class="btn btn--sm" href="plan-your-move.html">ابدأ رحلة انتقالي</a>
@@ -104,6 +118,23 @@
   </div>
 </header>
 
+<dialog class="search-dialog" id="search" aria-label="ابحث في الموقع" data-index="../assets/search-ar.json">
+  <form method="dialog" class="search-box" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <label class="sr-only" for="site-q">ابحث في الموقع</label>
+    <input id="site-q" type="search" autocomplete="off" placeholder="ابحث في الأدلة والخدمات والقصص" data-search-input>
+    <button class="icon-btn icon-btn--ink" type="button" aria-label="إغلاق القائمة" data-search-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </form>
+  <div class="search-results" aria-live="polite">
+    <ul data-search-results></ul>
+    <p class="small muted" data-search-empty hidden>لا توجد نتائج مطابقة. جرّب كلمة أعم، أو اسأل مستشارًا.</p>
+    <div class="search-hints" data-search-hints>
+      <p class="small muted">الأكثر بحثًا</p>
+      <div class="chips chips--sand"><button type="button" class="chip" data-search-q="مدارس">مدارس</button><button type="button" class="chip" data-search-q="إقامة">إقامة</button><button type="button" class="chip" data-search-q="تكاليف المعيشة">تكاليف المعيشة</button><button type="button" class="chip" data-search-q="التنقّل">التنقّل</button><button type="button" class="chip" data-search-q="الشحن">الشحن</button><button type="button" class="chip" data-search-q="الرعاية الصحية">الرعاية الصحية</button></div>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="drawer" id="drawer" aria-label="القائمة">
   <div class="drawer-top">
     <a class="brand" href="index.html" aria-label="Madinah Relocation"><svg class="" viewBox="0 0 132 64" aria-hidden="true" focusable="false"><path d="M18 50 C 30 40, 34 10, 52 9 C 68 8, 66 40, 78 41 C 90 42, 94 14, 106 13 C 116 12, 112 38, 114 49" fill="none" stroke="#F8F5ED" stroke-width="9" stroke-linecap="round"/><circle cx="13" cy="54" r="6.5" fill="none" stroke="#C9A253" stroke-width="4"/><circle cx="118" cy="54" r="6.5" fill="none" stroke="#C9A253" stroke-width="4"/></svg><span class="brand-words" aria-hidden="true"><b>Madinah</b><span>RELOCATION</span></span></a>
@@ -154,67 +185,67 @@
       <button type="button" class="chip" data-cat-chip="all" aria-pressed="true">الكل</button>
 <button type="button" class="chip" data-cat-chip="founders" aria-pressed="false">مغامرات المؤسسين</button><button type="button" class="chip" data-cat-chip="family" aria-pressed="false">انتقال العائلات</button><button type="button" class="chip" data-cat-chip="student" aria-pressed="false">رحلات الطلاب</button><button type="button" class="chip" data-cat-chip="pro" aria-pressed="false">رحلات مهنية</button><button type="button" class="chip" data-cat-chip="everyday" aria-pressed="false">المدينة اليومية</button><button type="button" class="chip" data-cat-chip="tips" aria-pressed="false">نصائح الانتقال</button><button type="button" class="chip" data-cat-chip="diaries" aria-pressed="false">يوميات الأحياء</button><button type="button" class="chip" data-cat-chip="video" aria-pressed="false">قصص مصوّرة</button>    </div>
     <div class="grid grid-3" style="row-gap:40px">
-      <article id="founders" data-item data-cat="founders">
-        <div class="frame frame--photo" style="--ar: 4 / 3"><img src="https://images.pexels.com/photos/8100592/pexels-photo-8100592.jpeg?auto=compress&cs=tinysrgb&w=1600" referrerpolicy="no-referrer" srcset="https://images.pexels.com/photos/8100592/pexels-photo-8100592.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/8100592/pexels-photo-8100592.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/8100592/pexels-photo-8100592.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/8100592/pexels-photo-8100592.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 50vw" alt="صديقان يتشاركان الشاي" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+      <article id="founders" data-item data-cat="founders" class="story-card">
+<a class="card-link" href="stories/the-invitation-that-changed-everything.html">        <div class="frame frame--photo" style="--ar: 4 / 3"><img src="https://images.pexels.com/photos/8100592/pexels-photo-8100592.jpeg?auto=compress&cs=tinysrgb&w=1600" referrerpolicy="no-referrer" srcset="https://images.pexels.com/photos/8100592/pexels-photo-8100592.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/8100592/pexels-photo-8100592.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/8100592/pexels-photo-8100592.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/8100592/pexels-photo-8100592.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 50vw" alt="صديقان يتشاركان الشاي" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
 
         <p style="margin-block:14px 6px;display:flex;gap:6px;flex-wrap:wrap">
-<span class="pill">قصة المؤسسين</span>        </p>
+<span class="pill">قصة المؤسسين</span><span class="pill pill--stone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 5 دقائق قراءة</span>        </p>
         <h3 style="font:600 var(--step-2)/1.25 var(--f-display);color:var(--green)">الدعوة التي غيّرت كل شيء</h3>
-      </article>
-      <article id="ahmed" data-item data-cat="founders">
-        <div class="frame frame--photo" style="--ar: 4 / 3"><img src="../assets/img/madinah-minarets-1600.webp" srcset="../assets/img/madinah-minarets-480.webp 480w, ../assets/img/madinah-minarets-960.webp 960w, ../assets/img/madinah-minarets-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="القبة الخضراء والمآذن تحت سماء زرقاء" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+<p class="muted" style="margin-block-start:8px">كيف تحوّلت صداقة وترحيب كريم وسنوات من التجربة إلى Madinah Relocation.</p></a>      </article>
+      <article id="ahmed" data-item data-cat="founders" class="story-card">
+<a class="card-link" href="stories/ahmeds-nine-years-in-madinah.html">        <div class="frame frame--photo" style="--ar: 4 / 3"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Islamic%20University%20of%20Medina%20Main%20Gate.jpg?width=1600" referrerpolicy="no-referrer" srcset="https://commons.wikimedia.org/wiki/Special:FilePath/Islamic%20University%20of%20Medina%20Main%20Gate.jpg?width=640 640w, https://commons.wikimedia.org/wiki/Special:FilePath/Islamic%20University%20of%20Medina%20Main%20Gate.jpg?width=1024 1024w, https://commons.wikimedia.org/wiki/Special:FilePath/Islamic%20University%20of%20Medina%20Main%20Gate.jpg?width=1600 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="البوابة الرئيسية للجامعة الإسلامية بالمدينة المنورة" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
 
         <p style="margin-block:14px 6px;display:flex;gap:6px;flex-wrap:wrap">
-<span class="pill">قصة المؤسسين</span>        </p>
+<span class="pill">قصة المؤسسين</span><span class="pill pill--stone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 3 دقائق قراءة</span>        </p>
         <h3 style="font:600 var(--step-2)/1.25 var(--f-display);color:var(--green)">سنوات أحمد التسع في المدينة</h3>
-      </article>
-      <article id="mohsin" data-item data-cat="founders">
-        <div class="frame frame--photo" style="--ar: 4 / 3"><img src="../assets/img/jeddah-corniche-1600.webp" srcset="../assets/img/jeddah-corniche-480.webp 480w, ../assets/img/jeddah-corniche-960.webp 960w, ../assets/img/jeddah-corniche-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="ممشى سعودي على الواجهة البحرية تحفّه النخيل" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+<p class="muted" style="margin-block-start:8px">من طالب في الجامعة الإسلامية إلى أب لأسرة صغيرة: التجربة التي يقوم عليها نهجنا.</p></a>      </article>
+      <article id="mohsin" data-item data-cat="founders" class="story-card">
+<a class="card-link" href="stories/from-london-to-a-life-in-madinah.html">        <div class="frame frame--photo" style="--ar: 4 / 3"><img src="../assets/img/jeddah-corniche-1600.webp" srcset="../assets/img/jeddah-corniche-480.webp 480w, ../assets/img/jeddah-corniche-960.webp 960w, ../assets/img/jeddah-corniche-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="ممشى سعودي على الواجهة البحرية تحفّه النخيل" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
 
         <p style="margin-block:14px 6px;display:flex;gap:6px;flex-wrap:wrap">
-<span class="pill">قصة المؤسسين</span>        </p>
+<span class="pill">قصة المؤسسين</span><span class="pill pill--stone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 3 دقائق قراءة</span>        </p>
         <h3 style="font:600 var(--step-2)/1.25 var(--f-display);color:var(--green)">من لندن إلى حياة في المدينة</h3>
-      </article>
+<p class="muted" style="margin-block-start:8px">عقدان في السعودية وقطاعَي الحج والعمرة، ثم دعوة قادت إلى المدينة.</p></a>      </article>
       <article id="home" data-item data-cat="everyday">
         <div class="frame frame--photo" style="--ar: 4 / 3"><img src="https://images.pexels.com/photos/11695871/pexels-photo-11695871.jpeg?auto=compress&cs=tinysrgb&w=1600" referrerpolicy="no-referrer" srcset="https://images.pexels.com/photos/11695871/pexels-photo-11695871.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/11695871/pexels-photo-11695871.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/11695871/pexels-photo-11695871.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/11695871/pexels-photo-11695871.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 50vw" alt="فناجين قهوة سعودية وتمر على طاولة مزيّنة" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
 
         <p style="margin-block:14px 6px;display:flex;gap:6px;flex-wrap:wrap">
-<span class="pill">قصة حقيقية</span>        </p>
+<span class="pill">قصة حقيقية</span><span class="pill pill--stone">قريبًا</span>        </p>
         <h3 style="font:600 var(--step-2)/1.25 var(--f-display);color:var(--green)">ماذا يعني «البيت»؟</h3>
       </article>
       <article id="introductions" data-item data-cat="founders">
         <div class="frame frame--photo" style="--ar: 4 / 3"><img src="https://images.pexels.com/photos/21553419/pexels-photo-21553419.jpeg?auto=compress&cs=tinysrgb&w=1600" referrerpolicy="no-referrer" srcset="https://images.pexels.com/photos/21553419/pexels-photo-21553419.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/21553419/pexels-photo-21553419.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/21553419/pexels-photo-21553419.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/21553419/pexels-photo-21553419.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 50vw" alt="مضيف يقدّم فنجان قهوة" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
 
         <p style="margin-block:14px 6px;display:flex;gap:6px;flex-wrap:wrap">
-<span class="pill">قصة المؤسسين</span>        </p>
+<span class="pill">قصة المؤسسين</span><span class="pill pill--stone">قريبًا</span>        </p>
         <h3 style="font:600 var(--step-2)/1.25 var(--f-display);color:var(--green)">تعريفاتنا الأولى المفضّلة</h3>
       </article>
-      <article id="first-30-days" data-item data-cat="tips">
-        <div class="frame frame--photo" style="--ar: 4 / 3"><img src="https://images.pexels.com/photos/35241877/pexels-photo-35241877.jpeg?auto=compress&cs=tinysrgb&w=1600" referrerpolicy="no-referrer" srcset="https://images.pexels.com/photos/35241877/pexels-photo-35241877.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/35241877/pexels-photo-35241877.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/35241877/pexels-photo-35241877.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/35241877/pexels-photo-35241877.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 50vw" alt="مارّة أمام واجهة تاريخية مزخرفة" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+      <article id="first-30-days" data-item data-cat="tips" class="story-card">
+<a class="card-link" href="stories/a-newcomers-first-30-days.html">        <div class="frame frame--photo" style="--ar: 4 / 3"><img src="https://images.pexels.com/photos/35241877/pexels-photo-35241877.jpeg?auto=compress&cs=tinysrgb&w=1600" referrerpolicy="no-referrer" srcset="https://images.pexels.com/photos/35241877/pexels-photo-35241877.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/35241877/pexels-photo-35241877.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/35241877/pexels-photo-35241877.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/35241877/pexels-photo-35241877.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 50vw" alt="مارّة أمام واجهة تاريخية مزخرفة" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
 
         <p style="margin-block:14px 6px;display:flex;gap:6px;flex-wrap:wrap">
-<span class="pill pill--stone">سيناريو تحريري</span>        </p>
+<span class="pill pill--stone">دليل عملي</span><span class="pill pill--stone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 6 دقائق قراءة</span>        </p>
         <h3 style="font:600 var(--step-2)/1.25 var(--f-display);color:var(--green)">أول ٣٠ يومًا لقادم جديد</h3>
-      </article>
-      <article id="moving-a-family" data-item data-cat="family">
-        <div class="frame frame--photo" style="--ar: 4 / 3"><img src="https://images.pexels.com/photos/7642209/pexels-photo-7642209.jpeg?auto=compress&cs=tinysrgb&w=1600" referrerpolicy="no-referrer" srcset="https://images.pexels.com/photos/7642209/pexels-photo-7642209.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/7642209/pexels-photo-7642209.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/7642209/pexels-photo-7642209.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/7642209/pexels-photo-7642209.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 50vw" alt="فتاتان تحملان الصناديق في منزلهما الجديد" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+<p class="muted" style="margin-block-start:8px">ماذا تفعل، وبأي ترتيب، من الهبوط في المطار حتى تشعر أنك في بيتك.</p></a>      </article>
+      <article id="moving-a-family" data-item data-cat="family" class="story-card">
+<a class="card-link" href="stories/moving-a-family-internationally.html">        <div class="frame frame--photo" style="--ar: 4 / 3"><img src="https://images.pexels.com/photos/7642209/pexels-photo-7642209.jpeg?auto=compress&cs=tinysrgb&w=1600" referrerpolicy="no-referrer" srcset="https://images.pexels.com/photos/7642209/pexels-photo-7642209.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/7642209/pexels-photo-7642209.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/7642209/pexels-photo-7642209.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/7642209/pexels-photo-7642209.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 50vw" alt="فتاتان تحملان الصناديق في منزلهما الجديد" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
 
         <p style="margin-block:14px 6px;display:flex;gap:6px;flex-wrap:wrap">
-<span class="pill pill--stone">سيناريو تحريري</span>        </p>
+<span class="pill pill--stone">دليل عملي</span><span class="pill pill--stone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 5 دقائق قراءة</span>        </p>
         <h3 style="font:600 var(--step-2)/1.25 var(--f-display);color:var(--green)">نقل عائلة إلى بلد آخر</h3>
-      </article>
-      <article id="real-cost" data-item data-cat="tips">
-        <div class="frame frame--photo" style="--ar: 4 / 3"><img src="https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=1600" referrerpolicy="no-referrer" srcset="https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 50vw" alt="غرفة معيشة مشرقة تطل على المدينة" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+<p class="muted" style="margin-block-start:8px">المستندات والمدارس والتوقيت والأحاديث التي تساعد الأطفال على الاستقرار.</p></a>      </article>
+      <article id="real-cost" data-item data-cat="tips" class="story-card">
+<a class="card-link" href="stories/the-real-cost-of-setting-up-a-home.html">        <div class="frame frame--photo" style="--ar: 4 / 3"><img src="https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=1600" referrerpolicy="no-referrer" srcset="https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 50vw" alt="غرفة معيشة مشرقة تطل على المدينة" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
 
         <p style="margin-block:14px 6px;display:flex;gap:6px;flex-wrap:wrap">
-<span class="pill pill--stone">سيناريو تحريري</span>        </p>
+<span class="pill pill--stone">دليل عملي</span><span class="pill pill--stone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 5 دقائق قراءة</span>        </p>
         <h3 style="font:600 var(--step-2)/1.25 var(--f-display);color:var(--green)">التكلفة الحقيقية لتأسيس منزل</h3>
-      </article>
+<p class="muted" style="margin-block-start:8px">كل تكلفة يجب أن تخطط لها عند تأسيس منزل في المدينة، حتى لا يفاجئك شيء.</p></a>      </article>
       <article id="what-we-learned" data-item data-cat="founders">
         <div class="frame frame--photo" style="--ar: 4 / 3"><img src="https://images.pexels.com/photos/32768904/pexels-photo-32768904.jpeg?auto=compress&cs=tinysrgb&w=1600" referrerpolicy="no-referrer" srcset="https://images.pexels.com/photos/32768904/pexels-photo-32768904.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/32768904/pexels-photo-32768904.jpeg?auto=compress&cs=tinysrgb&w=1024 1024w, https://images.pexels.com/photos/32768904/pexels-photo-32768904.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/32768904/pexels-photo-32768904.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="(max-width: 720px) 100vw, 50vw" alt="شارع مع المآذن عند الشروق" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
 
         <p style="margin-block:14px 6px;display:flex;gap:6px;flex-wrap:wrap">
-<span class="pill">قصة المؤسسين</span>        </p>
+<span class="pill">قصة المؤسسين</span><span class="pill pill--stone">قريبًا</span>        </p>
         <h3 style="font:600 var(--step-2)/1.25 var(--f-display);color:var(--green)">ما تعلّمناه من مساعدة الآخرين على الاستقرار</h3>
       </article>
     </div>

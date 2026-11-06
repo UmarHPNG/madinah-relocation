@@ -114,8 +114,31 @@
         <span class="icon-badge" style="margin-inline:auto;width:60px;height:60px;border-radius:50%">{{ icon('check') }}</span>
         <h2 tabindex="-1" style="font-size:var(--step-3);color:var(--green);margin-block-start:16px">{{ t('Your plan is ready to send', 'خطتك جاهزة للإرسال') }}</h2>
         <div class="ref" data-ref></div>
-        <p class="muted measure" style="margin-inline:auto">{{ t('This is your reference. In the live site, your plan creates a case, an adviser is assigned and you receive an acknowledgement. This preview is not connected to the CRM yet, so nothing has been sent.', 'هذا هو رقمك المرجعي. في الموقع الفعلي، تُنشئ خطتك حالة، ويُعيَّن لك مستشار، وتصلك رسالة تأكيد. هذه النسخة غير مربوطة بنظام إدارة العملاء بعد، لذا لم يُرسل شيء.') }}</p>
-        <div class="hero-actions" style="justify-content:center"><a class="btn btn--green" href="{{ url('my-relocation') }}">{{ t('See your relocation tracker', 'شاهد متتبّع انتقالك') }}</a></div>
+        <p class="muted measure" style="margin-inline:auto">{{ t('Keep this reference. Online submission is being connected; until then, book a consultation and quote this reference so your adviser can pick up your answers.', 'احتفظ بهذا الرقم المرجعي. يجري حاليًا ربط الإرسال الإلكتروني؛ وإلى ذلك الحين احجز استشارة واذكر هذا الرقم ليطّلع مستشارك على إجاباتك.') }}</p>
+        <div class="plan-result" aria-labelledby="pr-t">
+          <h3 id="pr-t">{{ t('Your first checklist', 'قائمتك الأولى') }}</h3>
+          <p class="small muted">{{ t('Based on your answers. Your adviser will refine it into your written plan.', 'مبنية على إجاباتك، وسيحوّلها مستشارك إلى خطتك المكتوبة.') }}</p>
+          <ol class="plan-list">
+            {% for when, en, ar, link in [
+              ('all', 'Book your discovery consultation and quote your reference.', 'احجز استشارتك التعريفية واذكر رقمك المرجعي.', 'contact#book'),
+              ('status:none status:visitor', 'Start attesting key documents now: degrees, marriage and birth certificates. It is often the slowest step.', 'ابدأ الآن بتصديق المستندات الأساسية: الشهادات وعقد الزواج وشهادات الميلاد. فهو غالبًا أبطأ خطوة.', 'services/immigration-residency'),
+              ('status:none status:visitor', 'Check which residency route fits your situation before you make firm plans.', 'تحقّق من مسار الإقامة المناسب لوضعك قبل وضع خطط نهائية.', 'why-madinah'),
+              ('status:resident', 'Have your residency and Absher details ready; much of the set-up can start straight away.', 'جهّز بيانات إقامتك وأبشر؛ فكثير من خطوات التهيئة يمكن أن تبدأ فورًا.', 'services/digital-onboarding'),
+              ('household:3 household:4 reason:family', 'Shortlist schools before homes, and gather attested school records and vaccination cards.', 'اختر المدارس قبل المنازل، واجمع السجلات المدرسية المصدّقة وبطاقات التطعيم.', 'discover-madinah/family-life'),
+              ('reason:study', 'Check admission windows and requirements with your university or institute.', 'تحقّق من مواعيد القبول ومتطلباته لدى جامعتك أو معهدك.', 'services/schools-and-universities'),
+              ('reason:career', 'Ask your employer exactly what relocation support the offer includes.', 'اسأل جهة عملك بدقة عمّا يشمله العرض من دعم للانتقال.', 'services/jobs-and-careers'),
+              ('reason:business reason:investment', 'Get licensing and investment questions to a licensed adviser early.', 'اعرض أسئلة الترخيص والاستثمار على مستشار مرخّص مبكرًا.', 'services/business-and-investment'),
+              ('when:3', 'Book a temporary stay for your first weeks; keep it until your keys are in hand.', 'احجز سكنًا مؤقتًا لأسابيعك الأولى، وأبقِه حتى تستلم المفاتيح.', 'services/temporary-accommodation'),
+              ('svc:international-shipping', 'Arrange a shipping survey early so dates and customs paperwork line up.', 'رتّب معاينة الشحن مبكرًا لتتوافق المواعيد وأوراق الجمارك.', 'services/international-shipping'),
+              ('svc:pet-relocation', 'Check your pet\'s import requirements; some take months to complete.', 'تحقّق من متطلبات استيراد حيوانك الأليف؛ فبعضها يستغرق أشهرًا.', 'services/pet-relocation'),
+              ('when:x when:12', 'Read the city guides and compare areas before deciding on timing.', 'اقرأ أدلة المدينة وقارن الأحياء قبل تحديد التوقيت.', 'discover-madinah'),
+              ('all', 'Read what a home really costs to set up, so your budget has no surprises.', 'اقرأ التكلفة الحقيقية لتأسيس منزل، حتى لا تفاجئك ميزانيتك.', 'stories/the-real-cost-of-setting-up-a-home'),
+            ] %}
+            <li data-when="{{ when }}" {% if when != 'all' %}hidden{% endif %}><a href="{{ url(link) }}"><span>{{ t(en, ar) }}</span>{{ icon('arrow', 'dir-icon') }}</a></li>
+            {% endfor %}
+          </ol>
+        </div>
+        <div class="hero-actions" style="justify-content:center"><a class="btn" href="{{ url('contact') }}#book">{{ tr(CTA_BOOK) }}{{ icon('arrow', 'dir-icon') }}</a><a class="btn btn--line" href="{{ url('my-relocation') }}">{{ t('See your relocation tracker', 'شاهد متتبّع انتقالك') }}</a></div>
       </div>
     </div>
   </div>
